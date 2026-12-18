@@ -110,3 +110,8 @@ def test_significant_is_strict_in_biomedical_only():
     gen = [f.severity for f in lint_text(s).findings if f.rule == "significant-without-statistics"]
     bio = [f.severity for f in lint_text(s, field="biomedical").findings if f.rule == "significant-without-statistics"]
     assert gen == ["info"] and bio == ["warning"]
+
+
+def test_combined_placeholders_are_masked():
+    text = "Prior work in Asian populations is limited [CITATION NEEDED; AUTHOR: verify the claim]."
+    assert "undefined-abbreviation" not in rules(text)

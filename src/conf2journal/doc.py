@@ -23,7 +23,7 @@ _MASK_PATTERNS = [
     re.compile(r"\\(cite[a-zA-Z]*|ref|eqref|autoref|cref|Cref|label|url|href|includegraphics|input|include|bibliography[a-z]*)\*?(\[[^\]]*\])*\{[^}]*\}"),
     re.compile(r"https?://\S+"),
     re.compile(r"(?s)<!--.*?-->"),
-    re.compile(r"\[(CITATION NEEDED|AUTHOR:[^\]]*|VALUE[^\]]*|REF[^\]]*|TODO[^\]]*)\]"),  # placeholders
+    re.compile(r"\[((?:CITATION NEEDED|AUTHOR:|VALUE|REF|TODO)[^\]]*)\]"),  # placeholders
 ]
 _LATEX_COMMENT = re.compile(r"(?m)(?<!\\)%.*$")
 LATEX_HINT = re.compile(r"\\(documentclass|begin\{|section\*?\{|subsection|cite|ref\{|label\{|textbf|emph)")

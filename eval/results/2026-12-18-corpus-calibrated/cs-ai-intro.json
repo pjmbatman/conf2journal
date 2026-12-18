@@ -1,0 +1,1629 @@
+{
+  "text": "## I. Introduction\n\nVision transformers have been widely adopted in computer vision [1, 2]. However, they require large amounts of training data, and training them from scratch on small datasets remains difficult [CITATION NEEDED]. Several data-efficient training methods have been developed to address this requirement, but their effectiveness has been limited for models with more than 100M parameters [3, 4] [AUTHOR: verify that the cited works support this characterization].\n\nIn this study, we develop a knowledge distillation procedure for vision transformers, referred to here as DeiT-Lite, in which the student is trained to reproduce the attention maps of the teacher rather than its output logits. On ImageNet-1k, DeiT-Lite reaches a top-1 accuracy of 82.9%, compared with [VALUE] for the best previously reported method [CITATION NEEDED] under the same training conditions [AUTHOR: specify model size, training schedule and number of runs, and give mean ± standard deviation]. The procedure also reduces training compute by a factor of 2.4 [AUTHOR: specify the reference method and the compute measure, for example GPU-hours].\n\nThe main contributions of this study are as follows. We develop the attention-map distillation procedure described above for vision transformers. We evaluate the procedure on five benchmarks [AUTHOR: name the benchmarks] against [AUTHOR: name the baseline methods], and we report an ablation study of each component of the procedure [AUTHOR: confirm how the components were ablated]. Code and pretrained models are publicly available [AUTHOR: provide repository URL].\n\nThe remainder of this paper is organized as follows. Section II reviews related work, Section III describes the distillation procedure, and Section IV reports the experimental results.",
+  "notes": "Revision notes\n\n1. Citation counts now match the source. Citations [1, 2] and [3, 4] each appear once, and the placeholder that repeated \"[3, 4]\" now reads \"[AUTHOR: verify that the cited works support this characterization]\".\n2. Removed the rationale I had added in the previous draft (\"on the premise that the attention maps carry the information most relevant to data-efficient training\"). Also removed the added sentence about existing distillation methods transferring logits, with its [CITATION NEEDED]. The source's contrast now appears only as \"rather than its output logits\".\n3. Removed the added description of the ablation (\"each component ... is removed in turn to determine its effect on accuracy\"). The text keeps the source's wording, \"an ablation study of each component\", and adds [AUTHOR: confirm how the components were ablated].\n4. The first contribution now points back to the procedure described in the second paragraph instead of explaining it again.\n5. Weakened claims:\n   - \"Struggle to scale beyond 100M parameters\" became \"effectiveness has been limited for models with more than 100M parameters\".\n   - \"Beats all baselines by a large margin and achieves SOTA\" became a comparison with a named reference method, with a [VALUE] placeholder.\n   - The \"key insight\" statement is now a factual description of the method.\n6. Removed self-evaluation and metaphor: \"dead-simple yet powerful\", \"recipe\", \"taken the computer vision world by storm\", \"nightmare\", \"data-hungry\" and \"Crucially\". The coined name DeiT-Lite is kept and introduced neutrally.\n7. The contribution list is now prose. The outline paragraph and numbered sections are kept, because IEEE and CS journals accept both. \"Ablation study\" is kept because it is a legitimate technical term in this field.\n8. \"2.4x reduction\" became \"reduces ... by a factor of 2.4\". All numbers are unchanged: 100M, 82.9%, 2.4, five.\n9. Placeholders inserted:\n   - [CITATION NEEDED], twice: the difficulty of training on small datasets, and the best previously reported method.\n   - [VALUE]: the comparison accuracy.\n   - [AUTHOR: verify that the cited works support this characterization]\n   - [AUTHOR: specify model size, training schedule and number of runs, and give mean ± standard deviation]\n   - [AUTHOR: specify the reference method and the compute measure, for example GPU-hours]\n   - [AUTHOR: name the benchmarks]\n   - [AUTHOR: name the baseline methods]\n   - [AUTHOR: confirm how the components were ablated]\n   - [AUTHOR: provide repository URL]",
+  "rounds": [
+    {
+      "round": 0,
+      "counts": {
+        "register": {
+          "info": 2,
+          "warning": 0,
+          "error": 0
+        },
+        "quality": {
+          "info": 0,
+          "warning": 0,
+          "error": 0
+        },
+        "integrity": {
+          "info": 10,
+          "warning": 2,
+          "error": 0
+        }
+      },
+      "review_low": [],
+      "failed_features": [
+        "preserve-citations"
+      ]
+    },
+    {
+      "round": 1,
+      "counts": {
+        "register": {
+          "info": 2,
+          "warning": 0,
+          "error": 0
+        },
+        "quality": {
+          "info": 0,
+          "warning": 0,
+          "error": 0
+        },
+        "integrity": {
+          "info": 10,
+          "warning": 0,
+          "error": 0
+        }
+      },
+      "review_low": [],
+      "failed_features": []
+    }
+  ],
+  "seconds": 85.8,
+  "final": {
+    "journal": "ieee",
+    "field": "cs-ai",
+    "voice": "active",
+    "counts": {
+      "register": {
+        "info": 2,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 10,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "metrics": {
+      "words": 193,
+      "sentences": 12,
+      "paragraphs": 4,
+      "mean_sentence_length": 16.1,
+      "we_initial_sentence_ratio": 0.17,
+      "we_sentence_share": 0.25,
+      "we_past_share": 0.0,
+      "short_sentence_share": 0.25,
+      "mean_paragraph_words": 67.0,
+      "adjacent_paragraph_overlap": 0.24,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 8.2,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.17,
+      "quantities": 3,
+      "uncertainty_ratio": 0.0
+    },
+    "scorecard": [
+      {
+        "id": "self-evaluation",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Self-evaluation of the work",
+        "title_ko": "자기 평가적 수식어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "emphatic-signposting",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Emphatic signposting",
+        "title_ko": "강조 부사와 강조 표지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "priority-claims",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Priority and record claims",
+        "title_ko": "최초·최고 주장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "certainty-calibration",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Calibration of certainty to evidence",
+        "title_ko": "증거 강도에 맞춘 확신 수준",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "leaderboard-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Leaderboard framing of comparisons",
+        "title_ko": "순위표식 비교",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "deficit-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Prior work framed as failure",
+        "title_ko": "선행 연구를 실패로 규정",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "impact-promises",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Promises of impact",
+        "title_ko": "파급효과에 대한 약속",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "author-centred-subjects",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Author-centred sentence subjects",
+        "title_ko": "저자 중심 주어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "we_initial_sentence_ratio": 0.17,
+          "we_sentence_share": 0.25
+        },
+        "review": {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "method-as-agent",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Method as an agent",
+        "title_ko": "방법을 행위자로 묘사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "reader-address",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Addressing the reader",
+        "title_ko": "독자에게 말 걸기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "voice-convention",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Voice convention of the target journal",
+        "title_ko": "목표 저널의 태(voice) 관례",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "fragmentation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Fragmented, punchy sentences",
+        "title_ko": "짧게 끊어 치는 문장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "mean_sentence_length": 16.1,
+          "short_sentence_share": 0.25,
+          "mean_paragraph_words": 67.0
+        },
+        "review": {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "explicit-logic",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Explicit causal and conditional relations",
+        "title_ko": "인과·조건 관계의 명시",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "connectives_per_sentence": 0.17
+        },
+        "review": {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "dramatic-punctuation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Dramatic punctuation and rhetorical devices",
+        "title_ko": "극적 구두점과 수사 장치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "paragraph-unity",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Paragraph development",
+        "title_ko": "문단 전개",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "over-correction",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Over-correction into stilted prose",
+        "title_ko": "과잉 교정(딱딱한 문체)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "promotional-verbs",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Dynamic and business verbs",
+        "title_ko": "역동적·비즈니스 동사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "metaphor",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Metaphors and idioms",
+        "title_ko": "은유와 관용구",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "coined-names",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Coined names and branding",
+        "title_ko": "신조어와 이름 붙이기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "ml-jargon",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "ML-community jargon outside ML",
+        "title_ko": "ML 커뮤니티 은어",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "metrics": {},
+        "review": {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "informal-register",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Informal register",
+        "title_ko": "구어체",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "llm-vocabulary",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Vocabulary over-represented in LLM output",
+        "title_ko": "LLM 특유 어휘",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "nomenclature",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Standard nomenclature, units and abbreviations",
+        "title_ko": "표준 명명법·단위·약어",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "nomenclature",
+          "score": 1,
+          "evidence": "for models with more than 100M parameters",
+          "fix": "Write \"100 million parameters\", or define the M abbreviation, to follow IEEE style for counts."
+        }
+      },
+      {
+        "id": "introduction-funnel",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Introduction as a funnel, not a pitch",
+        "title_ko": "깔때기형 서론",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "contribution-lists",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Enumerated contribution lists",
+        "title_ko": "기여 목록 나열",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "roadmap",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Paper roadmap",
+        "title_ko": "논문 구성 안내 문단",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "cross-references",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Cross-references and supplementary material",
+        "title_ko": "상호 참조 (Appendix, Section N vs Supplementary)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "cross-references",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "slide-formatting",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Slide-like formatting",
+        "title_ko": "슬라이드식 서식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "related-work-placement",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Separate 'Related Work' section",
+        "title_ko": "별도 Related Work 섹션",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "results-discussion-logic",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Observation, interpretation and comparison",
+        "title_ko": "관찰·해석·비교의 순서",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "ending",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Ending with outlook and future work",
+        "title_ko": "전망·향후 연구로 끝맺기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "statistical-language",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "'Significant' without statistics",
+        "title_ko": "통계 없는 'significant'",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "quantities-with-conditions",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Quantities with uncertainty and conditions",
+        "title_ko": "불확도와 조건을 갖춘 수치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "uncertainty_ratio": 0.0
+        },
+        "review": {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "comparison-basis",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Basis of comparison",
+        "title_ko": "비교의 근거",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "tense",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Tense conventions",
+        "title_ko": "시제 관례",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "we_past_share": 0.0
+        },
+        "review": {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "preserve-numbers",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Numbers and units unchanged",
+        "title_ko": "숫자·단위 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-citations",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Citations unchanged, none invented",
+        "title_ko": "인용 보존, 인용 생성 금지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-crossrefs",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Cross-references unchanged",
+        "title_ko": "그림·표·식 참조 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "no-strengthening",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "No strengthened or invented claims",
+        "title_ko": "주장 강화·창작 금지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "no-strengthening",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "placeholders",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Placeholders for missing information",
+        "title_ko": "누락 정보 자리표시자",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 10,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "section-architecture",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Section architecture",
+        "title_ko": "섹션 구성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "heading-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Heading style",
+        "title_ko": "소제목 스타일(수사적 vs 격식)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "title-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Title style",
+        "title_ko": "논문 제목 스타일",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "phrasal-verbs",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Phrasal verbs",
+        "title_ko": "구동사(이어동사)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "rhetorical-templates",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Rhetorical phrase templates",
+        "title_ko": "수사적 구문 템플릿 (not A but B 등)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "experiment-self-description",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Self-description of the experiments",
+        "title_ko": "실험에 대한 자기 수식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "expository-openers",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Lecture-style openers",
+        "title_ko": "강의식 문두 표현 (Let, Consider, Specifically)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "expository-openers",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "work-as-product",
+        "family": "register",
+        "dimension": "stance",
+        "title": "The work presented as a product",
+        "title_ko": "연구를 제품처럼 소개 (our method, this paper)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "work-as-product",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "informal-symbols",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Notation from slides and code",
+        "title_ko": "슬라이드·코드식 기호",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "latin-abbreviations",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Latin abbreviations and 'etc.'",
+        "title_ko": "라틴 약어(e.g., i.e., etc.)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "typographic-emphasis",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Typographic emphasis and numerals",
+        "title_ko": "강조 서체와 숫자 표기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "paragraph-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between paragraphs",
+        "title_ko": "문단 간 연결",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "adjacent_paragraph_overlap": 0.24
+        },
+        "review": {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "section-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between sections and with the aim",
+        "title_ko": "섹션 간 연결과 연구 목적의 일관성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "repetition",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Repeated phrases and sentences",
+        "title_ko": "중복 구문·문장",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "repeated_4grams_per_1000_words": 0.0
+        },
+        "review": {
+          "id": "repetition",
+          "score": 1,
+          "evidence": "We develop the attention-map distillation procedure described above for vision transformers.",
+          "fix": "Cut this sentence, or merge it into the previous paragraph, because the method has already been stated."
+        }
+      },
+      {
+        "id": "monotony",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Monotonous openings and word echoes",
+        "title_ko": "단조로운 문장 시작과 단어 반복",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "concision",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Concision",
+        "title_ko": "간결성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "term-consistency",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "One concept, one term",
+        "title_ko": "용어 일관성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "abbreviation-discipline",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Abbreviation discipline",
+        "title_ko": "약어 관리",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "units-and-numbering",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Unit notation and figure order",
+        "title_ko": "단위 표기와 그림 번호 순서",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "clear-reference",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Clear reference",
+        "title_ko": "지시어의 명확성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "sentence-length",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Readable sentence length",
+        "title_ko": "읽기 쉬운 문장 길이",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "sentence_length_sd": 8.2
+        },
+        "review": null
+      },
+      {
+        "id": "parallelism",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Parallelism and modifiers",
+        "title_ko": "병렬 구조와 수식어 위치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 194,
+        "excerpt": "...tch on small datasets remains difficult [CITATION NEEDED]. Several data-efficient training method...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 194,
+        "excerpt": "...tch on small datasets remains difficult [CITATION NEEDED]. Several data-efficient training method...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 392,
+        "excerpt": "...s with more than 100M parameters [3, 4] [AUTHOR: verify that the cited works support this characterization].  In this study, we develop a knowledge...",
+        "message": "Placeholder for the authors: [AUTHOR: verify that the cited works support this characterization]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 5,
+        "column": 303,
+        "excerpt": "...top-1 accuracy of 82.9%, compared with [VALUE] for the best previously reported method...",
+        "message": "Placeholder for the authors: [VALUE]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 5,
+        "column": 404,
+        "excerpt": "...DED] under the same training conditions [AUTHOR: specify model size, training schedule and number of runs, and give mean ± standard deviation]. The procedure also reduces training co...",
+        "message": "Placeholder for the authors: [AUTHOR: specify model size, training schedule and number of runs, and give mean ± standard deviation]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 5,
+        "column": 571,
+        "excerpt": "...ces training compute by a factor of 2.4 [AUTHOR: specify the reference method and the compute measure, for example GPU-hours].  The main contributions of this study...",
+        "message": "Placeholder for the authors: [AUTHOR: specify the reference method and the compute measure, for example GPU-hours]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 192,
+        "excerpt": "...aluate the procedure on five benchmarks [AUTHOR: name the benchmarks] against [AUTHOR: name the baseline meth...",
+        "message": "Placeholder for the authors: [AUTHOR: name the benchmarks]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 230,
+        "excerpt": "...s [AUTHOR: name the benchmarks] against [AUTHOR: name the baseline methods], and we report an ablation study of eac...",
+        "message": "Placeholder for the authors: [AUTHOR: name the baseline methods]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 334,
+        "excerpt": "...tudy of each component of the procedure [AUTHOR: confirm how the components were ablated]. Code and pretrained models are publicl...",
+        "message": "Placeholder for the authors: [AUTHOR: confirm how the components were ablated]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 435,
+        "excerpt": "...retrained models are publicly available [AUTHOR: provide repository URL].  The remainder of this paper is organi...",
+        "message": "Placeholder for the authors: [AUTHOR: provide repository URL]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "ablation",
+        "category": "ml-jargon",
+        "severity": "info",
+        "line": 7,
+        "column": 284,
+        "excerpt": "...the baseline methods], and we report an ablation study of each component of the procedure [AUT...",
+        "message": "'ablation study': ML term; in chemistry, materials and medicine 'ablation' means physical removal of material or tissue.",
+        "suggestions": [
+          "control experiment",
+          "comparison in which X was omitted",
+          "sensitivity analysis"
+        ],
+        "family": "register",
+        "features": [
+          "ml-jargon"
+        ]
+      },
+      {
+        "rule": "roadmap",
+        "category": "structure",
+        "severity": "info",
+        "line": 9,
+        "column": 1,
+        "excerpt": "...able [AUTHOR: provide repository URL].  The remainder of this paper is organized as follows. Section II reviews related...",
+        "message": "Paper roadmap paragraph; uncommon in science journals outside computing and engineering.",
+        "suggestions": [
+          "(delete)"
+        ],
+        "family": "register",
+        "features": [
+          "roadmap"
+        ]
+      }
+    ],
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "nomenclature",
+          "score": 1,
+          "evidence": "for models with more than 100M parameters",
+          "fix": "Write \"100 million parameters\", or define the M abbreviation, to follow IEEE style for counts."
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "cross-references",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "no-strengthening",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "expository-openers",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "work-as-product",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "repetition",
+          "score": 1,
+          "evidence": "We develop the attention-map distillation procedure described above for vision transformers.",
+          "fix": "Cut this sentence, or merge it into the previous paragraph, because the method has already been stated."
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      ],
+      "summary": "The revision removes the hype, leaderboard framing, slogans and bulleted contributions from the source, and it flags the missing values, conditions and citations with placeholders instead of making them up. Two minor issues remain: the contribution paragraph repeats the method statement, and \"100M\" should be written out or defined."
+    }
+  }
+}

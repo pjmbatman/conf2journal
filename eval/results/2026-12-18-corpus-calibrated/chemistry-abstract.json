@@ -1,0 +1,1579 @@
+{
+  "text": "## Abstract\n\nElectrochemical conversion of CO2 into fuels offers a route to sustainable production of carbon-based chemicals [CITATION NEEDED]. However, copper catalysts still show limited selectivity toward multicarbon (C2+) products [CITATION NEEDED]. Here, we report a one-pot synthesis of Cu–Ag nanoalloys whose C2+ selectivity was approximately 2-fold higher than that of [AUTHOR: specify the reference catalyst and test conditions]. On these nanoalloys, the Faradaic efficiency for ethylene reached 64.3 ± 1.8% at −1.1 V vs RHE [AUTHOR: give the number of replicates, electrolyte and current density]. This value is higher than those reported for alloy catalysts [12] [AUTHOR: give the previous highest value and confirm that the conditions are comparable]. We attribute the higher selectivity to strained Cu surface sites rather than to the Ag content [AUTHOR: state the evidence that separates these two contributions]. In situ Raman spectroscopy indicated that the *CO coverage on the alloy was 35% higher than on [AUTHOR: specify the reference surface]. These results may be useful for designing Cu-based catalysts for CO2 electrolyzers.",
+  "notes": "Revision notes\n\n1. **Removed promotional wording.** I deleted \"holy grail,\" \"novel,\" \"facile,\" \"unlocks,\" \"Strikingly,\" \"paves the way,\" \"next-generation\" and \"exciting new directions.\" The closing sentence now states only a cautious implication. I kept \"one-pot\" because it describes the procedure. ACS Energy Letters asks authors to avoid this word, so drop or rephrase it if you submit there.\n2. **Weakened the priority claim.** \"Unprecedented for alloy catalysts [12]\" is now a comparison with the values reported in [12]. I added a placeholder for the previous value and its conditions.\n3. **Weakened the mechanistic claim.** \"We find out that the gain is not from the Ag content, but from strained Cu surface sites\" is now \"We attribute ... rather than to the Ag content.\" I also replaced the \"not X, but Y\" contrast. A placeholder asks for the evidence behind this attribution.\n4. **Weakened the Raman verb.** \"Shows\" is now \"indicated,\" because Raman data give *CO coverage by inference. I did not add any link between the *CO coverage and the strain mechanism, because the source does not state one.\n5. **Reframed the comment on prior work.** \"Existing copper catalysts struggle with selectivity\" is now a neutral statement that C2+ selectivity is limited. It needs a citation.\n6. **Fixed register and notation.** I replaced the informal phrases (\"But,\" \"come up with,\" \"find out,\" \"goes up\"). \"~2x\" is now \"approximately 2-fold.\" I defined C2+ as multicarbon products and merged the sentences into one continuous abstract paragraph.\n7. **Kept all values unchanged.** 2-fold, 64.3 ± 1.8%, −1.1 V vs RHE, 35%, [12], CO2, *CO and Cu–Ag all appear as in the source.\n8. **Placeholders to resolve:**\n   - [CITATION NEEDED] after the opening sentence on converting CO2 into fuels.\n   - [CITATION NEEDED] after the sentence on the limited selectivity of copper catalysts.\n   - [AUTHOR: specify the reference catalyst and test conditions] for the 2-fold comparison.\n   - [AUTHOR: give the number of replicates, electrolyte and current density] for the Faradaic efficiency.\n   - [AUTHOR: give the previous highest value and confirm that the conditions are comparable] for the comparison with [12].\n   - [AUTHOR: state the evidence that separates these two contributions] for the strain-versus-Ag attribution.\n   - [AUTHOR: specify the reference surface] for the 35% *CO coverage comparison.",
+  "rounds": [
+    {
+      "round": 0,
+      "counts": {
+        "register": {
+          "info": 0,
+          "warning": 0,
+          "error": 0
+        },
+        "quality": {
+          "info": 3,
+          "warning": 0,
+          "error": 0
+        },
+        "integrity": {
+          "info": 7,
+          "warning": 0,
+          "error": 0
+        }
+      },
+      "review_low": [],
+      "failed_features": []
+    }
+  ],
+  "seconds": 50.3,
+  "final": {
+    "journal": "acs",
+    "field": "chemistry",
+    "voice": "active",
+    "counts": {
+      "register": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 3,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 7,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "metrics": {
+      "words": 113,
+      "sentences": 8,
+      "paragraphs": 1,
+      "mean_sentence_length": 14.1,
+      "we_initial_sentence_ratio": 0.12,
+      "we_sentence_share": 0.25,
+      "we_past_share": 0.0,
+      "short_sentence_share": 0.0,
+      "mean_paragraph_words": 174.0,
+      "adjacent_paragraph_overlap": null,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 3.1,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.12,
+      "quantities": 3,
+      "uncertainty_ratio": 0.33
+    },
+    "scorecard": [
+      {
+        "id": "self-evaluation",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Self-evaluation of the work",
+        "title_ko": "자기 평가적 수식어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "emphatic-signposting",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Emphatic signposting",
+        "title_ko": "강조 부사와 강조 표지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "priority-claims",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Priority and record claims",
+        "title_ko": "최초·최고 주장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "certainty-calibration",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Calibration of certainty to evidence",
+        "title_ko": "증거 강도에 맞춘 확신 수준",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "leaderboard-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Leaderboard framing of comparisons",
+        "title_ko": "순위표식 비교",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "deficit-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Prior work framed as failure",
+        "title_ko": "선행 연구를 실패로 규정",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "impact-promises",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Promises of impact",
+        "title_ko": "파급효과에 대한 약속",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "author-centred-subjects",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Author-centred sentence subjects",
+        "title_ko": "저자 중심 주어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "we_initial_sentence_ratio": 0.12,
+          "we_sentence_share": 0.25
+        },
+        "review": {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "method-as-agent",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Method as an agent",
+        "title_ko": "방법을 행위자로 묘사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "reader-address",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Addressing the reader",
+        "title_ko": "독자에게 말 걸기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "voice-convention",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Voice convention of the target journal",
+        "title_ko": "목표 저널의 태(voice) 관례",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "fragmentation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Fragmented, punchy sentences",
+        "title_ko": "짧게 끊어 치는 문장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "mean_sentence_length": 14.1,
+          "short_sentence_share": 0.0,
+          "mean_paragraph_words": 174.0
+        },
+        "review": {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "explicit-logic",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Explicit causal and conditional relations",
+        "title_ko": "인과·조건 관계의 명시",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "connectives_per_sentence": 0.12
+        },
+        "review": {
+          "id": "explicit-logic",
+          "score": 1,
+          "evidence": "In situ Raman spectroscopy indicated that the *CO coverage on the alloy was 35% higher",
+          "fix": "Say how the higher *CO coverage relates to the attribution to strained Cu sites, or add an [AUTHOR] placeholder asking for that link."
+        }
+      },
+      {
+        "id": "dramatic-punctuation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Dramatic punctuation and rhetorical devices",
+        "title_ko": "극적 구두점과 수사 장치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "paragraph-unity",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Paragraph development",
+        "title_ko": "문단 전개",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "over-correction",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Over-correction into stilted prose",
+        "title_ko": "과잉 교정(딱딱한 문체)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "promotional-verbs",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Dynamic and business verbs",
+        "title_ko": "역동적·비즈니스 동사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "metaphor",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Metaphors and idioms",
+        "title_ko": "은유와 관용구",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "coined-names",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Coined names and branding",
+        "title_ko": "신조어와 이름 붙이기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "ml-jargon",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "ML-community jargon outside ML",
+        "title_ko": "ML 커뮤니티 은어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "informal-register",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Informal register",
+        "title_ko": "구어체",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "llm-vocabulary",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Vocabulary over-represented in LLM output",
+        "title_ko": "LLM 특유 어휘",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "nomenclature",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Standard nomenclature, units and abbreviations",
+        "title_ko": "표준 명명법·단위·약어",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 2,
+        "metrics": {},
+        "review": {
+          "id": "nomenclature",
+          "score": 1,
+          "evidence": "at −1.1 V vs RHE",
+          "fix": "Define RHE at first use (reversible hydrogen electrode) and format CO2 with a subscript (CO₂)."
+        }
+      },
+      {
+        "id": "introduction-funnel",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Introduction as a funnel, not a pitch",
+        "title_ko": "깔때기형 서론",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "contribution-lists",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Enumerated contribution lists",
+        "title_ko": "기여 목록 나열",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "roadmap",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Paper roadmap",
+        "title_ko": "논문 구성 안내 문단",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "cross-references",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Cross-references and supplementary material",
+        "title_ko": "상호 참조 (Appendix, Section N vs Supplementary)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "cross-references",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        }
+      },
+      {
+        "id": "slide-formatting",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Slide-like formatting",
+        "title_ko": "슬라이드식 서식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "related-work-placement",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Separate 'Related Work' section",
+        "title_ko": "별도 Related Work 섹션",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "results-discussion-logic",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Observation, interpretation and comparison",
+        "title_ko": "관찰·해석·비교의 순서",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "ending",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Ending with outlook and future work",
+        "title_ko": "전망·향후 연구로 끝맺기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "ending",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "statistical-language",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "'Significant' without statistics",
+        "title_ko": "통계 없는 'significant'",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "quantities-with-conditions",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Quantities with uncertainty and conditions",
+        "title_ko": "불확도와 조건을 갖춘 수치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "uncertainty_ratio": 0.33
+        },
+        "review": {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "comparison-basis",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Basis of comparison",
+        "title_ko": "비교의 근거",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "tense",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Tense conventions",
+        "title_ko": "시제 관례",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "we_past_share": 0.0
+        },
+        "review": {
+          "id": "tense",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "preserve-numbers",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Numbers and units unchanged",
+        "title_ko": "숫자·단위 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-citations",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Citations unchanged, none invented",
+        "title_ko": "인용 보존, 인용 생성 금지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-crossrefs",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Cross-references unchanged",
+        "title_ko": "그림·표·식 참조 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "no-strengthening",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "No strengthened or invented claims",
+        "title_ko": "주장 강화·창작 금지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "no-strengthening",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "placeholders",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Placeholders for missing information",
+        "title_ko": "누락 정보 자리표시자",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 7,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "section-architecture",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Section architecture",
+        "title_ko": "섹션 구성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "heading-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Heading style",
+        "title_ko": "소제목 스타일(수사적 vs 격식)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "title-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Title style",
+        "title_ko": "논문 제목 스타일",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        }
+      },
+      {
+        "id": "phrasal-verbs",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Phrasal verbs",
+        "title_ko": "구동사(이어동사)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "rhetorical-templates",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Rhetorical phrase templates",
+        "title_ko": "수사적 구문 템플릿 (not A but B 등)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "experiment-self-description",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Self-description of the experiments",
+        "title_ko": "실험에 대한 자기 수식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "expository-openers",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Lecture-style openers",
+        "title_ko": "강의식 문두 표현 (Let, Consider, Specifically)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "expository-openers",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "work-as-product",
+        "family": "register",
+        "dimension": "stance",
+        "title": "The work presented as a product",
+        "title_ko": "연구를 제품처럼 소개 (our method, this paper)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "work-as-product",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "informal-symbols",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Notation from slides and code",
+        "title_ko": "슬라이드·코드식 기호",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "latin-abbreviations",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Latin abbreviations and 'etc.'",
+        "title_ko": "라틴 약어(e.g., i.e., etc.)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "typographic-emphasis",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Typographic emphasis and numerals",
+        "title_ko": "강조 서체와 숫자 표기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "paragraph-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between paragraphs",
+        "title_ko": "문단 간 연결",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "adjacent_paragraph_overlap": null
+        },
+        "review": {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "section-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between sections and with the aim",
+        "title_ko": "섹션 간 연결과 연구 목적의 일관성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "repetition",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Repeated phrases and sentences",
+        "title_ko": "중복 구문·문장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "repeated_4grams_per_1000_words": 0.0
+        },
+        "review": {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "monotony",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Monotonous openings and word echoes",
+        "title_ko": "단조로운 문장 시작과 단어 반복",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "concision",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Concision",
+        "title_ko": "간결성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "term-consistency",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "One concept, one term",
+        "title_ko": "용어 일관성",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "term-consistency",
+          "score": 1,
+          "evidence": "Cu–Ag nanoalloys ... the *CO coverage on the alloy",
+          "fix": "Use 'Cu–Ag nanoalloys' throughout rather than switching to 'the alloy'."
+        }
+      },
+      {
+        "id": "abbreviation-discipline",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Abbreviation discipline",
+        "title_ko": "약어 관리",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "units-and-numbering",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Unit notation and figure order",
+        "title_ko": "단위 표기와 그림 번호 순서",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "clear-reference",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Clear reference",
+        "title_ko": "지시어의 명확성",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "metrics": {},
+        "review": {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "sentence-length",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Readable sentence length",
+        "title_ko": "읽기 쉬운 문장 길이",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "sentence_length_sd": 3.1
+        },
+        "review": null
+      },
+      {
+        "id": "parallelism",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Parallelism and modifiers",
+        "title_ko": "병렬 구조와 수식어 위치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      }
+    ],
+    "findings": [
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 113,
+        "excerpt": "...le production of carbon-based chemicals [CITATION NEEDED]. However, copper catalysts still show l...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 113,
+        "excerpt": "...le production of carbon-based chemicals [CITATION NEEDED]. However, copper catalysts still show l...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 365,
+        "excerpt": "...pproximately 2-fold higher than that of [AUTHOR: specify the reference catalyst and test conditions]. On these nanoalloys, the Faradaic effi...",
+        "message": "Placeholder for the authors: [AUTHOR: specify the reference catalyst and test conditions]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 522,
+        "excerpt": "...ne reached 64.3 ± 1.8% at −1.1 V vs RHE [AUTHOR: give the number of replicates, electrolyte and current density]. This value is higher than those report...",
+        "message": "Placeholder for the authors: [AUTHOR: give the number of replicates, electrolyte and current density]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 662,
+        "excerpt": "...those reported for alloy catalysts [12] [AUTHOR: give the previous highest value and confirm that the conditions are comparable]. We attribute the higher selectivity to...",
+        "message": "Placeholder for the authors: [AUTHOR: give the previous highest value and confirm that the conditions are comparable]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 847,
+        "excerpt": "...ace sites rather than to the Ag content [AUTHOR: state the evidence that separates these two contributions]. In situ Raman spectroscopy indicated t...",
+        "message": "Placeholder for the authors: [AUTHOR: state the evidence that separates these two contributions]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 1011,
+        "excerpt": "...age on the alloy was 35% higher than on [AUTHOR: specify the reference surface]. These results may be useful for design...",
+        "message": "Placeholder for the authors: [AUTHOR: specify the reference surface]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "undefined-abbreviation",
+        "category": "consistency",
+        "severity": "info",
+        "line": 3,
+        "column": 518,
+        "excerpt": "...hylene reached 64.3 ± 1.8% at −1.1 V vs RHE [AUTHOR: give the number of replicates,...",
+        "message": "Abbreviation 'RHE' is not defined in this text.",
+        "suggestions": [
+          "Spell it out at first use, followed by the abbreviation in parentheses (if not defined earlier in the manuscript)."
+        ],
+        "family": "quality",
+        "features": [
+          "nomenclature"
+        ]
+      },
+      {
+        "rule": "undefined-abbreviation",
+        "category": "consistency",
+        "severity": "info",
+        "line": 3,
+        "column": 963,
+        "excerpt": "...Raman spectroscopy indicated that the *CO coverage on the alloy was 35% higher th...",
+        "message": "Abbreviation 'CO' is not defined in this text.",
+        "suggestions": [
+          "Spell it out at first use, followed by the abbreviation in parentheses (if not defined earlier in the manuscript)."
+        ],
+        "family": "quality",
+        "features": [
+          "nomenclature"
+        ]
+      },
+      {
+        "rule": "bare-demonstrative",
+        "category": "clarity",
+        "severity": "info",
+        "line": 3,
+        "column": 1052,
+        "excerpt": "...AUTHOR: specify the reference surface]. These results may be useful for designing Cu-based ca...",
+        "message": "'These' without a noun: the reader must infer what it refers to.",
+        "suggestions": [
+          "These result ...",
+          "These increase ...",
+          "These observation ..."
+        ],
+        "family": "quality",
+        "features": [
+          "clear-reference"
+        ]
+      }
+    ],
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "explicit-logic",
+          "score": 1,
+          "evidence": "In situ Raman spectroscopy indicated that the *CO coverage on the alloy was 35% higher",
+          "fix": "Say how the higher *CO coverage relates to the attribution to strained Cu sites, or add an [AUTHOR] placeholder asking for that link."
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "nomenclature",
+          "score": 1,
+          "evidence": "at −1.1 V vs RHE",
+          "fix": "Define RHE at first use (reversible hydrogen electrode) and format CO2 with a subscript (CO₂)."
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "cross-references",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "no-strengthening",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "expository-openers",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "work-as-product",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "term-consistency",
+          "score": 1,
+          "evidence": "Cu–Ag nanoalloys ... the *CO coverage on the alloy",
+          "fix": "Use 'Cu–Ag nanoalloys' throughout rather than switching to 'the alloy'."
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      ],
+      "summary": "The abstract has no promotional, priority or hype language, follows ACS conventions for voice and tense, and uses author placeholders for missing references, replicates and conditions without making any claim stronger than the source. The remaining problems are minor: RHE is not defined and CO2 lacks a subscript, 'nanoalloys' and 'alloy' are used for the same thing, and the text does not say how the Raman *CO coverage result relates to the attribution to strained Cu sites."
+    }
+  }
+}

@@ -26,7 +26,7 @@ INTEGRITY_RULES: dict[str, tuple[str, str]] = {
     "placeholder": ("info", "integrity"),
 }
 
-PLACEHOLDER = re.compile(r"\[(CITATION NEEDED|AUTHOR:[^\]]*|VALUE[^\]]*|REF[^\]]*|TODO[^\]]*)\]")
+PLACEHOLDER = re.compile(r"\[((?:CITATION NEEDED|AUTHOR:|VALUE|REF|TODO)[^\]]*)\]")
 _NUMERIC_CITE = re.compile(r"\[(\d+(?:\s*[-–,]\s*\d+)*)\]")
 _SUPER_CITE = re.compile(r"\^\{?(\d+(?:[-–,]\d+)*)\}?")
 _TEX_CITE = re.compile(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]*)\}")

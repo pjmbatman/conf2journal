@@ -1,0 +1,1569 @@
+{
+  "text": "## 1. Introduction\n\nMicroplastics have been detected in rivers, lakes and drinking water [1–3], and their presence in freshwater systems is an increasing concern for ecosystem health [CITATION NEEDED]. A range of methods has been developed to detect these particles in water [CITATION NEEDED]. However, the performance of existing filtration methods is limited for particles below 10 μm, and current sensors perform poorly when applied to real water samples [4–6].\n\nMembranes that rely on size exclusion are expected to retain small particles poorly, because such particles can pass through the pores [CITATION NEEDED]. We therefore hypothesized that the surface charge of the membrane, rather than its pore size alone, determines how efficiently particles in this size range are retained. Graphene oxide membranes are suitable for testing this hypothesis, because their interlayer spacing can be tuned and their surface chemistry can be modified with amine groups [7]. [AUTHOR: state whether the membrane described below is based on amine-modified graphene oxide; the source text does not say so explicitly.]\n\nIn this study, we developed a charge-selective membrane (referred to here as ChargeNet and designated CSM-1) [AUTHOR: confirm whether ChargeNet and CSM-1 refer to the same membrane, and use one name throughout] and evaluated how effectively it removed microplastic particles from river water. The membrane removed 98.7% of particles in the 1–10 μm size range from real river water [AUTHOR: give uncertainty, number of replicates, particle concentration, flow conditions, and the sampling location and period of the river water]. The dataset of 1,200 samples obtained in this work has been made openly available for use by other researchers [AUTHOR: give the repository and accession details in the Data availability statement].",
+  "notes": "Revision notes\n\n1. Number count: \"10\" now appears twice, as in the source (\"below 10 μm\" and \"1–10 μm\"). In the hypothesis sentence, the repeated \"below 10 μm\" was replaced by \"particles in this size range\".\n2. Unsupported content removed: the statements about filtration of larger particles and about prepared suspensions were deleted because they are not in the source. The sentence now follows the source: filtration performance is limited for particles below 10 μm, and sensors perform poorly with real water samples [4–6].\n3. Repetition: the second \"limited\" was replaced with \"perform poorly when applied to\". This matches the source's \"struggle with\" and does not change how strong the claim is.\n4. Unsupported content removed: in the previous draft, detection methods \"differ widely in principle, size range and suitability\". That detail is not in the source, so it was removed. The source's \"intricate and multifaceted\" landscape is now reduced to a neutral statement that a range of methods has been developed.\n5. Claims weakened: \"pivotal threat\" became \"an increasing concern for ecosystem health\"; \"fail miserably\" became \"performance … is limited\"; and the \"key insight\" (surface charge, not pore size) is now presented as a hypothesis, with \"rather than its pore size alone\".\n6. The contribution list was turned into a closing paragraph of prose. \"Novel\", \"showcase\", \"democratize\" and \"dubbed\" were removed, and the coined names were introduced neutrally.\n7. Words such as \"In today's rapidly evolving world\", \"landscape\", \"delve\", \"Let us\", \"To this end\" and the contraction \"it's\" were removed.\n8. Placeholders inserted: [CITATION NEEDED] three times (concern for freshwater ecosystems; range of detection methods; poor retention of small particles by size exclusion). [AUTHOR] four times (whether the membrane is amine-modified graphene oxide; whether ChargeNet and CSM-1 are the same membrane; uncertainty, replicates, conditions and the river's sampling location and period for the 98.7% result; dataset repository details).\n9. All numbers (10 μm, 1–10 μm, 98.7%, 1,200), citation markers [1–3], [4–6] and [7], and the section number are unchanged, and no new ones were added.",
+  "rounds": [
+    {
+      "round": 0,
+      "counts": {
+        "register": {
+          "info": 0,
+          "warning": 0,
+          "error": 0
+        },
+        "quality": {
+          "info": 1,
+          "warning": 0,
+          "error": 0
+        },
+        "integrity": {
+          "info": 7,
+          "warning": 1,
+          "error": 0
+        }
+      },
+      "review_low": [],
+      "failed_features": [
+        "preserve-numbers"
+      ]
+    },
+    {
+      "round": 1,
+      "counts": {
+        "register": {
+          "info": 0,
+          "warning": 0,
+          "error": 0
+        },
+        "quality": {
+          "info": 1,
+          "warning": 0,
+          "error": 0
+        },
+        "integrity": {
+          "info": 7,
+          "warning": 0,
+          "error": 0
+        }
+      },
+      "review_low": [],
+      "failed_features": []
+    }
+  ],
+  "seconds": 89.2,
+  "final": {
+    "journal": "elsevier",
+    "field": "environmental",
+    "voice": "balanced",
+    "counts": {
+      "register": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 1,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 7,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "metrics": {
+      "words": 192,
+      "sentences": 9,
+      "paragraphs": 3,
+      "mean_sentence_length": 21.3,
+      "we_initial_sentence_ratio": 0.11,
+      "we_sentence_share": 0.22,
+      "we_past_share": 1.0,
+      "short_sentence_share": 0.0,
+      "mean_paragraph_words": 94.3,
+      "adjacent_paragraph_overlap": 0.16,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 4.9,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.44,
+      "quantities": 3,
+      "uncertainty_ratio": 0.0
+    },
+    "scorecard": [
+      {
+        "id": "self-evaluation",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Self-evaluation of the work",
+        "title_ko": "자기 평가적 수식어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "emphatic-signposting",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Emphatic signposting",
+        "title_ko": "강조 부사와 강조 표지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "priority-claims",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Priority and record claims",
+        "title_ko": "최초·최고 주장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "certainty-calibration",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Calibration of certainty to evidence",
+        "title_ko": "증거 강도에 맞춘 확신 수준",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "leaderboard-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Leaderboard framing of comparisons",
+        "title_ko": "순위표식 비교",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "deficit-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Prior work framed as failure",
+        "title_ko": "선행 연구를 실패로 규정",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "deficit-framing",
+          "score": 1,
+          "evidence": "current sensors perform poorly when applied to real water samples [4–6]",
+          "fix": "State the specific limitation reported in [4–6], for example the detection limit or the matrix interference observed in natural water."
+        }
+      },
+      {
+        "id": "impact-promises",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Promises of impact",
+        "title_ko": "파급효과에 대한 약속",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "author-centred-subjects",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Author-centred sentence subjects",
+        "title_ko": "저자 중심 주어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "we_initial_sentence_ratio": 0.11,
+          "we_sentence_share": 0.22
+        },
+        "review": {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "method-as-agent",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Method as an agent",
+        "title_ko": "방법을 행위자로 묘사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "reader-address",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Addressing the reader",
+        "title_ko": "독자에게 말 걸기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "voice-convention",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Voice convention of the target journal",
+        "title_ko": "목표 저널의 태(voice) 관례",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "fragmentation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Fragmented, punchy sentences",
+        "title_ko": "짧게 끊어 치는 문장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "mean_sentence_length": 21.3,
+          "short_sentence_share": 0.0,
+          "mean_paragraph_words": 94.3
+        },
+        "review": {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "explicit-logic",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Explicit causal and conditional relations",
+        "title_ko": "인과·조건 관계의 명시",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "connectives_per_sentence": 0.44
+        },
+        "review": {
+          "id": "explicit-logic",
+          "score": 1,
+          "evidence": "A range of methods has been developed to detect these particles in water [CITATION NEEDED]. However, the performance of existing filtration methods",
+          "fix": "Make 'However' contrast like with like, for example by first describing removal methods and then their limitation below 10 μm."
+        }
+      },
+      {
+        "id": "dramatic-punctuation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Dramatic punctuation and rhetorical devices",
+        "title_ko": "극적 구두점과 수사 장치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "paragraph-unity",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Paragraph development",
+        "title_ko": "문단 전개",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "over-correction",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Over-correction into stilted prose",
+        "title_ko": "과잉 교정(딱딱한 문체)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "promotional-verbs",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Dynamic and business verbs",
+        "title_ko": "역동적·비즈니스 동사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "metaphor",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Metaphors and idioms",
+        "title_ko": "은유와 관용구",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "coined-names",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Coined names and branding",
+        "title_ko": "신조어와 이름 붙이기",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "coined-names",
+          "score": 1,
+          "evidence": "referred to here as ChargeNet and designated CSM-1",
+          "fix": "Keep a single neutral designation (for example CSM-1) and describe the membrane by its composition."
+        }
+      },
+      {
+        "id": "ml-jargon",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "ML-community jargon outside ML",
+        "title_ko": "ML 커뮤니티 은어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "informal-register",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Informal register",
+        "title_ko": "구어체",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "llm-vocabulary",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Vocabulary over-represented in LLM output",
+        "title_ko": "LLM 특유 어휘",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "nomenclature",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Standard nomenclature, units and abbreviations",
+        "title_ko": "표준 명명법·단위·약어",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "metrics": {},
+        "review": {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "introduction-funnel",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Introduction as a funnel, not a pitch",
+        "title_ko": "깔때기형 서론",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "contribution-lists",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Enumerated contribution lists",
+        "title_ko": "기여 목록 나열",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "roadmap",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Paper roadmap",
+        "title_ko": "논문 구성 안내 문단",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "cross-references",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Cross-references and supplementary material",
+        "title_ko": "상호 참조 (Appendix, Section N vs Supplementary)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "cross-references",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "slide-formatting",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Slide-like formatting",
+        "title_ko": "슬라이드식 서식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "related-work-placement",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Separate 'Related Work' section",
+        "title_ko": "별도 Related Work 섹션",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "results-discussion-logic",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Observation, interpretation and comparison",
+        "title_ko": "관찰·해석·비교의 순서",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "ending",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Ending with outlook and future work",
+        "title_ko": "전망·향후 연구로 끝맺기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "statistical-language",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "'Significant' without statistics",
+        "title_ko": "통계 없는 'significant'",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "quantities-with-conditions",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Quantities with uncertainty and conditions",
+        "title_ko": "불확도와 조건을 갖춘 수치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "uncertainty_ratio": 0.0
+        },
+        "review": {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "comparison-basis",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Basis of comparison",
+        "title_ko": "비교의 근거",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "comparison-basis",
+          "score": 1,
+          "evidence": "the performance of existing filtration methods is limited for particles below 10 μm",
+          "fix": "Give the removal efficiencies reported in [4–6] for this size range so that the 98.7% value has a stated reference point."
+        }
+      },
+      {
+        "id": "tense",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Tense conventions",
+        "title_ko": "시제 관례",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "we_past_share": 1.0
+        },
+        "review": {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "preserve-numbers",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Numbers and units unchanged",
+        "title_ko": "숫자·단위 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-citations",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Citations unchanged, none invented",
+        "title_ko": "인용 보존, 인용 생성 금지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-crossrefs",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Cross-references unchanged",
+        "title_ko": "그림·표·식 참조 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "no-strengthening",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "No strengthened or invented claims",
+        "title_ko": "주장 강화·창작 금지",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "Graphene oxide membranes are suitable for testing this hypothesis, because their interlayer spacing can be tuned",
+          "fix": "The source does not state this link, so either confirm the rationale with the authors or keep only the factual description of graphene oxide properties."
+        }
+      },
+      {
+        "id": "placeholders",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Placeholders for missing information",
+        "title_ko": "누락 정보 자리표시자",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 7,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "section-architecture",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Section architecture",
+        "title_ko": "섹션 구성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "heading-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Heading style",
+        "title_ko": "소제목 스타일(수사적 vs 격식)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "title-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Title style",
+        "title_ko": "논문 제목 스타일",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "phrasal-verbs",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Phrasal verbs",
+        "title_ko": "구동사(이어동사)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "rhetorical-templates",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Rhetorical phrase templates",
+        "title_ko": "수사적 구문 템플릿 (not A but B 등)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "experiment-self-description",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Self-description of the experiments",
+        "title_ko": "실험에 대한 자기 수식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "expository-openers",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Lecture-style openers",
+        "title_ko": "강의식 문두 표현 (Let, Consider, Specifically)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "expository-openers",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "work-as-product",
+        "family": "register",
+        "dimension": "stance",
+        "title": "The work presented as a product",
+        "title_ko": "연구를 제품처럼 소개 (our method, this paper)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "work-as-product",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "informal-symbols",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Notation from slides and code",
+        "title_ko": "슬라이드·코드식 기호",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "latin-abbreviations",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Latin abbreviations and 'etc.'",
+        "title_ko": "라틴 약어(e.g., i.e., etc.)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "typographic-emphasis",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Typographic emphasis and numerals",
+        "title_ko": "강조 서체와 숫자 표기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "paragraph-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between paragraphs",
+        "title_ko": "문단 간 연결",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "adjacent_paragraph_overlap": 0.16
+        },
+        "review": {
+          "id": "paragraph-cohesion",
+          "score": 1,
+          "evidence": "A range of methods has been developed to detect these particles in water",
+          "fix": "Remove the detection sentence or connect it explicitly, because the study concerns removal by filtration rather than detection."
+        }
+      },
+      {
+        "id": "section-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between sections and with the aim",
+        "title_ko": "섹션 간 연결과 연구 목적의 일관성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "repetition",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Repeated phrases and sentences",
+        "title_ko": "중복 구문·문장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "repeated_4grams_per_1000_words": 0.0
+        },
+        "review": {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "monotony",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Monotonous openings and word echoes",
+        "title_ko": "단조로운 문장 시작과 단어 반복",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "concision",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Concision",
+        "title_ko": "간결성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "term-consistency",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "One concept, one term",
+        "title_ko": "용어 일관성",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "term-consistency",
+          "score": 1,
+          "evidence": "ChargeNet and designated CSM-1",
+          "fix": "Once the authors confirm the two names refer to the same membrane, use one designation throughout."
+        }
+      },
+      {
+        "id": "abbreviation-discipline",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Abbreviation discipline",
+        "title_ko": "약어 관리",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "units-and-numbering",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Unit notation and figure order",
+        "title_ko": "단위 표기와 그림 번호 순서",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "clear-reference",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Clear reference",
+        "title_ko": "지시어의 명확성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "sentence-length",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Readable sentence length",
+        "title_ko": "읽기 쉬운 문장 길이",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "sentence_length_sd": 4.9
+        },
+        "review": null
+      },
+      {
+        "id": "parallelism",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Parallelism and modifiers",
+        "title_ko": "병렬 구조와 수식어 위치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 164,
+        "excerpt": "...increasing concern for ecosystem health [CITATION NEEDED]. A range of methods has been developed...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 164,
+        "excerpt": "...increasing concern for ecosystem health [CITATION NEEDED]. A range of methods has been developed...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 164,
+        "excerpt": "...increasing concern for ecosystem health [CITATION NEEDED]. A range of methods has been developed...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 5,
+        "column": 505,
+        "excerpt": "...can be modified with amine groups [7]. [AUTHOR: state whether the membrane described below is based on amine-modified graphene oxide; the source text does not say so explicitly.]  In this study, we developed a charge-s...",
+        "message": "Placeholder for the authors: [AUTHOR: state whether the membrane described below is based on amine-modified graphene oxide; the source text does not say so explicitly.]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 110,
+        "excerpt": "...here as ChargeNet and designated CSM-1) [AUTHOR: confirm whether ChargeNet and CSM-1 refer to the same membrane, and use one name throughout] and evaluated how effectively it remove...",
+        "message": "Placeholder for the authors: [AUTHOR: confirm whether ChargeNet and CSM-1 refer to the same membrane, and use one name throughout]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 382,
+        "excerpt": "...–10 μm size range from real river water [AUTHOR: give uncertainty, number of replicates, particle concentration, flow conditions, and the sampling location and period of the river water]. The dataset of 1,200 samples obtained...",
+        "message": "Placeholder for the authors: [AUTHOR: give uncertainty, number of replicates, particle concentration, flow conditions, and the sampling location and period of the river water]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 641,
+        "excerpt": "...available for use by other researchers [AUTHOR: give the repository and accession details in the Data availability statement].",
+        "message": "Placeholder for the authors: [AUTHOR: give the repository and accession details in the Data availability statement]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "undefined-abbreviation",
+        "category": "consistency",
+        "severity": "info",
+        "line": 7,
+        "column": 103,
+        "excerpt": "...red to here as ChargeNet and designated CSM-1) [AUTHOR: confirm whether ChargeNet a...",
+        "message": "Abbreviation 'CSM' is not defined in this text.",
+        "suggestions": [
+          "Spell it out at first use, followed by the abbreviation in parentheses (if not defined earlier in the manuscript)."
+        ],
+        "family": "quality",
+        "features": [
+          "nomenclature"
+        ]
+      }
+    ],
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "deficit-framing",
+          "score": 1,
+          "evidence": "current sensors perform poorly when applied to real water samples [4–6]",
+          "fix": "State the specific limitation reported in [4–6], for example the detection limit or the matrix interference observed in natural water."
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "explicit-logic",
+          "score": 1,
+          "evidence": "A range of methods has been developed to detect these particles in water [CITATION NEEDED]. However, the performance of existing filtration methods",
+          "fix": "Make 'However' contrast like with like, for example by first describing removal methods and then their limitation below 10 μm."
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "coined-names",
+          "score": 1,
+          "evidence": "referred to here as ChargeNet and designated CSM-1",
+          "fix": "Keep a single neutral designation (for example CSM-1) and describe the membrane by its composition."
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "cross-references",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "comparison-basis",
+          "score": 1,
+          "evidence": "the performance of existing filtration methods is limited for particles below 10 μm",
+          "fix": "Give the removal efficiencies reported in [4–6] for this size range so that the 98.7% value has a stated reference point."
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "Graphene oxide membranes are suitable for testing this hypothesis, because their interlayer spacing can be tuned",
+          "fix": "The source does not state this link, so either confirm the rationale with the authors or keep only the factual description of graphene oxide properties."
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "expository-openers",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "work-as-product",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 1,
+          "evidence": "A range of methods has been developed to detect these particles in water",
+          "fix": "Remove the detection sentence or connect it explicitly, because the study concerns removal by filtration rather than detection."
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "term-consistency",
+          "score": 1,
+          "evidence": "ChargeNet and designated CSM-1",
+          "fix": "Once the authors confirm the two names refer to the same membrane, use one designation throughout."
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      ],
+      "summary": "The revision removes the source's hype, reader address, contribution list and LLM vocabulary, and uses clear placeholders where citations and experimental conditions are missing. The remaining issues are minor: the membrane still has two names, the opening paragraph shifts from detection to filtration without a clear link, the limitations of prior methods are not quantified, and one sentence states a rationale for using graphene oxide that the source does not give."
+    }
+  }
+}
