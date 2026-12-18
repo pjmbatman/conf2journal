@@ -11,6 +11,7 @@ guidance = """
 - Statements about societal or economic impact (decarbonization, cost) are placed in the introduction or a broader-context section, referenced, and phrased cautiously ("could contribute to"); techno-economic claims require an analysis or a citation.
 - Report statistics across devices or cells (mean ± standard deviation, number of devices) rather than only the best device.
 - "Harness" or "harvest" solar or thermal energy is an accepted phrase in this field.
+- Energy articles are among the most impersonal (in the corpus study, about 38 instances of we/our per 10,000 words, half the journal average and one sixth of the ML-conference rate) and use descriptive noun-phrase subheadings ("Electrochemical performance of full cells"), not declarative or rhetorical ones.
 """
 
 [lint]

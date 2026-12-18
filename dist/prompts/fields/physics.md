@@ -9,3 +9,4 @@ Experimental, theoretical and computational physics and astronomy. Mathematical 
 - Mathematical derivations may use "we" ("we obtain", "we find that") as is standard in physics; equations are part of sentences and are punctuated accordingly.
 - "Prove" is appropriate only for mathematical statements; experimental results "show", "demonstrate" or "provide evidence for".
 - Technical terms such as "emergent" (emergent phenomena), "landscape" (energy landscape), "lens" (optics) and "scaling law" (critical phenomena) are legitimate in physics and are kept.
+- Physics journals (Physical Review, for example) number sections and use appendices; "Section II" and "Appendix A" are acceptable there.

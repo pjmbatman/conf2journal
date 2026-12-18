@@ -15,6 +15,7 @@ Broad-audience journals that ask for clear, direct writing accessible to readers
 - Acknowledgements avoid effusive wording ("excellent assistance", "insightful comments").
 - Nature Human Behaviour explicitly removes novelty and priority claims and self-laudatory language at acceptance; treat this as good practice for all Nature journals.
 - Some fields require reporting summaries (for example solar cells and claims of lasing for physical sciences, and life-sciences reporting summaries); state the corresponding details in Methods.
+- Main-text cross-references point to figures and to Supplementary Information ("Supplementary Fig. 3", "Supplementary Note 2"), not to numbered sections or appendices; Methods comes after the Discussion.
 
 Front-matter elements (write them only when requested; these are the only places where bullet points are appropriate):
 - Summary paragraph (Nature) (ideally <= 200 words, referenced): basic introduction, rationale, 'Here we show' main conclusions, general context; no unnecessary numbers or acronyms

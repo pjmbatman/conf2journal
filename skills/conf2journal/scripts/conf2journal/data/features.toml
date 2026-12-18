@@ -180,6 +180,7 @@ rule = "Match each verb to the evidence: demonstrate/show only for direct, repro
 examples = [
   ["This clearly proves that fluorine drives the stabilization.", "These results suggest that the fluorine-rich interphase contributes to the improved stability."],
 ]
+evidence = "Corpus: journals hedge more with suggest (8.7 vs 4.2 per 10,000 words in the full table), could and 'consistent with' (3.2 vs 0.9); 'may' and 'possibly' do not differ."
 checks = ["lint:clearly", "lint:prove", "lint:causal-language"]
 judge = "Are any claims stated with more certainty than the described evidence supports (e.g., 'proves', 'clearly', causal verbs for correlations)?"
 
@@ -195,6 +196,7 @@ examples = [
   ["Our model beats all baselines by a large margin, achieving SOTA.", "The model gave a mean absolute error of 0.21 ± 0.01 eV, compared with 0.34 ± 0.02 eV for the best previously reported model [15] on the same test set."],
 ]
 variation = "CS journals (cs-ai, IEEE, ACM) accept 'baseline' and 'state of the art' as technical terms but not 'SOTA' or 'beats'."
+evidence = "Corpus: outperform 5.3 vs 0.3 per 10,000 words (75% vs 10% of papers); state-of-the-art 3.8 vs 0.3."
 checks = ["lint:sota", "lint:state-of-the-art", "lint:outperform"]
 judge = "Are comparisons framed as winning (beats, SOTA, by a large margin) instead of quantified differences with conditions?"
 
@@ -236,11 +238,12 @@ title = "Author-centred sentence subjects"
 title_ko = "저자 중심 주어"
 conference = "Most sentences begin with 'We' or 'Our method', and observations are reported as the authors' achievements (we achieve, we obtain, we observe a 2x gain)."
 journal = "Phenomena, materials, samples and results are the subjects of observations; 'we' is used for the authors' actions and decisions where the journal's voice allows."
-rule = "Make the phenomenon, material, sample or result the grammatical subject of observations ('The conductivity increased ...', 'Figure 2 shows ...'). Keep 'we' for the authors' actions and decisions if the voice setting allows it."
+rule = "Make the phenomenon, material, sample or result the grammatical subject of observations ('The conductivity increased ...', 'Figure 2 shows ...'). Keep 'we' for the authors' actions and decisions if the voice setting allows it, but in no more than about one sentence in seven, and do not begin consecutive sentences with 'We'."
 examples = [
   ["We achieve a 2x increase in conductivity, and we observe that annealing is key.", "The conductivity doubled after annealing at 400 °C, which indicates that the annealing step is required for ..."],
 ]
-checks = ["lint:we-subject-density", "metric:we_initial_sentence_ratio"]
+evidence = "Corpus (63 ML conference vs 74 journal papers): we/our/us 245 vs 74 per 10,000 words; sentences containing 'we' 35% vs 13%; 'We'-initial sentences 12% vs 4.7%. But 95% of journal articles use 'we': cap it, do not ban it."
+checks = ["lint:we-subject-density", "metric:we_initial_sentence_ratio", "metric:we_sentence_share"]
 judge = "Are observations and results reported with the authors as subject ('we achieve', 'we obtain') where the phenomenon or result could be the subject?"
 
 [[feature]]
@@ -266,7 +269,7 @@ conference = "The text talks to the reader: Let us, note that, as we will see, y
 journal = "The text reports; it does not address or guide the reader conversationally."
 rule = "Remove direct address of the reader and conversational guidance; state the point directly."
 examples = [
-  ["Note that, as we will see, you can tune the band gap.", "The band gap can be tuned by changing the Br content (Section 3.2)."],
+  ["Note that, as we will see, you can tune the band gap.", "The band gap can be tuned by changing the Br content."],
 ]
 checks = ["lint:reader-address"]
 judge = "Does the text address the reader conversationally (let us, note that, you, as we will see)?"
@@ -282,6 +285,7 @@ rule = "Apply the voice setting given in the Target section. In every setting, p
 examples = [
   ["(impersonal target) We synthesized the films by spin-coating.", "The films were deposited by spin-coating."],
 ]
+evidence = "Corpus: sentences with a passive 21% (conference) vs 49% (journal); every journal family was at or above 31% (JAMA lowest, Nature 55%), so the passive is normal in journals even where 'we' is encouraged."
 checks = ["lint:we-subject-density"]
 judge = "Does the voice match the target setting (active, balanced or impersonal) without gratuitous or agent-hiding passives?"
 
@@ -294,11 +298,12 @@ title = "Fragmented, punchy sentences"
 title_ko = "짧게 끊어 치는 문장"
 conference = "Reasoning is compressed into runs of very short sentences or fragments: 'Dendrites form. Cells fail. We fix this.'"
 journal = "Related statements are combined in complete sentences that state the relation between them."
-rule = "Combine runs of short sentences into complete sentences that state how the statements are related."
+rule = "Combine runs of short sentences into complete sentences that state how the statements are related (because, which, whereas, although). Aim for a mean of roughly 22-28 words per sentence, keep sentences under 10 words rare, and develop each paragraph over several sentences."
 examples = [
   ["Dendrites form. Cells short. Cells fail.", "Dendrites that form during plating can penetrate the separator and short-circuit the cell, which leads to failure."],
 ]
-checks = ["lint:fragmented-sentences", "metric:mean_sentence_length"]
+evidence = "Corpus: mean sentence length 21 vs 26 words; sentences under 10 words 10% vs 4%; paragraphs 93 vs 144 words (4.4 vs 5.5 sentences)."
+checks = ["lint:fragmented-sentences", "metric:mean_sentence_length", "metric:short_sentence_share", "metric:mean_paragraph_words"]
 judge = "Are there runs of short, punchy sentences or fragments where the logical relation is left implicit?"
 
 [[feature]]
@@ -326,6 +331,7 @@ rule = "Replace colon reveals, rhetorical questions and suspense phrases with de
 examples = [
   ["Why does this work? The answer: fluorine.", "The improvement is attributed to the fluorine-rich interphase, as discussed below."],
 ]
+evidence = "Corpus: rhetorical questions in 48% vs 10% of papers; em dashes do not differ (4.0 vs 2.7 per 10,000 words)."
 checks = ["lint:colon-reveal", "lint:em-dash", "lint:em-dash-density", "lint:rhetorical-question", "lint:exclamation", "lint:catch"]
 judge = "Does the text use colon reveals, rhetorical questions, em-dash asides or exclamation for effect?"
 
@@ -354,6 +360,7 @@ rule = "Do not over-correct: avoid stacked nominalizations ('the optimization of
 examples = [
   ["(over-corrected) It was found that an improvement of the stabilization of the interphase was obtained.", "The interphase became more stable."],
 ]
+evidence = "Corpus features that do NOT differ between the registers and should not be 'corrected': em dashes, sentence-initial This/These (even with a bare verb), However, Thus, may, possibly, 'Here, we', 'to our knowledge', and the share of paragraphs with a citation (44% in both)."
 checks = ["lint:nominal-chain", "lint:it-was-found"]
 judge = "Has the text become stilted (stacked nominalizations, repeated 'it was found that', agent-hiding passives)?"
 
@@ -371,6 +378,7 @@ examples = [
   ["We leverage in situ fluorination to unlock stable cycling.", "In situ fluorination was used to obtain stable cycling."],
 ]
 variation = "'Harness' or 'harvest' solar or thermal energy is accepted in energy science."
+evidence = "Corpus: leverage 7.1 vs 0.2 per 10,000 words; utilize 4.8 vs 1.8; showcase, underscore, unlock and harness almost confined to conference papers."
 checks = ["lint:promotional-verb"]
 judge = "Are dynamic or business verbs (leverage, unlock, boost, empower, tackle) used instead of plain verbs?"
 
@@ -443,6 +451,7 @@ rule = "Avoid vocabulary that is strongly over-represented in LLM-generated scie
 examples = [
   ["We delve into the intricate interplay, which underscores the pivotal role of fluorine.", "We examined how the fluorine content affects the interphase composition."],
 ]
+evidence = "Corpus: delve, showcase, underscore, navigate and landscape occur in 6-21% of 2023-2025 conference papers and almost never in journal articles."
 checks = ["lint:llm-boilerplate"]
 judge = "Does the text contain vocabulary typical of LLM output (delve, showcase, underscore, intricate, pivotal, realm)?"
 
@@ -473,6 +482,7 @@ rule = "Structure an Introduction as a funnel: broad referenced context, specifi
 examples = [
   ["In this paper, we propose a new additive that solves the dendrite problem.", "Lithium-metal anodes could substantially increase the energy density of rechargeable batteries [1, 2]. ..."],
 ]
+evidence = "Corpus: contribution statement in 54% of conference vs 7% of journal introductions; a final 'Here, we ...' paragraph in 40% of journal introductions vs 10%; both registers open broadly."
 checks = ["lint:pitch-opening"]
 judge = "Does the introduction move from broad referenced context to a specific gap and then to the aim of this study, rather than opening with the paper's own claim?"
 
@@ -488,6 +498,7 @@ examples = [
   ["Our contributions are: (1) we propose X; (2) we demonstrate Y.", "Here, we report X and show that it Y under Z conditions."],
 ]
 variation = "CS journals (cs-ai, IEEE, ACM) and many engineering journals accept a factual contribution summary."
+evidence = "Corpus: an introduction with a contribution statement and a list in 35% of conference papers and none of the journal articles."
 checks = ["lint:contribution-list", "lint:contribution-bullets"]
 judge = "Are contributions enumerated as a list rather than stated in prose (where the target does not accept lists)?"
 
@@ -503,7 +514,25 @@ examples = [
   ["The rest of this paper is organized as follows.", "(deleted)"],
 ]
 variation = "Common and acceptable in engineering and CS journals."
+evidence = "Corpus: roadmap paragraph in 13% of conference vs 3% of journal introductions."
 checks = ["lint:roadmap"]
+
+
+[[feature]]
+id = "cross-references"
+dimension = "discourse"
+title = "Cross-references and supplementary material"
+title_ko = "상호 참조 (Appendix, Section N vs Supplementary)"
+conference = "Pointers to numbered sections and appendices: 'as discussed in Section 3', 'see Appendix C for details', footnotes for asides."
+journal = "Pointers to figures, tables and the Supplementary Information ('Fig. 2b', 'Supplementary Fig. S3', 'Supplementary Note 2'); sections are unnumbered and referred to by name, if at all ('see Methods'); no footnotes in the main text."
+rule = "Point to figures, tables and Supplementary Information rather than to numbered sections and appendices; refer to sections by name ('see Methods') or not at all. Keep the source's figure and table numbers unchanged, and mark a needed supplementary pointer with an [AUTHOR: ...] placeholder rather than inventing its number."
+examples = [
+  ["Details are given in Appendix C, and Section 4 discusses the ablations.", "Synthesis details are given in the Supplementary Information [AUTHOR: confirm Supplementary Note number], and the control experiments are described below."],
+]
+evidence = "Corpus: 'Appendix' 15.7 vs 0.06 per 10,000 words (84% vs 3% of papers); 'Section N' 8.0 vs 0.4; 'Supplementary' 0.9 vs 18.2; figure call-outs 22 vs 62; footnotes in 62% vs 10% of papers."
+variation = "IEEE, ACM and physics journals number sections and use appendices; PNAS uses 'SI Appendix'; PLOS uses 'S1 Appendix'."
+checks = ["lint:cross-reference"]
+judge = "Does the text point to numbered sections or appendices where the target journal uses figures and Supplementary Information?"
 
 [[feature]]
 id = "slide-formatting"
@@ -516,6 +545,7 @@ rule = "Remove bold or italic run-in labels and convert main-text bullets to pro
 examples = [
   ["**Why it works.** Fluorine is key.", "The improvement is attributed to the fluorine content of the interphase."],
 ]
+evidence = "Corpus: paragraphs opening with a bold lead-in 16 vs 0.08 per 100 paragraphs (71% vs 3% of papers); run-in headings in 48% vs 0% of papers; list-item paragraphs 6.8% vs 1.7%."
 checks = ["lint:run-in-heading", "lint:main-text-bullets", "lint:teaser-caption"]
 judge = "Does the text use slide-like formatting (run-in bold labels, bullets in main text, 'overview of our approach' captions)?"
 
@@ -575,6 +605,7 @@ rule = "Use 'significant(ly)' only for statistical significance with the test an
 examples = [
   ["The coating significantly improves retention.", "The coating increased the capacity retention after 500 cycles from 62% to 91%."],
 ]
+evidence = "Corpus: 'significant' attached to a statistical test 2.9 vs 0.3 per 10,000 words; the overall rate of 'significant' does not differ."
 checks = ["lint:significant-without-statistics"]
 judge = "Is 'significant' used without a statistical test?"
 
@@ -613,11 +644,13 @@ title = "Tense conventions"
 title_ko = "시제 관례"
 conference = "Present tense for everything ('we train', 'the model achieves'), as in a talk."
 journal = "Past tense for the authors' procedures and observations; present tense for established knowledge and for what figures and tables show."
-rule = "Use the past tense for the authors' procedures and observations and the present tense for established facts and for describing figures and tables."
+rule = "Use the past tense for the authors' procedures and observations ('the films were annealed', 'we found that', 'the capacity decreased to'), and the present tense for established knowledge, for what figures and tables show, and for the conclusions drawn ('these results indicate'). Do not narrate the work as an ongoing present ('we use ... we train ... we find')."
 examples = [
   ["We anneal the films and the conductivity increases.", "The films were annealed at 400 °C, and the conductivity increased from ... Figure 2 shows ..."],
 ]
 variation = "Wiley Advanced abstracts use the present tense; ACS accepts present or past for results and conclusions."
+evidence = "Corpus: was/were 6.9 vs 157 per 10,000 words; past tense among verbs after 'we' 6% in conference papers vs 63% in journal articles (AUC 0.02, the most consistent difference measured)."
+checks = ["lint:present-tense-narration", "metric:we_past_share"]
 judge = "Do tenses follow journal conventions (past for own procedures and observations, present for established facts and figure descriptions)?"
 
 # ============================================================= integrity
@@ -688,6 +721,7 @@ examples = [
   ["## 4 Experiments\n## 5 Ablation Study", "## Results and discussion"],
 ]
 variation = "CS and engineering journals keep Method, Experiments and Related Work sections."
+evidence = "Corpus: a top-level Related Work section in 73% of conference papers and 0% of journal articles; Experiments 75% vs 3%; the commonest journal order was Introduction, Results, Discussion, Methods."
 checks = ["lint:conference-section-name", "lint:related-work-section"]
 judge = "Does the section architecture follow the target journal rather than the ML-conference template?"
 
@@ -698,13 +732,14 @@ title = "Heading style"
 title_ko = "소제목 스타일(수사적 vs 격식)"
 conference = "Rhetorical, catchy or question headings: 'Why does it work?', 'Putting it all together', 'Scaling up', 'X strikes back', 'A closer look at Y', 'Beyond Z'."
 journal = "Conventional main-section names; subsection headings that are descriptive noun phrases ('Synthesis and structural characterization') or, in journals that use them, plain declarative statements of the finding ('The interphase is enriched in LiF')."
-rule = "Use conventional names for main sections and descriptive subsection headings in the form preferred by the target journal (noun phrases, or plain declarative findings where the journal uses them). No questions, puns, colons, exclamations or catchy phrases in headings."
+rule = "Use conventional names for main sections and descriptive subsection headings in sentence case, in the form preferred by the target journal (noun phrases, or plain declarative findings where the journal uses them). No questions, puns, colons, exclamations, Title Case or catchy phrases in headings."
 examples = [
   ["### Why does fluorination help?", "### Origin of the improved cycling stability"],
   ["### Putting it all together: full cells", "### Performance of full cells with LiNi0.8Mn0.1Co0.1O2 cathodes"],
 ]
 variation = "Cell Press and many life-science journals use full-sentence declarative result headings; Nature limits subheadings to about 40 characters; IEEE and Elsevier number their sections."
-checks = ["lint:heading-question", "lint:heading-rhetorical"]
+evidence = "Corpus: Title Case in 69% of conference headings vs 17% of journal headings; question headings in 10% vs 1% of papers; declarative finding headings in 93% of life-science articles but 0% of energy and materials articles."
+checks = ["lint:heading-question", "lint:heading-rhetorical", "lint:heading-title-case"]
 judge = "Are headings conventional or descriptive (or plain declarative findings), rather than rhetorical, catchy or questions?"
 
 [[feature]]
@@ -731,10 +766,11 @@ title = "Phrasal verbs"
 title_ko = "구동사(이어동사)"
 conference = "find out, figure out, come up with, look into, look at, get, go up, end up, turn out, deal with, speed up."
 journal = "Single, precise verbs: determine, identify, develop, investigate, examine, obtain, increase, eventually, prove to be, address, accelerate."
-rule = "Replace informal phrasal verbs with a single precise verb (find out -> determine; come up with -> develop; look into -> investigate; get -> obtain or become; go up -> increase). Keep established technical phrasal verbs that are standard in journals (carry out, rule out, account for, give rise to)."
+rule = "Replace informal phrasal verbs with a single precise verb (find out -> determine; come up with -> develop; look into -> investigate; get -> obtain or become; go up -> increase; build on -> extend). Keep the formal multi-word verbs that are standard in journals (carry out, account for, give rise to, take into account, result in, rule out)."
 examples = [
   ["We wanted to find out why the capacity goes down, so we looked into the interphase.", "To determine the cause of the capacity decrease, the interphase was examined by XPS."],
 ]
+evidence = "Corpus: idiomatic phrasal verbs are rare in both registers (5.9 vs 2.8 per 10,000 words); 'find out', 'figure out' and 'come up with' never occurred in the journal corpus. Journals favour formal multi-word verbs: carried out 2.2 vs 0.4 (49% vs 10% of papers); determine 7.4 vs 2.6; examine 4.4 vs 1.4."
 checks = ["lint:phrasal-verb"]
 judge = "Are informal phrasal verbs used where a single precise verb is standard?"
 
@@ -745,12 +781,13 @@ title = "Rhetorical phrase templates"
 title_ko = "수사적 구문 템플릿 (not A but B 등)"
 conference = "Antithesis and amplification templates: 'not X, but Y', 'It's not just X — it's Y', 'not only ... but also', 'goes beyond', 'more than just', 'The key idea is', 'This is where X comes in', 'To this end', 'Intuitively'."
 journal = "The claim is stated directly with its basis; contrast is used only when an alternative is actually under discussion, and then plainly ('rather than', 'whereas')."
-rule = "Do not use contrast or amplification templates for effect. State the positive claim directly with its evidence; use 'whereas' or 'rather than' only for a real comparison; prefer 'both X and Y' to 'not only X but also Y'; delete presentation formulae such as 'The key idea is', 'To this end', 'Intuitively'."
+rule = "Do not use contrast or amplification templates for effect. State the positive claim directly with its evidence; use 'whereas' or 'rather than' only for a real comparison, and at most once or twice in a manuscript; prefer 'both X and Y' to 'not only X but also Y'; delete presentation formulae such as 'The key idea is', 'To this end', 'Intuitively'."
 examples = [
   ["The gain is not from the coating, but from the interphase.", "The improvement was attributed to the interphase rather than to the coating, because cells with the coating alone showed no improvement (Figure S4)."],
   ["Our additive not only stabilizes the anode but also improves rate capability.", "The additive stabilized the anode and improved the rate capability."],
 ]
-checks = ["lint:rhetorical-template"]
+evidence = "Corpus: 'not X but Y', 'not only ... but also', 'not just' and 'X, not Y' are rare in both human registers (under 2 per 10,000 words, no difference); their accumulation is an LLM habit, so the rule caps frequency instead of banning the construction."
+checks = ["lint:rhetorical-template", "lint:contrast-template-density"]
 judge = "Are rhetorical templates (not X but Y, not just, not only ... but also, the key idea is, to this end) used for effect rather than for a real comparison?"
 
 [[feature]]
@@ -766,6 +803,41 @@ examples = [
 ]
 checks = ["lint:hype-qualifiers"]
 
+
+
+[[feature]]
+id = "expository-openers"
+dimension = "phrasing"
+title = "Lecture-style openers"
+title_ko = "강의식 문두 표현 (Let, Consider, Specifically)"
+conference = "Textbook and lecture framing: 'Let x denote ...', 'Consider a system ...', 'Recall that ...', 'Specifically, ...', 'Note that ...' as habitual sentence openers."
+journal = "Declarative definitions in Methods ('where k is the rate constant'), and the detail stated directly without an announcing adverb."
+rule = "Introduce variables and assumptions declaratively ('where x is ...', 'It is assumed that ...') instead of 'Let/Consider/Recall/Suppose'; delete 'Specifically,' and 'Note that' as openers and state the detail directly."
+examples = [
+  ["Let c denote the concentration. Specifically, we vary c from 0.1 to 1 M.", "The concentration, c, was varied from 0.1 to 1 M."],
+]
+evidence = "Corpus: sentence-initial Let/Consider/Recall/Suppose 7.3 vs 0.1 per 10,000 words (65% vs 4% of papers); 'specifically' 7.1 vs 1.3; 'Note that' 6.3 vs 2.3."
+variation = "Mathematical derivations in physics and theory papers legitimately use 'Consider' and 'Let'."
+checks = ["lint:expository"]
+judge = "Are lecture-style openers (Let, Consider, Recall, Specifically, Note that) used habitually?"
+
+[[feature]]
+id = "work-as-product"
+dimension = "stance"
+title = "The work presented as a product"
+title_ko = "연구를 제품처럼 소개 (our method, this paper)"
+conference = "The paper presents an artefact: 'In this paper, we propose a novel framework', 'our method', 'the proposed approach', '(ours)' in tables."
+journal = "The article reports a study: 'In this study ...', 'the present work', and names the object by what it is (the Ni–Fe catalyst, the fluorinated electrolyte, the classifier); 'propose' is kept for hypotheses and mechanisms ('we propose that ...')."
+rule = "Refer to the work as 'this study' or 'the present work', not 'this paper'; name the method or material by what it is instead of 'our method' or 'the proposed approach'; use 'propose' for hypotheses and mechanisms, and 'developed', 'designed' or 'prepared' for methods and materials."
+examples = [
+  ["In this paper, we propose a novel framework. Our method outperforms the baselines.", "In this study, a graph-based classifier was developed for ... The classifier reached an F1 score of 0.83, compared with 0.79 for ..."],
+  ["We propose a new electrolyte additive.", "A fluorinated electrolyte additive was prepared and examined ..."],
+]
+evidence = "Corpus: 'our method/approach/framework/model' 18.0 vs 0.95 per 10,000 words (92% vs 26% of papers, AUC 0.93); 'this/our paper' 3.8 vs 0.33; 'this study' 0.79 vs 4.6; 'propose' 19.6 vs 3.2."
+variation = "CS and AI journals use 'our method' and 'we propose' more than other journals (still about one fifth of the conference rate)."
+checks = ["lint:self-reference"]
+judge = "Is the work presented as a product ('this paper', 'our method', 'the proposed framework', 'we propose a') rather than as a study whose object is named by what it is?"
+
 # =============================================================== symbols
 
 [[feature]]
@@ -773,13 +845,14 @@ id = "informal-symbols"
 dimension = "symbols"
 title = "Notation from slides and code"
 title_ko = "슬라이드·코드식 기호"
-conference = "~10 for approximately, 2x faster, arrows (→, ↑), &, w/, w.r.t., vs, and/or shorthand in running text."
+conference = "Shorthand from notes, code and slides: 2x faster, 1.8x as fast, arrows (→, ↑), &, w/, w.r.t., vs, and ~ for approximately where the journal objects to it."
 journal = "Words in running text: approximately 10, twofold, leads to, and, with, with respect to, versus; symbols only in equations, tables and reaction schemes."
-rule = "In running text write out approximately (or ca.), n-fold or 'by a factor of n', 'leads to', 'and', 'with', 'with respect to' and 'versus'; keep symbols for equations, units, tables and chemical reaction arrows."
+rule = "In running text write n-fold or 'by a factor of n' for comparisons, and 'leads to', 'and', 'with', 'with respect to' and 'versus' instead of arrows and shorthand. Keep the symbols journals use: en dashes for ranges (20–40 °C), % and SI units, ± for uncertainties, × for dimensions, magnification and scientific notation, and ~ or ca. for approximate values where the target journal accepts them."
 examples = [
   ["Fluorination gives ~2x higher CE w/ 3 mA cm−2 → stable cycling.", "Fluorination approximately doubled the Coulombic efficiency at 3 mA cm−2 and resulted in stable cycling."],
 ]
 variation = "'ca.' is common in chemistry journals; reaction arrows are standard in chemical equations."
+evidence = "Corpus: journals use more symbols than conference papers, not fewer: en-dash ranges 13 vs 0.2, % 37 vs 11, ~ before numbers 5.6 vs 0.2, ± 3.9 vs 0.3 per 10,000 words. What marks conference prose is shorthand (w.r.t. 0.64 vs 0, & 1.4 vs 0.35) and × used for comparisons."
 checks = ["lint:tilde-approx", "lint:times-x", "lint:arrow-symbol", "lint:ampersand"]
 judge = "Are slide or code symbols (~, 2x, arrows, &, w.r.t.) used in running text?"
 
@@ -794,6 +867,7 @@ rule = "Use e.g. and i.e. only inside parentheses; in running text write 'for ex
 examples = [
   ["Several salts, e.g., LiFSI, LiTFSI etc., were tested.", "Several salts (LiFSI, LiTFSI and LiPF6) were tested."],
 ]
+evidence = "Corpus: e.g. 9.2 vs 2.3 and i.e. 11.5 vs 3.4 per 10,000 words."
 checks = ["lint:latin-in-prose"]
 
 [[feature]]
@@ -807,6 +881,7 @@ rule = "Remove bold or capitalized emphasis inside sentences; do not start sente
 examples = [
   ["This is **critical**. 128 cells were cycled at 25°C.", "A total of 128 cells were cycled at 25 °C."],
 ]
+evidence = "Corpus: bold spans in running prose 32 vs 16 per 10,000 words; in journals bold is almost only for compound numbers (ACS, RSC, Wiley) and panel labels."
 checks = ["lint:inline-emphasis", "lint:numeral-start", "lint:unit-spacing"]
 
 # ============================================================== cohesion
@@ -822,6 +897,7 @@ rule = "Open each paragraph with a sentence that connects it to the previous par
 examples = [
   ["(previous paragraph on SEI composition) Full cells were also tested.", "To determine whether the LiF-rich interphase also stabilizes full cells, Li||NMC811 cells were assembled ..."],
 ]
+evidence = "Corpus: journal paragraphs share slightly more content words with their neighbours (Jaccard 0.103 vs 0.088), whereas conference paragraphs more often open with a transition word (18% vs 13%)."
 checks = ["lint:paragraph-disconnect", "metric:adjacent_paragraph_overlap"]
 judge = "Does each paragraph clearly follow from the previous one (topic continuity or explicit logical relation)?"
 

@@ -10,3 +10,4 @@ Materials science and nanoscience: synthesis and processing, structure, properti
 - Use established terms (grain boundary, defect density, dopant, phase transition, crystallinity) rather than coined descriptions; define every acronym for a material or process at first use.
 - Descriptions of microscopy images say what is visible ("TEM images showed lattice fringes with a spacing of 0.34 nm, consistent with the (002) plane"), not what is impressive.
 - "Super-" prefixes (superconductivity, supercapacitor, superhydrophobic) are technical terms and are not informal language.
+- Materials articles are among the most impersonal (in the corpus study, about 38 instances of we/our per 10,000 words, half the journal average) and use descriptive noun-phrase subheadings ("Synthesis and characterization of Cu2(CuTCPP) nanosheets"), not declarative or rhetorical ones. Bold compound numbers are a chemistry convention, not emphasis.

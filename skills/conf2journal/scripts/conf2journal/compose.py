@@ -24,6 +24,9 @@ CATEGORY_TITLES = {
     "slide-formatting": "Slide-like formatting",
     "over-correction": "Over-correction (stilted prose)",
     "wordiness": "Wordiness",
+    "self-reference": "The work presented as a product",
+    "cross-reference": "Cross-references",
+    "expository": "Lecture-style openers",
 }
 
 VOICE_TEXT = {

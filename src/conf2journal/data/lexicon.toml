@@ -19,21 +19,21 @@
 
 [[term]]
 id = "emphatic-opener"
-display = "Crucially, / Remarkably, / Strikingly, / Excitingly, / Impressively, / Intriguingly, / Surprisingly, (sentence-initial)"
+display = "Crucially, / Remarkably, / Excitingly, / Impressively, / Astonishingly, (sentence-initial)"
 category = "intensifier"
 severity = "warning"
 sentence_initial = true
-patterns = ['(Crucially|Remarkably|Strikingly|Excitingly|Impressively|Astonishingly|Intriguingly|Critically|Surprisingly|Fascinatingly)\b,?']
+patterns = ['(Crucially|Remarkably|Excitingly|Impressively|Astonishingly|Critically|Fascinatingly|Amazingly|Incredibly)\b,?']
 alternatives = ["(delete)", "However,", "In addition,", "By contrast,", "Consequently,"]
 note = "Emphatic sentence adverbs announce importance instead of demonstrating it; use a logical connective or none."
 
 [[term]]
 id = "soft-opener"
-display = "Notably, / Importantly, / Interestingly, / Significantly, (sentence-initial, when frequent)"
+display = "Notably, / Importantly, / Interestingly, / Surprisingly, / Strikingly, / Significantly, (sentence-initial, when frequent)"
 category = "intensifier"
 severity = "info"
 sentence_initial = true
-patterns = ['(Notably|Importantly|Interestingly|Significantly)\b,']
+patterns = ['(Notably|Importantly|Interestingly|Significantly|Surprisingly|Unexpectedly|Intriguingly|Strikingly|Unsurprisingly)\b,']
 alternatives = ["(delete)", "In addition,", "This result indicates that"]
 note = "Acceptable occasionally in journals, but conference-style text uses them in nearly every paragraph."
 
@@ -41,7 +41,7 @@ note = "Acceptable occasionally in journals, but conference-style text uses them
 id = "intensifier-adverb"
 display = "dramatic(ally), drastically, vastly, massively, tremendously, incredibly, extremely"
 category = "intensifier"
-severity = "warning"
+severity = "info"
 patterns = ['\bdramatic\b(?! (play|art|arts|irony))', '\b(dramatically|drastically|vastly|massively|tremendously|hugely|immensely|incredibly|extremely)\b']
 alternatives = ["(give the number)", "markedly", "substantially", "by a factor of N"]
 note = "Replace intensity adverbs with the magnitude of the change."
@@ -225,7 +225,7 @@ note = "Many journals discourage novelty claims; newness should follow from the 
 id = "groundbreaking"
 display = "groundbreaking, cutting-edge, breakthrough, revolutionary, first-of-its-kind, world-class, innovative, unparalleled"
 category = "promotional-adjective"
-severity = "error"
+severity = "warning"
 patterns = ['\bground-?breaking\b', '\bcutting-edge\b', '\bbreakthrough\b', '\brevolutionary\b', '\bfirst-of-its-kind\b', '\bone-of-a-kind\b', '\bworld-class\b', '\binnovative\b', '\bunparalleled\b', '\bunrivall?ed\b']
 alternatives = ["(delete)", "new", "recent", "(state the measured improvement)"]
 note = "Self-evaluation that reviewers and editors read as hype."
@@ -306,10 +306,10 @@ note = "Idiom or metaphor; use the literal statement."
 
 [[term]]
 id = "paradigm"
-display = "paradigm shift, new paradigm, a new era, next-generation"
+display = "paradigm shift, new paradigm, a new era"
 category = "metaphor"
 severity = "warning"
-patterns = ['\bparadigm shift\b', '\bnew paradigm\b', '\ba new era\b', '\bthe era of\b', '\bnext[- ]generation\b']
+patterns = ['\bparadigm shift\b', '\bnew paradigm\b', '\ba new era\b', '\bthe era of\b']
 alternatives = ["(describe the change)", "new approach", "recent"]
 note = "Inflated framing of incremental change."
 
@@ -399,10 +399,10 @@ note = "ML jargon; define it or use the general term."
 
 [[term]]
 id = "outperform"
-display = "consistently outperforms, by a large margin, beats"
+display = "outperform(s), consistently outperforms, by a large margin, beats"
 category = "ml-jargon"
 severity = "info"
-patterns = ['\b(consistently |significantly |substantially )?outperform(s|ed|ing)? .{0,60}\bby a (large|wide|significant|substantial) margin\b', '\bconsistently outperform(s|ed|ing)?\b', '\bbeat(s)? (all|the previous|previous|existing|prior|the baseline|baselines)\b']
+patterns = ['\b(consistently |significantly |substantially )?outperform(s|ed|ing)? .{0,60}\bby a (large|wide|significant|substantial) margin\b', '\b(consistently )?outperform(s|ed|ing)?\b(?! .{0,60}\bby a (large|wide|significant|substantial) margin)', '\bbeat(s)? (all|the previous|previous|existing|prior|the baseline|baselines)\b']
 alternatives = ["exceeds X by N", "yields a higher Y than"]
 note = "Leaderboard framing; report the difference with uncertainty."
 
@@ -440,7 +440,7 @@ id = "clearly"
 display = "clearly, obviously, undoubtedly, of course, it is clear that"
 category = "priority-claim"
 severity = "info"
-patterns = ['\b(clearly|obviously|undoubtedly|unquestionably|undeniably|indisputably|certainly)\b', '\bof course\b', '\bit is (clear|evident|obvious) that\b']
+patterns = ['\b(obviously|undoubtedly|unquestionably|undeniably|indisputably|certainly)\b', '\bclearly,', '\bclearly (show|shows|showed|demonstrate|demonstrates|demonstrated|prove|proves|proved|indicate|indicates|indicated|establish|establishes|confirm|confirms|confirmed|reveal|reveals|revealed|outperform|outperforms|superior|better)\b', '\bof course\b', '\bit is (clear|evident|obvious) that\b']
 alternatives = ["(delete)", "The data indicate that"]
 note = "Asserts certainty instead of showing evidence."
 
@@ -481,7 +481,7 @@ id = "informal-quantity"
 display = "a lot of, lots of, huge, super, pretty good, kind of, basically"
 category = "informal"
 severity = "warning"
-patterns = ['\ba lot of\b', '\blots of\b', '\btons of\b', '\bhuge\b', '\bsuper\b(?![- ]?(conduct|capacit|cell|lattice|critical|saturat|structur|position|natant|oxide|heat|fluid|cooled|cooling|hydrophob|resolution|exchange|symmetr|massive|nova|charg))', '\bpretty (good|much|well)\b', '\bkind of\b', '\bbasically\b']
+patterns = ['\ba lot of\b', '\blots of\b', '\btons of\b', '\bhuge\b', '\bsuper\b(?![- ]?(P\b|dehydrated|dry|conduct|capacit|cell|lattice|critical|saturat|structur|position|natant|oxide|heat|fluid|cooled|cooling|hydrophob|resolution|exchange|symmetr|massive|nova|charg))', '\bpretty (good|much|well)\b', '\bkind of\b', '\bbasically\b']
 alternatives = ["many", "much", "large", "considerable", "(give the number)"]
 note = "Colloquial; journals require precise quantities."
 
@@ -619,7 +619,7 @@ note = "Informal phrasal verb."
 id = "pv-look-into"
 display = "look into, look at, look for"
 category = "phrasal-verb"
-severity = "warning"
+severity = "info"
 patterns = ['\b(look|looks|looked|looking) (into|at|for)\b']
 alternatives = ["investigate", "examine", "search for", "consider"]
 note = "Informal phrasal verb."
@@ -653,10 +653,10 @@ note = "Informal phrasal verb for a change in quantity."
 
 [[term]]
 id = "pv-end-up"
-display = "end up, turn out (to be)"
+display = "end up, it turns out that"
 category = "phrasal-verb"
 severity = "warning"
-patterns = ['\b(end|ends|ended|ending) up\b', '\b(turn|turns|turned) out( to be| that)?\b']
+patterns = ['\b(end|ends|ended|ending) up\b', '\b(turn|turns|turned) out that\b']
 alternatives = ["eventually", "result in", "proved to be", "was found to be"]
 note = "Narrative phrasal verb."
 
@@ -675,19 +675,19 @@ note = "Phrasal verb with a precise single-verb equivalent in academic register.
 id = "not-x-but-y"
 display = "not X, but Y / It is not X; it is Y (antithesis reveal)"
 category = "rhetorical-template"
-severity = "warning"
+severity = "info"
 patterns = ['\b(is|are|was|were|lies|lie) not (just |merely |simply |only )?(in |about |a |an |the )?\w+( \w+){0,3}, but (rather )?(in |about |a |an |the )?\w+', '\bit(\x27s| is) not (just |merely |simply |only )?(about )?\w+( \w+){0,4}[;,\u2014-]+ it(\x27s| is)\b', '\bnot because \w+( \w+){0,5}, but because\b']
 alternatives = ["(state the positive claim directly, with its evidence)", "rather than (only when an alternative is actually discussed)"]
-note = "Antithesis used for rhetorical effect, very frequent in LLM and conference prose; journals state the claim directly."
+note = "Antithesis for rhetorical effect. Rare in human conference and journal prose alike (under 1 per 10,000 words in both corpora); repeated use is an LLM habit. One use for a real contrast is fine; the linter warns when such templates accumulate."
 
 [[term]]
 id = "not-just"
 display = "not just / not merely / more than just / goes beyond"
 category = "rhetorical-template"
-severity = "warning"
+severity = "info"
 patterns = ['\bnot (just|merely|simply) (a|an|the|about|for|to|in)\b', '\bmore than (just|merely|simply)\b', '\bgo(es)? (well )?beyond (merely |simply |just )?\w+ing\b', '\bgoes? far beyond\b']
 alternatives = ["also", "in addition to", "(state what it does)"]
-note = "Amplifying contrast template; state what the work does."
+note = "Amplification template. Equally rare in human conference and journal prose; repeated use is an LLM habit. State what the thing does."
 
 [[term]]
 id = "not-only-but-also"
@@ -714,7 +714,7 @@ category = "rhetorical-template"
 severity = "info"
 sentence_initial = true
 patterns = ['(To this end|Intuitively|At a high level|Concretely|In a nutshell|Simply put|Put simply|Put differently|Long story short|In plain terms|Somewhat surprisingly|Perhaps surprisingly|Unsurprisingly)\b,?']
-alternatives = ["(delete)", "For this purpose,", "Specifically,", "In other words, (sparingly)"]
+alternatives = ["(delete)", "For this purpose,", "In other words, (sparingly)"]
 note = "Connective formulae characteristic of ML conference prose."
 
 [[term]]
@@ -732,21 +732,21 @@ note = "Self-description of the quality of the authors' own experiments; describ
 id = "tilde-approx"
 display = "~10 (tilde for approximately)"
 category = "symbols"
-severity = "warning"
+severity = "info"
 case_sensitive = true
 patterns = ['(?<![\w~])~\s?\d']
 alternatives = ["approximately 10", "about 10", "ca. 10 (chemistry)"]
-note = "A tilde for 'approximately' is informal in running text."
+note = "Many journal articles use ~ before numbers in Results (corpus: 40% of journal articles), but several style guides (ACS, RSC, Elsevier) prefer 'approximately' or 'ca.' in running text; follow the target journal."
 
 [[term]]
 id = "times-x"
-display = "2x faster, 10× (multiplier written with x/×)"
+display = "2x faster, 1.8× as fast (comparison written with x/×)"
 category = "symbols"
 severity = "warning"
 case_sensitive = true
-patterns = ['\b\d+(\.\d+)?[x×](?=[\s,.;:)\-]|$)', '\b\d+(\.\d+)?\s?[x×]\s(faster|slower|more|fewer|less|larger|smaller|higher|lower|improvement|reduction|speed-?up|increase|decrease|better|worse|gain)']
+patterns = ['\b\d+(\.\d+)?\s?[x×]\s(as|than)\b', '\b\d+(\.\d+)?\s?[x×]\s(faster|slower|more|fewer|less|larger|smaller|higher|lower|improvement|reduction|speed-?up|increase|decrease|better|worse|gain)']
 alternatives = ["twofold", "two times", "by a factor of 10", "an order of magnitude"]
-note = "Multipliers written as 2x are informal; scientific notation such as 3 × 10^5 is not affected."
+note = "Comparisons written as 2x faster are informal; write twofold or 'by a factor of 2'. Scientific notation (3 × 10^5), dimensions (5 × 5 × 1), washes (3×) and magnifications (100×) are not affected."
 
 [[term]]
 id = "arrow-symbol"
@@ -764,7 +764,7 @@ display = "& and w/, w/o, w.r.t., a.k.a., b/c in prose"
 category = "symbols"
 severity = "warning"
 case_sensitive = true
-patterns = ['(?<=[a-z]) & (?=[a-z])', '\bw/o?\b', '\bw\.r\.t\.?', '\ba\.k\.a\.?', '\bb/c\b', '\bvs\b(?!\.)']
+patterns = ['(?<=[a-z]) & (?=[a-z])', '\bw/o?(?![\w/])', '\bw\.r\.t\.?', '\ba\.k\.a\.?', '\bb/c\b']
 alternatives = ["and", "with", "without", "with respect to", "also known as", "because", "versus"]
 note = "Symbols and shorthand from notes and slides."
 
@@ -795,7 +795,7 @@ display = "25°C, 10mA, 5nm (no space between value and unit)"
 category = "symbols"
 severity = "warning"
 case_sensitive = true
-patterns = ['\b\d+(\.\d+)?(°C|°F|K|nm|μm|µm|mm|cm|km|mg|kg|mL|μL|µL|mA|mV|kV|V|W|kW|MW|Hz|kHz|MHz|GHz|eV|meV|keV|mol|mmol|mM|μM|µM|nM|Pa|kPa|MPa|GPa|bar|mAh|Wh|kWh|h|min|ms|μs|ns|ps|fs)\b(?!-)', '\b\d+°\s+C\b']
+patterns = ['(?<!Fig\. )(?<!Figs\. )(?<!Figure )(?<!Fig\.)\b\d+(\.\d+)?(°C|°F|K|nm|μm|µm|mm|cm|km|mg|kg|mL|μL|µL|mA|mV|kV|V|W|kW|MW|Hz|kHz|MHz|GHz|eV|meV|keV|mol|mmol|mM|μM|µM|nM|Pa|kPa|MPa|GPa|bar|mAh|Wh|kWh|h|min|ms|μs|ns|ps|fs)\b(?!-)', '\b\d+°\s+C\b']
 alternatives = ["25 °C", "10 mA", "5 nm"]
 note = "SI style puts a space between a number and its unit (exceptions: %, °, ′, ″ for angles)."
 
@@ -837,3 +837,88 @@ severity = "info"
 patterns = ['\b(protects?|protected) against\b', '\b(prevents?|prevented)\b', '\b(causes|caused)\b(?! by)', '\b(drives?|drove)\b', '\bis (the )?(master regulator|driver|cause) of\b', '\bis responsible for\b']
 alternatives = ["is associated with", "was associated with a lower risk of", "is required for (with intervention evidence)"]
 note = "Causal verb; justified only by interventional evidence (randomized trial, knockout, rescue). For observational data use 'is associated with'."
+
+# ====================================================== self-reference (corpus)
+# Rates per 10,000 words, conference (C) vs journal (J) corpus; see research/corpus_study/report.md.
+
+[[term]]
+id = "our-method"
+display = "our method / our approach / our framework / our model / the proposed method"
+category = "self-reference"
+severity = "info"
+patterns = ['\bour (proposed |new )?(method|approach|framework|model|algorithm|pipeline|technique|architecture|system)s?\b', '\bthe proposed (method|approach|framework|model|algorithm|pipeline|technique|architecture|system)s?\b', '\(ours\)']
+alternatives = ["(name what it is: the Ni–Fe catalyst, the fluorinated electrolyte, the classifier)", "this approach", "the method described here"]
+note = "The work presented as a product. Corpus: 'our method/approach/...' 18.0 vs 0.95 per 10k words (92% vs 26% of papers)."
+
+[[term]]
+id = "this-paper"
+display = "this paper / our paper / In this paper, we"
+category = "self-reference"
+severity = "info"
+patterns = ['\b(this|our) paper\b']
+alternatives = ["this study", "the present work", "here"]
+note = "Journals refer to the study, not the paper. Corpus: 'this/our paper' 3.8 vs 0.33 per 10k words; 'this study' 0.79 vs 4.6."
+
+[[term]]
+id = "propose-artefact"
+display = "we propose a/an/the X (for a method or system)"
+category = "self-reference"
+severity = "info"
+patterns = ['\bwe (propose|introduce|present) (a|an|the|our|two|three|several|new)\b(?! (hypothesis|mechanism|model in which|scenario))']
+alternatives = ["We developed", "We designed", "We prepared", "(describe what was done)", "we propose that (for hypotheses and mechanisms)"]
+note = "In journals 'propose' is mostly reserved for hypotheses and mechanisms ('we propose that ...'). Corpus: 'propose' 19.6 vs 3.2 per 10k words."
+
+# ================================================== cross-references (corpus)
+
+[[term]]
+id = "appendix-ref"
+display = "Appendix B, see the appendix"
+category = "cross-reference"
+severity = "warning"
+case_sensitive = true
+patterns = ['(?<!SI )(?<!S\d )\b(Appendix|Appendices|appendix)\b(?! (table|figure))']
+alternatives = ["Supplementary Note 2", "Supplementary Fig. S3", "Supporting Information", "SI Appendix (PNAS)"]
+note = "Conference papers point to appendices; journals point to Supplementary Information. Corpus: 'Appendix' 15.7 vs 0.06 per 10k words (84% vs 3% of papers)."
+
+[[term]]
+id = "section-number-ref"
+display = "Section 4, Sec. 3.2, §5"
+category = "cross-reference"
+severity = "info"
+case_sensitive = true
+patterns = ['\b(Section|Sections|Sec\.|Secs\.)\s?~?\d', '§\s?\d']
+alternatives = ["(refer to the section by name, or delete)", "as described in Methods", "(see below)"]
+note = "Most science journals do not number sections. Corpus: 'Section N' 8.0 vs 0.4 per 10k words. IEEE and ACM number sections."
+
+# ================================================ expository openers (corpus)
+
+[[term]]
+id = "imperative-opener"
+display = "Let ..., Consider ..., Recall that ..., Suppose ... (sentence-initial)"
+category = "expository"
+severity = "info"
+sentence_initial = true
+case_sensitive = true
+patterns = ['(Let|Consider|Recall|Suppose|Assume)\b(?! us\b)']
+alternatives = ["where x is ...", "For a system with ...", "As described above, ...", "It is assumed that ..."]
+note = "Textbook and lecture framing addressed to the reader. Corpus: 7.3 vs 0.1 per 10k words; journals introduce variables declaratively in Methods ('where k is the rate constant')."
+
+[[term]]
+id = "specifically-opener"
+display = "Specifically, / More specifically, / Concretely, (sentence-initial)"
+category = "expository"
+severity = "info"
+sentence_initial = true
+case_sensitive = true
+patterns = ['(More |To be more )?[Ss]pecifically,']
+alternatives = ["(delete and state the detail)", "In particular,", "(merge with the previous sentence)"]
+note = "Conference prose habitually announces the detail before giving it. Corpus: 'specifically' 7.1 vs 1.3 per 10k words."
+
+[[term]]
+id = "build-upon"
+display = "build on / build upon (prior work)"
+category = "phrasal-verb"
+severity = "info"
+patterns = ['\b(build|builds|building|built) (up)?on (the |this |these |prior |previous |recent |existing |our |their )?(work|works|idea|ideas|insight|insights|success|framework|approach|method|line|findings|results|studies)\b']
+alternatives = ["extends", "is based on", "follows the approach of"]
+note = "Corpus: 'build on/upon' 1.7 vs 0.1 per 10k words."

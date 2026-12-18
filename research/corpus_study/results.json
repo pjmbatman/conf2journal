@@ -11560,7 +11560,7 @@
   "sym_em_dash": {
    "name": "sym_em_dash",
    "category": "punctuation / symbol",
-   "description": "em_dash",
+   "description": "em dash —",
    "unit": "per 10k words",
    "rate_C": 3.964,
    "docfreq_C": 0.349,
@@ -11606,7 +11606,7 @@
   "sym_spaced_en_dash": {
    "name": "sym_spaced_en_dash",
    "category": "punctuation / symbol",
-   "description": "spaced_en_dash",
+   "description": "spaced en dash ' – ' (parenthetical)",
    "unit": "per 10k words",
    "rate_C": 1.435,
    "docfreq_C": 0.19,
@@ -11652,7 +11652,7 @@
   "sym_en_dash_range": {
    "name": "sym_en_dash_range",
    "category": "punctuation / symbol",
-   "description": "en_dash_range",
+   "description": "en dash in numeric range (20–40)",
    "unit": "per 10k words",
    "rate_C": 0.227,
    "docfreq_C": 0.048,
@@ -11698,7 +11698,7 @@
   "sym_double_hyphen": {
    "name": "sym_double_hyphen",
    "category": "punctuation / symbol",
-   "description": "double_hyphen",
+   "description": "double hyphen --",
    "unit": "per 10k words",
    "rate_C": 0.0,
    "docfreq_C": 0.0,
@@ -11718,7 +11718,7 @@
   "sym_colon": {
    "name": "sym_colon",
    "category": "punctuation / symbol",
-   "description": "colon",
+   "description": "colon (not ratio)",
    "unit": "per 10k words",
    "rate_C": 38.204,
    "docfreq_C": 1.0,
@@ -11810,7 +11810,7 @@
   "sym_paren_open": {
    "name": "sym_paren_open",
    "category": "punctuation / symbol",
-   "description": "paren_open",
+   "description": "opening parenthesis",
    "unit": "per 10k words",
    "rate_C": 119.179,
    "docfreq_C": 1.0,
@@ -11856,7 +11856,7 @@
   "sym_eg": {
    "name": "sym_eg",
    "category": "punctuation / symbol",
-   "description": "eg",
+   "description": "e.g.",
    "unit": "per 10k words",
    "rate_C": 9.211,
    "docfreq_C": 0.857,
@@ -11902,7 +11902,7 @@
   "sym_ie": {
    "name": "sym_ie",
    "category": "punctuation / symbol",
-   "description": "ie",
+   "description": "i.e.",
    "unit": "per 10k words",
    "rate_C": 11.476,
    "docfreq_C": 0.794,
@@ -11948,7 +11948,7 @@
   "sym_etc": {
    "name": "sym_etc",
    "category": "punctuation / symbol",
-   "description": "etc",
+   "description": "etc.",
    "unit": "per 10k words",
    "rate_C": 0.755,
    "docfreq_C": 0.222,
@@ -11994,7 +11994,7 @@
   "sym_vs": {
    "name": "sym_vs",
    "category": "punctuation / symbol",
-   "description": "vs",
+   "description": "vs. / versus",
    "unit": "per 10k words",
    "rate_C": 0.982,
    "docfreq_C": 0.317,
@@ -12040,7 +12040,7 @@
   "sym_wrt": {
    "name": "sym_wrt",
    "category": "punctuation / symbol",
-   "description": "wrt",
+   "description": "w.r.t.",
    "unit": "per 10k words",
    "rate_C": 0.642,
    "docfreq_C": 0.032,
@@ -12069,7 +12069,7 @@
   "sym_cf": {
    "name": "sym_cf",
    "category": "punctuation / symbol",
-   "description": "cf",
+   "description": "cf.",
    "unit": "per 10k words",
    "rate_C": 0.944,
    "docfreq_C": 0.079,
@@ -12111,7 +12111,7 @@
   "sym_tilde_approx": {
    "name": "sym_tilde_approx",
    "category": "punctuation / symbol",
-   "description": "tilde_approx",
+   "description": "~ before a number (approximately)",
    "unit": "per 10k words",
    "rate_C": 0.189,
    "docfreq_C": 0.063,
@@ -12157,7 +12157,7 @@
   "sym_approx_sign": {
    "name": "sym_approx_sign",
    "category": "punctuation / symbol",
-   "description": "approx_sign",
+   "description": "≈",
    "unit": "per 10k words",
    "rate_C": 0.038,
    "docfreq_C": 0.016,
@@ -12195,7 +12195,7 @@
   "sym_times_multiplier": {
    "name": "sym_times_multiplier",
    "category": "punctuation / symbol",
-   "description": "times_multiplier",
+   "description": "number + × / x (3×, 10x)",
    "unit": "per 10k words",
    "rate_C": 1.359,
    "docfreq_C": 0.19,
@@ -12241,7 +12241,7 @@
   "sym_arrow": {
    "name": "sym_arrow",
    "category": "punctuation / symbol",
-   "description": "arrow",
+   "description": "arrows → ← ↑ ↓ ⇒",
    "unit": "per 10k words",
    "rate_C": 0.793,
    "docfreq_C": 0.063,
@@ -12287,7 +12287,7 @@
   "sym_ampersand": {
    "name": "sym_ampersand",
    "category": "punctuation / symbol",
-   "description": "ampersand",
+   "description": "&",
    "unit": "per 10k words",
    "rate_C": 1.397,
    "docfreq_C": 0.286,
@@ -12333,7 +12333,7 @@
   "sym_slash_or": {
    "name": "sym_slash_or",
    "category": "punctuation / symbol",
-   "description": "slash_or",
+   "description": "word/word slash (and/or sense)",
    "unit": "per 10k words",
    "rate_C": 2.378,
    "docfreq_C": 0.508,
@@ -12379,7 +12379,7 @@
   "sym_and_or": {
    "name": "sym_and_or",
    "category": "punctuation / symbol",
-   "description": "and_or",
+   "description": "and/or",
    "unit": "per 10k words",
    "rate_C": 0.227,
    "docfreq_C": 0.095,
@@ -12425,7 +12425,7 @@
   "sym_percent_sign": {
    "name": "sym_percent_sign",
    "category": "punctuation / symbol",
-   "description": "percent_sign",
+   "description": "% sign",
    "unit": "per 10k words",
    "rate_C": 10.985,
    "docfreq_C": 0.556,
@@ -12471,7 +12471,7 @@
   "sym_percent_word": {
    "name": "sym_percent_word",
    "category": "punctuation / symbol",
-   "description": "percent_word",
+   "description": "per cent / percent",
    "unit": "per 10k words",
    "rate_C": 0.076,
    "docfreq_C": 0.032,
@@ -12513,7 +12513,7 @@
   "sym_exclamation": {
    "name": "sym_exclamation",
    "category": "punctuation / symbol",
-   "description": "exclamation",
+   "description": "exclamation mark",
    "unit": "per 10k words",
    "rate_C": 0.113,
    "docfreq_C": 0.016,
@@ -12543,7 +12543,7 @@
   "sym_question_mark": {
    "name": "sym_question_mark",
    "category": "punctuation / symbol",
-   "description": "question_mark",
+   "description": "question mark",
    "unit": "per 10k words",
    "rate_C": 3.435,
    "docfreq_C": 0.492,
@@ -12589,7 +12589,7 @@
   "sym_quoted_term": {
    "name": "sym_quoted_term",
    "category": "punctuation / symbol",
-   "description": "quoted_term",
+   "description": "quoted short term (scare quotes)",
    "unit": "per 10k words",
    "rate_C": 11.438,
    "docfreq_C": 0.841,
@@ -12681,7 +12681,7 @@
   "sym_checkmark": {
    "name": "sym_checkmark",
    "category": "punctuation / symbol",
-   "description": "checkmark",
+   "description": "✓",
    "unit": "per 10k words",
    "rate_C": 0.0,
    "docfreq_C": 0.0,
@@ -12701,7 +12701,7 @@
   "sym_et_al": {
    "name": "sym_et_al",
    "category": "punctuation / symbol",
-   "description": "et_al",
+   "description": "et al. in running text",
    "unit": "per 10k words",
    "rate_C": 13.439,
    "docfreq_C": 0.698,
@@ -12747,7 +12747,7 @@
   "sym_pm_sign": {
    "name": "sym_pm_sign",
    "category": "punctuation / symbol",
-   "description": "pm_sign",
+   "description": "± sign",
    "unit": "per 10k words",
    "rate_C": 0.302,
    "docfreq_C": 0.032,
@@ -18365,15 +18365,6 @@
      "docfreq_J": 0.47
     },
     {
-     "ngram": "after",
-     "G2": 156.6,
-     "rate_C": 4.79,
-     "rate_J": 14.65,
-     "ratio": 0.33,
-     "docfreq_C": 0.7,
-     "docfreq_J": 0.92
-    },
-    {
      "ngram": "electrode",
      "G2": 156.6,
      "rate_C": 0.0,
@@ -18381,6 +18372,15 @@
      "ratio": 0.01,
      "docfreq_C": 0.0,
      "docfreq_J": 0.23
+    },
+    {
+     "ngram": "after",
+     "G2": 156.6,
+     "rate_C": 4.79,
+     "rate_J": 14.65,
+     "ratio": 0.33,
+     "docfreq_C": 0.7,
+     "docfreq_J": 0.92
     },
     {
      "ngram": "t",
@@ -18527,15 +18527,6 @@
      "docfreq_J": 0.58
     },
     {
-     "ngram": "absorption",
-     "G2": 136.0,
-     "rate_C": 0.0,
-     "rate_J": 3.41,
-     "ratio": 0.01,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.31
-    },
-    {
      "ngram": "catalytic",
      "G2": 136.0,
      "rate_C": 0.0,
@@ -18543,6 +18534,15 @@
      "ratio": 0.01,
      "docfreq_C": 0.0,
      "docfreq_J": 0.27
+    },
+    {
+     "ngram": "absorption",
+     "G2": 136.0,
+     "rate_C": 0.0,
+     "rate_J": 3.41,
+     "ratio": 0.01,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.31
     },
     {
      "ngram": "resistance",
@@ -19386,15 +19386,6 @@
      "docfreq_J": 0.07
     },
     {
-     "ngram": "distribution",
-     "G2": 160.4,
-     "rate_C": 15.25,
-     "rate_J": 5.26,
-     "ratio": 2.88,
-     "docfreq_C": 0.79,
-     "docfreq_J": 0.57
-    },
-    {
      "ngram": "adaptation",
      "G2": 160.4,
      "rate_C": 4.27,
@@ -19402,6 +19393,15 @@
      "ratio": 23.15,
      "docfreq_C": 0.29,
      "docfreq_J": 0.04
+    },
+    {
+     "ngram": "distribution",
+     "G2": 160.4,
+     "rate_C": 15.25,
+     "rate_J": 5.26,
+     "ratio": 2.88,
+     "docfreq_C": 0.79,
+     "docfreq_J": 0.57
     },
     {
      "ngram": "convex",
@@ -19575,15 +19575,6 @@
      "docfreq_J": 1.0
     },
     {
-     "ngram": "gaussian",
-     "G2": 139.7,
-     "rate_C": 4.11,
-     "rate_J": 0.22,
-     "ratio": 15.53,
-     "docfreq_C": 0.46,
-     "docfreq_J": 0.03
-    },
-    {
      "ngram": "uncertainty",
      "G2": 139.7,
      "rate_C": 4.76,
@@ -19591,6 +19582,15 @@
      "ratio": 10.47,
      "docfreq_C": 0.22,
      "docfreq_J": 0.05
+    },
+    {
+     "ngram": "gaussian",
+     "G2": 139.7,
+     "rate_C": 4.11,
+     "rate_J": 0.22,
+     "ratio": 15.53,
+     "docfreq_C": 0.46,
+     "docfreq_J": 0.03
     },
     {
      "ngram": "approach",
@@ -20261,15 +20261,6 @@
      "docfreq_J": 0.47
     },
     {
-     "ngram": "after",
-     "G2": 156.6,
-     "rate_C": 4.79,
-     "rate_J": 14.65,
-     "ratio": 0.33,
-     "docfreq_C": 0.7,
-     "docfreq_J": 0.92
-    },
-    {
      "ngram": "electrode",
      "G2": 156.6,
      "rate_C": 0.0,
@@ -20277,6 +20268,15 @@
      "ratio": 0.01,
      "docfreq_C": 0.0,
      "docfreq_J": 0.23
+    },
+    {
+     "ngram": "after",
+     "G2": 156.6,
+     "rate_C": 4.79,
+     "rate_J": 14.65,
+     "ratio": 0.33,
+     "docfreq_C": 0.7,
+     "docfreq_J": 0.92
     },
     {
      "ngram": "protein",
@@ -20396,15 +20396,6 @@
      "docfreq_J": 0.58
     },
     {
-     "ngram": "absorption",
-     "G2": 136.0,
-     "rate_C": 0.0,
-     "rate_J": 3.41,
-     "ratio": 0.01,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.31
-    },
-    {
      "ngram": "catalytic",
      "G2": 136.0,
      "rate_C": 0.0,
@@ -20412,6 +20403,15 @@
      "ratio": 0.01,
      "docfreq_C": 0.0,
      "docfreq_J": 0.27
+    },
+    {
+     "ngram": "absorption",
+     "G2": 136.0,
+     "rate_C": 0.0,
+     "rate_J": 3.41,
+     "ratio": 0.01,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.31
     },
     {
      "ngram": "resistance",
@@ -20585,15 +20585,6 @@
      "docfreq_J": 0.39
     },
     {
-     "ngram": "ligand",
-     "G2": 108.8,
-     "rate_C": 0.0,
-     "rate_J": 2.73,
-     "ratio": 0.02,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.18
-    },
-    {
      "ngram": "mouse",
      "G2": 108.8,
      "rate_C": 0.0,
@@ -20601,6 +20592,15 @@
      "ratio": 0.02,
      "docfreq_C": 0.0,
      "docfreq_J": 0.2
+    },
+    {
+     "ngram": "ligand",
+     "G2": 108.8,
+     "rate_C": 0.0,
+     "rate_J": 2.73,
+     "ratio": 0.02,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.18
     },
     {
      "ngram": "clinical",
@@ -20927,13 +20927,13 @@
      "docfreq_J": 0.24
     },
     {
-     "ngram": "oxidation",
+     "ngram": "device",
      "G2": 84.8,
-     "rate_C": 0.0,
-     "rate_J": 2.13,
-     "ratio": 0.02,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.24
+     "rate_C": 0.11,
+     "rate_J": 2.67,
+     "ratio": 0.06,
+     "docfreq_C": 0.02,
+     "docfreq_J": 0.22
     },
     {
      "ngram": "migration",
@@ -20945,22 +20945,13 @@
      "docfreq_J": 0.18
     },
     {
-     "ngram": "device",
+     "ngram": "oxidation",
      "G2": 84.8,
-     "rate_C": 0.11,
-     "rate_J": 2.67,
-     "ratio": 0.06,
-     "docfreq_C": 0.02,
-     "docfreq_J": 0.22
-    },
-    {
-     "ngram": "brain",
-     "G2": 84.6,
-     "rate_C": 0.26,
-     "rate_J": 3.16,
-     "ratio": 0.1,
-     "docfreq_C": 0.05,
-     "docfreq_J": 0.18
+     "rate_C": 0.0,
+     "rate_J": 2.13,
+     "ratio": 0.02,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.24
     },
     {
      "ngram": "supporting",
@@ -20972,6 +20963,15 @@
      "docfreq_J": 0.34
     },
     {
+     "ngram": "brain",
+     "G2": 84.6,
+     "rate_C": 0.26,
+     "rate_J": 3.16,
+     "ratio": 0.1,
+     "docfreq_C": 0.05,
+     "docfreq_J": 0.18
+    },
+    {
      "ngram": "voltage",
      "G2": 83.8,
      "rate_C": 0.0,
@@ -20981,15 +20981,6 @@
      "docfreq_J": 0.27
     },
     {
-     "ngram": "diffraction",
-     "G2": 83.8,
-     "rate_C": 0.0,
-     "rate_J": 2.1,
-     "ratio": 0.02,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.32
-    },
-    {
      "ngram": "xrd",
      "G2": 83.8,
      "rate_C": 0.0,
@@ -20997,6 +20988,15 @@
      "ratio": 0.02,
      "docfreq_C": 0.0,
      "docfreq_J": 0.26
+    },
+    {
+     "ngram": "diffraction",
+     "G2": 83.8,
+     "rate_C": 0.0,
+     "rate_J": 2.1,
+     "ratio": 0.02,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.32
     },
     {
      "ngram": "light",
@@ -21017,15 +21017,6 @@
      "docfreq_J": 0.31
     },
     {
-     "ngram": "software",
-     "G2": 82.7,
-     "rate_C": 0.11,
-     "rate_J": 2.62,
-     "ratio": 0.06,
-     "docfreq_C": 0.05,
-     "docfreq_J": 0.36
-    },
-    {
      "ngram": "sites",
      "G2": 82.7,
      "rate_C": 0.0,
@@ -21033,6 +21024,15 @@
      "ratio": 0.02,
      "docfreq_C": 0.0,
      "docfreq_J": 0.41
+    },
+    {
+     "ngram": "software",
+     "G2": 82.7,
+     "rate_C": 0.11,
+     "rate_J": 2.62,
+     "ratio": 0.06,
+     "docfreq_C": 0.05,
+     "docfreq_J": 0.36
     },
     {
      "ngram": "powder",
@@ -21125,15 +21125,6 @@
      "docfreq_J": 0.84
     },
     {
-     "ngram": "effect",
-     "G2": 77.9,
-     "rate_C": 2.3,
-     "rate_J": 7.15,
-     "ratio": 0.33,
-     "docfreq_C": 0.37,
-     "docfreq_J": 0.8
-    },
-    {
      "ngram": "cycles",
      "G2": 77.9,
      "rate_C": 0.08,
@@ -21150,6 +21141,15 @@
      "ratio": 0.05,
      "docfreq_C": 0.03,
      "docfreq_J": 0.3
+    },
+    {
+     "ngram": "effect",
+     "G2": 77.9,
+     "rate_C": 2.3,
+     "rate_J": 7.15,
+     "ratio": 0.33,
+     "docfreq_C": 0.37,
+     "docfreq_J": 0.8
     },
     {
      "ngram": "effects",
@@ -21341,13 +21341,13 @@
      "docfreq_J": 0.24
     },
     {
-     "ngram": "assay",
+     "ngram": "selective",
      "G2": 68.5,
      "rate_C": 0.0,
      "rate_J": 1.72,
      "ratio": 0.03,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.19
+     "docfreq_J": 0.27
     },
     {
      "ngram": "xps",
@@ -21359,13 +21359,13 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "selective",
+     "ngram": "assay",
      "G2": 68.5,
      "rate_C": 0.0,
      "rate_J": 1.72,
      "ratio": 0.03,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.27
+     "docfreq_J": 0.19
     },
     {
      "ngram": "obtained",
@@ -21588,21 +21588,21 @@
      "docfreq_J": 1.0
     },
     {
-     "ngram": "algorithm 0",
-     "G2": 123.4,
-     "rate_C": 2.68,
-     "rate_J": 0.0,
-     "ratio": 54.61,
-     "docfreq_C": 0.32,
-     "docfreq_J": 0.0
-    },
-    {
      "ngram": "the llm",
      "G2": 123.4,
      "rate_C": 2.68,
      "rate_J": 0.0,
      "ratio": 54.61,
      "docfreq_C": 0.19,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "algorithm 0",
+     "G2": 123.4,
+     "rate_C": 2.68,
+     "rate_J": 0.0,
+     "ratio": 54.61,
+     "docfreq_C": 0.32,
      "docfreq_J": 0.0
     },
     {
@@ -21642,21 +21642,21 @@
      "docfreq_J": 0.05
     },
     {
-     "ngram": "appendix a",
-     "G2": 114.7,
-     "rate_C": 2.49,
-     "rate_J": 0.0,
-     "ratio": 50.83,
-     "docfreq_C": 0.52,
-     "docfreq_J": 0.0
-    },
-    {
      "ngram": "appendix b",
      "G2": 114.7,
      "rate_C": 2.49,
      "rate_J": 0.0,
      "ratio": 50.83,
      "docfreq_C": 0.49,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "appendix a",
+     "G2": 114.7,
+     "rate_C": 2.49,
+     "rate_J": 0.0,
+     "ratio": 50.83,
+     "docfreq_C": 0.52,
      "docfreq_J": 0.0
     },
     {
@@ -21705,21 +21705,21 @@
      "docfreq_J": 0.03
     },
     {
-     "ngram": "of llms",
-     "G2": 99.0,
-     "rate_C": 2.15,
-     "rate_J": 0.0,
-     "ratio": 44.04,
-     "docfreq_C": 0.25,
-     "docfreq_J": 0.0
-    },
-    {
      "ngram": "the pre-trained",
      "G2": 99.0,
      "rate_C": 2.15,
      "rate_J": 0.0,
      "ratio": 44.04,
      "docfreq_C": 0.16,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "of llms",
+     "G2": 99.0,
+     "rate_C": 2.15,
+     "rate_J": 0.0,
+     "ratio": 44.04,
+     "docfreq_C": 0.25,
      "docfreq_J": 0.0
     },
     {
@@ -21804,15 +21804,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "we evaluate",
-     "G2": 85.1,
-     "rate_C": 2.42,
-     "rate_J": 0.11,
-     "ratio": 15.5,
-     "docfreq_C": 0.52,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "batch size",
      "G2": 85.1,
      "rate_C": 1.85,
@@ -21831,13 +21822,13 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "appendix c",
-     "G2": 83.4,
-     "rate_C": 1.81,
-     "rate_J": 0.0,
-     "ratio": 37.24,
-     "docfreq_C": 0.33,
-     "docfreq_J": 0.0
+     "ngram": "we evaluate",
+     "G2": 85.1,
+     "rate_C": 2.42,
+     "rate_J": 0.11,
+     "ratio": 15.5,
+     "docfreq_C": 0.52,
+     "docfreq_J": 0.01
     },
     {
      "ngram": "given a",
@@ -21847,6 +21838,15 @@
      "ratio": 17.56,
      "docfreq_C": 0.46,
      "docfreq_J": 0.04
+    },
+    {
+     "ngram": "appendix c",
+     "G2": 83.4,
+     "rate_C": 1.81,
+     "rate_J": 0.0,
+     "ratio": 37.24,
+     "docfreq_C": 0.33,
+     "docfreq_J": 0.0
     },
     {
      "ngram": "large language",
@@ -21948,15 +21948,6 @@
      "docfreq_J": 0.04
     },
     {
-     "ngram": "we conduct",
-     "G2": 76.4,
-     "rate_C": 1.85,
-     "rate_J": 0.03,
-     "ratio": 24.58,
-     "docfreq_C": 0.43,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "we employ",
      "G2": 76.4,
      "rate_C": 1.66,
@@ -21964,6 +21955,15 @@
      "ratio": 34.22,
      "docfreq_C": 0.3,
      "docfreq_J": 0.0
+    },
+    {
+     "ngram": "we conduct",
+     "G2": 76.4,
+     "rate_C": 1.85,
+     "rate_J": 0.03,
+     "ratio": 24.58,
+     "docfreq_C": 0.43,
+     "docfreq_J": 0.01
     },
     {
      "ngram": "the task",
@@ -22391,15 +22391,6 @@
      "docfreq_J": 0.62
     },
     {
-     "ngram": "did not",
-     "G2": 119.6,
-     "rate_C": 0.15,
-     "rate_J": 3.74,
-     "ratio": 0.05,
-     "docfreq_C": 0.06,
-     "docfreq_J": 0.57
-    },
-    {
      "ngram": "00 mm",
      "G2": 119.6,
      "rate_C": 0.0,
@@ -22407,6 +22398,15 @@
      "ratio": 0.02,
      "docfreq_C": 0.0,
      "docfreq_J": 0.34
+    },
+    {
+     "ngram": "did not",
+     "G2": 119.6,
+     "rate_C": 0.15,
+     "rate_J": 3.74,
+     "ratio": 0.05,
+     "docfreq_C": 0.06,
+     "docfreq_J": 0.57
     },
     {
      "ngram": "0 m",
@@ -22625,15 +22625,6 @@
      "docfreq_J": 0.23
     },
     {
-     "ngram": "and supplementary",
-     "G2": 76.1,
-     "rate_C": 0.0,
-     "rate_J": 1.91,
-     "ratio": 0.03,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
-    },
-    {
      "ngram": "at room",
      "G2": 76.1,
      "rate_C": 0.0,
@@ -22641,6 +22632,15 @@
      "ratio": 0.03,
      "docfreq_C": 0.0,
      "docfreq_J": 0.42
+    },
+    {
+     "ngram": "and supplementary",
+     "G2": 76.1,
+     "rate_C": 0.0,
+     "rate_J": 1.91,
+     "ratio": 0.03,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.19
     },
     {
      "ngram": "was also",
@@ -22679,15 +22679,6 @@
      "docfreq_J": 1.0
     },
     {
-     "ngram": "surface area",
-     "G2": 72.9,
-     "rate_C": 0.0,
-     "rate_J": 1.83,
-     "ratio": 0.03,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.2
-    },
-    {
      "ngram": "00 ma",
      "G2": 72.9,
      "rate_C": 0.0,
@@ -22697,6 +22688,15 @@
      "docfreq_J": 0.16
     },
     {
+     "ngram": "surface area",
+     "G2": 72.9,
+     "rate_C": 0.0,
+     "rate_J": 1.83,
+     "ratio": 0.03,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.2
+    },
+    {
      "ngram": "figures 0",
      "G2": 72.2,
      "rate_C": 0.3,
@@ -22704,6 +22704,15 @@
      "ratio": 0.12,
      "docfreq_C": 0.06,
      "docfreq_J": 0.22
+    },
+    {
+     "ngram": "the formation",
+     "G2": 71.8,
+     "rate_C": 0.0,
+     "rate_J": 1.8,
+     "ratio": 0.03,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.38
     },
     {
      "ngram": "in situ",
@@ -22722,15 +22731,6 @@
      "ratio": 0.03,
      "docfreq_C": 0.0,
      "docfreq_J": 0.41
-    },
-    {
-     "ngram": "the formation",
-     "G2": 71.8,
-     "rate_C": 0.0,
-     "rate_J": 1.8,
-     "ratio": 0.03,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.38
     },
     {
      "ngram": "of 000",
@@ -23097,21 +23097,21 @@
      "docfreq_J": 0.03
     },
     {
-     "ngram": "of llms",
-     "G2": 99.0,
-     "rate_C": 2.15,
-     "rate_J": 0.0,
-     "ratio": 44.04,
-     "docfreq_C": 0.25,
-     "docfreq_J": 0.0
-    },
-    {
      "ngram": "the pre-trained",
      "G2": 99.0,
      "rate_C": 2.15,
      "rate_J": 0.0,
      "ratio": 44.04,
      "docfreq_C": 0.16,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "of llms",
+     "G2": 99.0,
+     "rate_C": 2.15,
+     "rate_J": 0.0,
+     "ratio": 44.04,
+     "docfreq_C": 0.25,
      "docfreq_J": 0.0
     },
     {
@@ -23196,15 +23196,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "we evaluate",
-     "G2": 85.1,
-     "rate_C": 2.42,
-     "rate_J": 0.11,
-     "ratio": 15.5,
-     "docfreq_C": 0.52,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "batch size",
      "G2": 85.1,
      "rate_C": 1.85,
@@ -23221,6 +23212,15 @@
      "ratio": 38.0,
      "docfreq_C": 0.24,
      "docfreq_J": 0.0
+    },
+    {
+     "ngram": "we evaluate",
+     "G2": 85.1,
+     "rate_C": 2.42,
+     "rate_J": 0.11,
+     "ratio": 15.5,
+     "docfreq_C": 0.52,
+     "docfreq_J": 0.01
     },
     {
      "ngram": "given a",
@@ -23331,15 +23331,6 @@
      "docfreq_J": 0.04
     },
     {
-     "ngram": "we conduct",
-     "G2": 76.4,
-     "rate_C": 1.85,
-     "rate_J": 0.03,
-     "ratio": 24.58,
-     "docfreq_C": 0.43,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "we employ",
      "G2": 76.4,
      "rate_C": 1.66,
@@ -23347,6 +23338,15 @@
      "ratio": 34.22,
      "docfreq_C": 0.3,
      "docfreq_J": 0.0
+    },
+    {
+     "ngram": "we conduct",
+     "G2": 76.4,
+     "rate_C": 1.85,
+     "rate_J": 0.03,
+     "ratio": 24.58,
+     "docfreq_C": 0.43,
+     "docfreq_J": 0.01
     },
     {
      "ngram": "the task",
@@ -23484,15 +23484,6 @@
      "docfreq_J": 0.08
     },
     {
-     "ngram": "we find",
-     "G2": 67.9,
-     "rate_C": 2.45,
-     "rate_J": 0.25,
-     "ratio": 8.47,
-     "docfreq_C": 0.35,
-     "docfreq_J": 0.08
-    },
-    {
      "ngram": "our framework",
      "G2": 67.9,
      "rate_C": 1.66,
@@ -23500,6 +23491,15 @@
      "ratio": 22.14,
      "docfreq_C": 0.24,
      "docfreq_J": 0.01
+    },
+    {
+     "ngram": "we find",
+     "G2": 67.9,
+     "rate_C": 2.45,
+     "rate_J": 0.25,
+     "ratio": 8.47,
+     "docfreq_C": 0.35,
+     "docfreq_J": 0.08
     },
     {
      "ngram": "<s> while",
@@ -23538,15 +23538,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "the noise",
-     "G2": 65.5,
-     "rate_C": 1.74,
-     "rate_J": 0.05,
-     "ratio": 17.09,
-     "docfreq_C": 0.19,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "we show",
      "G2": 65.5,
      "rate_C": 3.59,
@@ -23554,6 +23545,15 @@
      "ratio": 4.62,
      "docfreq_C": 0.63,
      "docfreq_J": 0.27
+    },
+    {
+     "ngram": "the noise",
+     "G2": 65.5,
+     "rate_C": 1.74,
+     "rate_J": 0.05,
+     "ratio": 17.09,
+     "docfreq_C": 0.19,
+     "docfreq_J": 0.01
     },
     {
      "ngram": "we provide",
@@ -23628,15 +23628,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "our work",
-     "G2": 60.6,
-     "rate_C": 2.34,
-     "rate_J": 0.27,
-     "ratio": 7.41,
-     "docfreq_C": 0.48,
-     "docfreq_J": 0.11
-    },
-    {
      "ngram": "the problem",
      "G2": 60.6,
      "rate_C": 2.27,
@@ -23644,6 +23635,15 @@
      "ratio": 7.83,
      "docfreq_C": 0.48,
      "docfreq_J": 0.09
+    },
+    {
+     "ngram": "our work",
+     "G2": 60.6,
+     "rate_C": 2.34,
+     "rate_J": 0.27,
+     "ratio": 7.41,
+     "docfreq_C": 0.48,
+     "docfreq_J": 0.11
     },
     {
      "ngram": "during training",
@@ -23682,15 +23682,6 @@
      "docfreq_J": 0.05
     },
     {
-     "ngram": "refer to",
-     "G2": 57.7,
-     "rate_C": 2.19,
-     "rate_J": 0.25,
-     "ratio": 7.58,
-     "docfreq_C": 0.41,
-     "docfreq_J": 0.08
-    },
-    {
      "ngram": "these methods",
      "G2": 57.7,
      "rate_C": 2.27,
@@ -23698,6 +23689,15 @@
      "ratio": 7.17,
      "docfreq_C": 0.48,
      "docfreq_J": 0.11
+    },
+    {
+     "ngram": "refer to",
+     "G2": 57.7,
+     "rate_C": 2.19,
+     "rate_J": 0.25,
+     "ratio": 7.58,
+     "docfreq_C": 0.41,
+     "docfreq_J": 0.08
     },
     {
      "ngram": "an image",
@@ -23736,15 +23736,6 @@
      "docfreq_J": 0.01
     },
     {
-     "ngram": "generation process",
-     "G2": 55.6,
-     "rate_C": 1.21,
-     "rate_J": 0.0,
-     "ratio": 25.16,
-     "docfreq_C": 0.17,
-     "docfreq_J": 0.0
-    },
-    {
      "ngram": "experiments on",
      "G2": 55.6,
      "rate_C": 1.51,
@@ -23763,13 +23754,13 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "show that",
-     "G2": 54.5,
-     "rate_C": 5.25,
-     "rate_J": 1.83,
-     "ratio": 2.82,
-     "docfreq_C": 0.81,
-     "docfreq_J": 0.43
+     "ngram": "generation process",
+     "G2": 55.6,
+     "rate_C": 1.21,
+     "rate_J": 0.0,
+     "ratio": 25.16,
+     "docfreq_C": 0.17,
+     "docfreq_J": 0.0
     },
     {
      "ngram": "<s> more",
@@ -23779,6 +23770,15 @@
      "ratio": 4.35,
      "docfreq_C": 0.67,
      "docfreq_J": 0.18
+    },
+    {
+     "ngram": "show that",
+     "G2": 54.5,
+     "rate_C": 5.25,
+     "rate_J": 1.83,
+     "ratio": 2.82,
+     "docfreq_C": 0.81,
+     "docfreq_J": 0.43
     },
     {
      "ngram": "model with",
@@ -23889,15 +23889,6 @@
      "docfreq_J": 0.03
     },
     {
-     "ngram": "use a",
-     "G2": 50.6,
-     "rate_C": 1.85,
-     "rate_J": 0.19,
-     "ratio": 7.88,
-     "docfreq_C": 0.41,
-     "docfreq_J": 0.05
-    },
-    {
      "ngram": "models to",
      "G2": 50.6,
      "rate_C": 1.85,
@@ -23905,6 +23896,15 @@
      "ratio": 7.88,
      "docfreq_C": 0.37,
      "docfreq_J": 0.09
+    },
+    {
+     "ngram": "use a",
+     "G2": 50.6,
+     "rate_C": 1.85,
+     "rate_J": 0.19,
+     "ratio": 7.88,
+     "docfreq_C": 0.41,
+     "docfreq_J": 0.05
     },
     {
      "ngram": "proof is",
@@ -23952,15 +23952,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "such that",
-     "G2": 48.1,
-     "rate_C": 2.08,
-     "rate_J": 0.3,
-     "ratio": 6.07,
-     "docfreq_C": 0.41,
-     "docfreq_J": 0.08
-    },
-    {
      "ngram": "across all",
      "G2": 48.1,
      "rate_C": 2.08,
@@ -23968,6 +23959,15 @@
      "ratio": 6.07,
      "docfreq_C": 0.43,
      "docfreq_J": 0.11
+    },
+    {
+     "ngram": "such that",
+     "G2": 48.1,
+     "rate_C": 2.08,
+     "rate_J": 0.3,
+     "ratio": 6.07,
+     "docfreq_C": 0.41,
+     "docfreq_J": 0.08
     },
     {
      "ngram": "the true",
@@ -24042,15 +24042,6 @@
      "docfreq_J": 0.05
     },
     {
-     "ngram": "in this",
-     "G2": 46.2,
-     "rate_C": 11.85,
-     "rate_J": 6.66,
-     "ratio": 1.78,
-     "docfreq_C": 0.98,
-     "docfreq_J": 0.86
-    },
-    {
      "ngram": "evaluate the",
      "G2": 46.2,
      "rate_C": 2.87,
@@ -24060,13 +24051,13 @@
      "docfreq_J": 0.26
     },
     {
-     "ngram": "a sequence",
-     "G2": 46.0,
-     "rate_C": 1.17,
-     "rate_J": 0.03,
-     "ratio": 15.79,
-     "docfreq_C": 0.24,
-     "docfreq_J": 0.01
+     "ngram": "in this",
+     "G2": 46.2,
+     "rate_C": 11.85,
+     "rate_J": 6.66,
+     "ratio": 1.78,
+     "docfreq_C": 0.98,
+     "docfreq_J": 0.86
     },
     {
      "ngram": "space of",
@@ -24075,6 +24066,15 @@
      "rate_J": 0.03,
      "ratio": 15.79,
      "docfreq_C": 0.27,
+     "docfreq_J": 0.01
+    },
+    {
+     "ngram": "a sequence",
+     "G2": 46.0,
+     "rate_C": 1.17,
+     "rate_J": 0.03,
+     "ratio": 15.79,
+     "docfreq_C": 0.24,
      "docfreq_J": 0.01
     },
     {
@@ -24105,6 +24105,15 @@
      "docfreq_J": 0.0
     },
     {
+     "ngram": "<s> consider",
+     "G2": 45.2,
+     "rate_C": 0.98,
+     "rate_J": 0.0,
+     "ratio": 20.63,
+     "docfreq_C": 0.21,
+     "docfreq_J": 0.0
+    },
+    {
      "ngram": "across various",
      "G2": 45.2,
      "rate_C": 0.98,
@@ -24120,15 +24129,6 @@
      "rate_J": 0.0,
      "ratio": 20.63,
      "docfreq_C": 0.25,
-     "docfreq_J": 0.0
-    },
-    {
-     "ngram": "<s> consider",
-     "G2": 45.2,
-     "rate_C": 0.98,
-     "rate_J": 0.0,
-     "ratio": 20.63,
-     "docfreq_C": 0.21,
      "docfreq_J": 0.0
     },
     {
@@ -24159,13 +24159,13 @@
      "docfreq_J": 0.14
     },
     {
-     "ngram": "we select",
+     "ngram": "for instance",
      "G2": 43.4,
-     "rate_C": 0.94,
-     "rate_J": 0.0,
-     "ratio": 19.88,
-     "docfreq_C": 0.24,
-     "docfreq_J": 0.0
+     "rate_C": 2.27,
+     "rate_J": 0.44,
+     "ratio": 4.76,
+     "docfreq_C": 0.52,
+     "docfreq_J": 0.15
     },
     {
      "ngram": "existing methods",
@@ -24323,15 +24323,6 @@
      "docfreq_J": 0.18
     },
     {
-     "ngram": "and supplementary",
-     "G2": 76.1,
-     "rate_C": 0.0,
-     "rate_J": 1.91,
-     "ratio": 0.03,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
-    },
-    {
      "ngram": "at room",
      "G2": 76.1,
      "rate_C": 0.0,
@@ -24339,6 +24330,15 @@
      "ratio": 0.03,
      "docfreq_C": 0.0,
      "docfreq_J": 0.42
+    },
+    {
+     "ngram": "and supplementary",
+     "G2": 76.1,
+     "rate_C": 0.0,
+     "rate_J": 1.91,
+     "ratio": 0.03,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.19
     },
     {
      "ngram": "was also",
@@ -24386,6 +24386,15 @@
      "docfreq_J": 0.2
     },
     {
+     "ngram": "the formation",
+     "G2": 71.8,
+     "rate_C": 0.0,
+     "rate_J": 1.8,
+     "ratio": 0.03,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.38
+    },
+    {
      "ngram": "in situ",
      "G2": 71.8,
      "rate_C": 0.0,
@@ -24402,15 +24411,6 @@
      "ratio": 0.03,
      "docfreq_C": 0.0,
      "docfreq_J": 0.41
-    },
-    {
-     "ngram": "the formation",
-     "G2": 71.8,
-     "rate_C": 0.0,
-     "rate_J": 1.8,
-     "ratio": 0.03,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.38
     },
     {
      "ngram": "were used",
@@ -24593,15 +24593,6 @@
      "docfreq_J": 0.32
     },
     {
-     "ngram": "were collected",
-     "G2": 47.9,
-     "rate_C": 0.0,
-     "rate_J": 1.2,
-     "ratio": 0.04,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.32
-    },
-    {
      "ngram": "electron microscopy",
      "G2": 47.9,
      "rate_C": 0.0,
@@ -24611,13 +24602,13 @@
      "docfreq_J": 0.34
     },
     {
-     "ngram": "in supplementary",
-     "G2": 47.3,
-     "rate_C": 0.3,
-     "rate_J": 2.18,
-     "ratio": 0.16,
-     "docfreq_C": 0.05,
-     "docfreq_J": 0.26
+     "ngram": "were collected",
+     "G2": 47.9,
+     "rate_C": 0.0,
+     "rate_J": 1.2,
+     "ratio": 0.04,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.32
     },
     {
      "ngram": "could be",
@@ -24627,6 +24618,15 @@
      "ratio": 0.33,
      "docfreq_C": 0.37,
      "docfreq_J": 0.7
+    },
+    {
+     "ngram": "in supplementary",
+     "G2": 47.3,
+     "rate_C": 0.3,
+     "rate_J": 2.18,
+     "ratio": 0.16,
+     "docfreq_C": 0.05,
+     "docfreq_J": 0.26
     },
     {
      "ngram": "was calculated",
@@ -24656,13 +24656,13 @@
      "docfreq_J": 0.57
     },
     {
-     "ngram": "patients with",
+     "ngram": "confirmed by",
      "G2": 45.7,
      "rate_C": 0.0,
      "rate_J": 1.15,
      "ratio": 0.04,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.16
+     "docfreq_J": 0.36
     },
     {
      "ngram": "the cell",
@@ -24683,13 +24683,13 @@
      "docfreq_J": 0.32
     },
     {
-     "ngram": "confirmed by",
+     "ngram": "patients with",
      "G2": 45.7,
      "rate_C": 0.0,
      "rate_J": 1.15,
      "ratio": 0.04,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.36
+     "docfreq_J": 0.16
     },
     {
      "ngram": "performed using",
@@ -24746,15 +24746,6 @@
      "docfreq_J": 0.47
     },
     {
-     "ngram": "were calculated",
-     "G2": 42.4,
-     "rate_C": 0.0,
-     "rate_J": 1.06,
-     "ratio": 0.04,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.38
-    },
-    {
      "ngram": "and were",
      "G2": 42.4,
      "rate_C": 0.0,
@@ -24762,6 +24753,15 @@
      "ratio": 0.04,
      "docfreq_C": 0.0,
      "docfreq_J": 0.28
+    },
+    {
+     "ngram": "were calculated",
+     "G2": 42.4,
+     "rate_C": 0.0,
+     "rate_J": 1.06,
+     "ratio": 0.04,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.38
     },
     {
      "ngram": "were also",
@@ -24773,15 +24773,6 @@
      "docfreq_J": 0.31
     },
     {
-     "ngram": "increase in",
-     "G2": 41.3,
-     "rate_C": 0.76,
-     "rate_J": 2.95,
-     "ratio": 0.27,
-     "docfreq_C": 0.19,
-     "docfreq_J": 0.47
-    },
-    {
      "ngram": "were analyzed",
      "G2": 41.3,
      "rate_C": 0.0,
@@ -24789,6 +24780,15 @@
      "ratio": 0.05,
      "docfreq_C": 0.0,
      "docfreq_J": 0.23
+    },
+    {
+     "ngram": "increase in",
+     "G2": 41.3,
+     "rate_C": 0.76,
+     "rate_J": 2.95,
+     "ratio": 0.27,
+     "docfreq_C": 0.19,
+     "docfreq_J": 0.47
     },
     {
      "ngram": "observed in",
@@ -24827,15 +24827,6 @@
      "docfreq_J": 0.26
     },
     {
-     "ngram": "were measured",
-     "G2": 39.2,
-     "rate_C": 0.0,
-     "rate_J": 0.98,
-     "ratio": 0.05,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.27
-    },
-    {
      "ngram": "transmission electron",
      "G2": 39.2,
      "rate_C": 0.0,
@@ -24843,6 +24834,15 @@
      "ratio": 0.05,
      "docfreq_C": 0.0,
      "docfreq_J": 0.24
+    },
+    {
+     "ngram": "were measured",
+     "G2": 39.2,
+     "rate_C": 0.0,
+     "rate_J": 0.98,
+     "ratio": 0.05,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.27
     },
     {
      "ngram": "measurements were",
@@ -24854,7 +24854,7 @@
      "docfreq_J": 0.27
     },
     {
-     "ngram": "there was",
+     "ngram": "were conducted",
      "G2": 39.0,
      "rate_C": 0.04,
      "rate_J": 1.17,
@@ -24863,7 +24863,7 @@
      "docfreq_J": 0.34
     },
     {
-     "ngram": "were conducted",
+     "ngram": "there was",
      "G2": 39.0,
      "rate_C": 0.04,
      "rate_J": 1.17,
@@ -24953,6 +24953,15 @@
      "docfreq_J": 0.45
     },
     {
+     "ngram": "were recorded",
+     "G2": 35.9,
+     "rate_C": 0.0,
+     "rate_J": 0.9,
+     "ratio": 0.05,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.26
+    },
+    {
      "ngram": "analysis was",
      "G2": 35.9,
      "rate_C": 0.0,
@@ -24969,15 +24978,6 @@
      "ratio": 0.05,
      "docfreq_C": 0.0,
      "docfreq_J": 0.27
-    },
-    {
-     "ngram": "were recorded",
-     "G2": 35.9,
-     "rate_C": 0.0,
-     "rate_J": 0.9,
-     "ratio": 0.05,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.26
     },
     {
      "ngram": "the peak",
@@ -25016,6 +25016,15 @@
      "docfreq_J": 0.18
     },
     {
+     "ngram": "we found",
+     "G2": 33.9,
+     "rate_C": 0.83,
+     "rate_J": 2.81,
+     "ratio": 0.31,
+     "docfreq_C": 0.19,
+     "docfreq_J": 0.46
+    },
+    {
      "ngram": "synthesis of",
      "G2": 33.9,
      "rate_C": 0.08,
@@ -25025,13 +25034,13 @@
      "docfreq_J": 0.23
     },
     {
-     "ngram": "we found",
-     "G2": 33.9,
-     "rate_C": 0.83,
-     "rate_J": 2.81,
-     "ratio": 0.31,
-     "docfreq_C": 0.19,
-     "docfreq_J": 0.46
+     "ngram": "cells and",
+     "G2": 33.7,
+     "rate_C": 0.0,
+     "rate_J": 0.85,
+     "ratio": 0.06,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.16
     },
     {
      "ngram": "previously reported",
@@ -25050,15 +25059,6 @@
      "ratio": 0.06,
      "docfreq_C": 0.0,
      "docfreq_J": 0.18
-    },
-    {
-     "ngram": "cells and",
-     "G2": 33.7,
-     "rate_C": 0.0,
-     "rate_J": 0.85,
-     "ratio": 0.06,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.16
     },
     {
      "ngram": "the metal",
@@ -25097,15 +25097,6 @@
      "docfreq_J": 0.24
     },
     {
-     "ngram": "the absorption",
-     "G2": 32.6,
-     "rate_C": 0.0,
-     "rate_J": 0.82,
-     "ratio": 0.06,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
-    },
-    {
      "ngram": "was collected",
      "G2": 32.6,
      "rate_C": 0.0,
@@ -25115,13 +25106,13 @@
      "docfreq_J": 0.23
     },
     {
-     "ngram": "was achieved",
+     "ngram": "the absorption",
      "G2": 32.6,
      "rate_C": 0.0,
      "rate_J": 0.82,
      "ratio": 0.06,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.27
+     "docfreq_J": 0.19
     },
     {
      "ngram": "loading of",
@@ -25133,6 +25124,15 @@
      "docfreq_J": 0.18
     },
     {
+     "ngram": "was achieved",
+     "G2": 32.6,
+     "rate_C": 0.0,
+     "rate_J": 0.82,
+     "ratio": 0.06,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.27
+    },
+    {
      "ngram": "than that",
      "G2": 32.4,
      "rate_C": 0.38,
@@ -25142,15 +25142,6 @@
      "docfreq_J": 0.39
     },
     {
-     "ngram": "the energy",
-     "G2": 31.9,
-     "rate_C": 0.08,
-     "rate_J": 1.12,
-     "ratio": 0.11,
-     "docfreq_C": 0.02,
-     "docfreq_J": 0.24
-    },
-    {
      "ngram": "showed a",
      "G2": 31.9,
      "rate_C": 0.15,
@@ -25158,6 +25149,15 @@
      "ratio": 0.14,
      "docfreq_C": 0.06,
      "docfreq_J": 0.3
+    },
+    {
+     "ngram": "the energy",
+     "G2": 31.9,
+     "rate_C": 0.08,
+     "rate_J": 1.12,
+     "ratio": 0.11,
+     "docfreq_C": 0.02,
+     "docfreq_J": 0.24
     },
     {
      "ngram": "had a",
@@ -25187,15 +25187,6 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "of water",
-     "G2": 31.5,
-     "rate_C": 0.0,
-     "rate_J": 0.79,
-     "ratio": 0.06,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.18
-    },
-    {
      "ngram": "spectra were",
      "G2": 31.5,
      "rate_C": 0.0,
@@ -25203,6 +25194,15 @@
      "ratio": 0.06,
      "docfreq_C": 0.0,
      "docfreq_J": 0.2
+    },
+    {
+     "ngram": "of water",
+     "G2": 31.5,
+     "rate_C": 0.0,
+     "rate_J": 0.79,
+     "ratio": 0.06,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.18
     },
     {
      "ngram": "difference in",
@@ -25214,15 +25214,6 @@
      "docfreq_J": 0.38
     },
     {
-     "ngram": "detection of",
-     "G2": 30.9,
-     "rate_C": 0.08,
-     "rate_J": 1.09,
-     "ratio": 0.11,
-     "docfreq_C": 0.03,
-     "docfreq_J": 0.2
-    },
-    {
      "ngram": "was found",
      "G2": 30.9,
      "rate_C": 0.08,
@@ -25230,6 +25221,15 @@
      "ratio": 0.11,
      "docfreq_C": 0.03,
      "docfreq_J": 0.31
+    },
+    {
+     "ngram": "detection of",
+     "G2": 30.9,
+     "rate_C": 0.08,
+     "rate_J": 1.09,
+     "ratio": 0.11,
+     "docfreq_C": 0.03,
+     "docfreq_J": 0.2
     },
     {
      "ngram": "<s> all",
@@ -25295,15 +25295,6 @@
      "docfreq_J": 0.2
     },
     {
-     "ngram": "used to",
-     "G2": 29.4,
-     "rate_C": 2.98,
-     "rate_J": 5.89,
-     "ratio": 0.51,
-     "docfreq_C": 0.67,
-     "docfreq_J": 0.8
-    },
-    {
      "ngram": "energy of",
      "G2": 29.4,
      "rate_C": 0.0,
@@ -25311,15 +25302,6 @@
      "ratio": 0.06,
      "docfreq_C": 0.0,
      "docfreq_J": 0.18
-    },
-    {
-     "ngram": "dissolved in",
-     "G2": 29.4,
-     "rate_C": 0.0,
-     "rate_J": 0.74,
-     "ratio": 0.06,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.23
     },
     {
      "ngram": "study was",
@@ -25338,6 +25320,24 @@
      "ratio": 0.06,
      "docfreq_C": 0.0,
      "docfreq_J": 0.27
+    },
+    {
+     "ngram": "dissolved in",
+     "G2": 29.4,
+     "rate_C": 0.0,
+     "rate_J": 0.74,
+     "ratio": 0.06,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.23
+    },
+    {
+     "ngram": "used to",
+     "G2": 29.4,
+     "rate_C": 2.98,
+     "rate_J": 5.89,
+     "ratio": 0.51,
+     "docfreq_C": 0.67,
+     "docfreq_J": 0.8
     },
     {
      "ngram": "stability of",
@@ -25421,33 +25421,6 @@
      "docfreq_J": 0.74
     },
     {
-     "ngram": "in water",
-     "G2": 27.2,
-     "rate_C": 0.0,
-     "rate_J": 0.68,
-     "ratio": 0.07,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.24
-    },
-    {
-     "ngram": "was conducted",
-     "G2": 27.2,
-     "rate_C": 0.0,
-     "rate_J": 0.68,
-     "ratio": 0.07,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.24
-    },
-    {
-     "ngram": "prepared by",
-     "G2": 27.2,
-     "rate_C": 0.0,
-     "rate_J": 0.68,
-     "ratio": 0.07,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
-    },
-    {
      "ngram": "were determined",
      "G2": 27.2,
      "rate_C": 0.0,
@@ -25455,6 +25428,24 @@
      "ratio": 0.07,
      "docfreq_C": 0.0,
      "docfreq_J": 0.22
+    },
+    {
+     "ngram": "the prepared",
+     "G2": 27.2,
+     "rate_C": 0.0,
+     "rate_J": 0.68,
+     "ratio": 0.07,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.16
+    },
+    {
+     "ngram": "in water",
+     "G2": 27.2,
+     "rate_C": 0.0,
+     "rate_J": 0.68,
+     "ratio": 0.07,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.24
     },
     {
      "ngram": "thickness of",
@@ -25466,13 +25457,22 @@
      "docfreq_J": 0.19
     },
     {
-     "ngram": "the prepared",
+     "ngram": "prepared by",
      "G2": 27.2,
      "rate_C": 0.0,
      "rate_J": 0.68,
      "ratio": 0.07,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.16
+     "docfreq_J": 0.19
+    },
+    {
+     "ngram": "was conducted",
+     "G2": 27.2,
+     "rate_C": 0.0,
+     "rate_J": 0.68,
+     "ratio": 0.07,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.24
     },
     {
      "ngram": "changes in",
@@ -25502,13 +25502,13 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "no significant",
+     "ngram": "was carried",
      "G2": 26.1,
      "rate_C": 0.0,
      "rate_J": 0.65,
      "ratio": 0.07,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.19
+     "docfreq_J": 0.27
     },
     {
      "ngram": "analyzed using",
@@ -25520,13 +25520,13 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "distance of",
+     "ngram": "no significant",
      "G2": 26.1,
      "rate_C": 0.0,
      "rate_J": 0.65,
      "ratio": 0.07,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.18
+     "docfreq_J": 0.19
     }
    ]
   },
@@ -25740,15 +25740,6 @@
      "docfreq_J": 0.01
     },
     {
-     "ngram": "<s> we consider",
-     "G2": 45.5,
-     "rate_C": 1.47,
-     "rate_J": 0.11,
-     "ratio": 9.57,
-     "docfreq_C": 0.35,
-     "docfreq_J": 0.04
-    },
-    {
      "ngram": "we observe that",
      "G2": 45.5,
      "rate_C": 1.47,
@@ -25756,6 +25747,15 @@
      "ratio": 9.57,
      "docfreq_C": 0.38,
      "docfreq_J": 0.01
+    },
+    {
+     "ngram": "<s> we consider",
+     "G2": 45.5,
+     "rate_C": 1.47,
+     "rate_J": 0.11,
+     "ratio": 9.57,
+     "docfreq_C": 0.35,
+     "docfreq_J": 0.04
     },
     {
      "ngram": "number of parameters",
@@ -25803,7 +25803,7 @@
      "docfreq_J": 0.14
     },
     {
-     "ngram": "in algorithm 0",
+     "ngram": "in appendix d",
      "G2": 41.7,
      "rate_C": 0.91,
      "rate_J": 0.0,
@@ -25812,12 +25812,12 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "a sequence of",
+     "ngram": "in algorithm 0",
      "G2": 41.7,
      "rate_C": 0.91,
      "rate_J": 0.0,
      "ratio": 19.12,
-     "docfreq_C": 0.21,
+     "docfreq_C": 0.25,
      "docfreq_J": 0.0
     },
     {
@@ -25830,12 +25830,12 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "in appendix d",
+     "ngram": "a sequence of",
      "G2": 41.7,
      "rate_C": 0.91,
      "rate_J": 0.0,
      "ratio": 19.12,
-     "docfreq_C": 0.25,
+     "docfreq_C": 0.21,
      "docfreq_J": 0.0
     },
     {
@@ -25893,15 +25893,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "we evaluate the",
-     "G2": 37.7,
-     "rate_C": 0.98,
-     "rate_J": 0.03,
-     "ratio": 13.35,
-     "docfreq_C": 0.3,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "<s> then we",
      "G2": 37.7,
      "rate_C": 0.98,
@@ -25920,13 +25911,13 @@
      "docfreq_J": 0.03
     },
     {
-     "ngram": "<s> we follow",
-     "G2": 36.5,
-     "rate_C": 0.79,
-     "rate_J": 0.0,
-     "ratio": 16.86,
-     "docfreq_C": 0.19,
-     "docfreq_J": 0.0
+     "ngram": "we evaluate the",
+     "G2": 37.7,
+     "rate_C": 0.98,
+     "rate_J": 0.03,
+     "ratio": 13.35,
+     "docfreq_C": 0.3,
+     "docfreq_J": 0.01
     },
     {
      "ngram": "<s> we introduce",
@@ -25935,6 +25926,15 @@
      "rate_J": 0.0,
      "ratio": 16.86,
      "docfreq_C": 0.24,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "<s> we follow",
+     "G2": 36.5,
+     "rate_C": 0.79,
+     "rate_J": 0.0,
+     "ratio": 16.86,
+     "docfreq_C": 0.19,
      "docfreq_J": 0.0
     },
     {
@@ -26037,15 +26037,6 @@
      "docfreq_J": 0.01
     },
     {
-     "ngram": "we do not",
-     "G2": 31.8,
-     "rate_C": 1.28,
-     "rate_J": 0.16,
-     "ratio": 6.24,
-     "docfreq_C": 0.33,
-     "docfreq_J": 0.07
-    },
-    {
      "ngram": "a set of",
      "G2": 31.8,
      "rate_C": 1.96,
@@ -26055,12 +26046,39 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "we employ the",
+     "ngram": "we do not",
+     "G2": 31.8,
+     "rate_C": 1.28,
+     "rate_J": 0.16,
+     "ratio": 6.24,
+     "docfreq_C": 0.33,
+     "docfreq_J": 0.07
+    },
+    {
+     "ngram": "we introduce a",
      "G2": 31.3,
      "rate_C": 0.68,
      "rate_J": 0.0,
      "ratio": 14.59,
-     "docfreq_C": 0.22,
+     "docfreq_C": 0.24,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "we conduct experiments",
+     "G2": 31.3,
+     "rate_C": 0.68,
+     "rate_J": 0.0,
+     "ratio": 14.59,
+     "docfreq_C": 0.17,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "models such as",
+     "G2": 31.3,
+     "rate_C": 0.68,
+     "rate_J": 0.0,
+     "ratio": 14.59,
+     "docfreq_C": 0.21,
      "docfreq_J": 0.0
     },
     {
@@ -26082,30 +26100,12 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "we introduce a",
+     "ngram": "we employ the",
      "G2": 31.3,
      "rate_C": 0.68,
      "rate_J": 0.0,
      "ratio": 14.59,
-     "docfreq_C": 0.24,
-     "docfreq_J": 0.0
-    },
-    {
-     "ngram": "models such as",
-     "G2": 31.3,
-     "rate_C": 0.68,
-     "rate_J": 0.0,
-     "ratio": 14.59,
-     "docfreq_C": 0.21,
-     "docfreq_J": 0.0
-    },
-    {
-     "ngram": "we conduct experiments",
-     "G2": 31.3,
-     "rate_C": 0.68,
-     "rate_J": 0.0,
-     "ratio": 14.59,
-     "docfreq_C": 0.17,
+     "docfreq_C": 0.22,
      "docfreq_J": 0.0
     },
     {
@@ -26199,6 +26199,15 @@
      "docfreq_J": 0.0
     },
     {
+     "ngram": "our method is",
+     "G2": 27.8,
+     "rate_C": 0.6,
+     "rate_J": 0.0,
+     "ratio": 13.08,
+     "docfreq_C": 0.17,
+     "docfreq_J": 0.0
+    },
+    {
      "ngram": "s ability to",
      "G2": 27.8,
      "rate_C": 0.76,
@@ -26215,15 +26224,6 @@
      "ratio": 10.42,
      "docfreq_C": 0.19,
      "docfreq_J": 0.01
-    },
-    {
-     "ngram": "our method is",
-     "G2": 27.8,
-     "rate_C": 0.6,
-     "rate_J": 0.0,
-     "ratio": 13.08,
-     "docfreq_C": 0.17,
-     "docfreq_J": 0.0
     },
     {
      "ngram": "the set of",
@@ -26399,15 +26399,6 @@
      "docfreq_J": 0.28
     },
     {
-     "ngram": "figure 0 f",
-     "G2": 59.8,
-     "rate_C": 0.0,
-     "rate_J": 1.5,
-     "ratio": 0.03,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
-    },
-    {
      "ngram": "for 00 h",
      "G2": 59.8,
      "rate_C": 0.0,
@@ -26415,6 +26406,15 @@
      "ratio": 0.03,
      "docfreq_C": 0.0,
      "docfreq_J": 0.28
+    },
+    {
+     "ngram": "figure 0 f",
+     "G2": 59.8,
+     "rate_C": 0.0,
+     "rate_J": 1.5,
+     "ratio": 0.03,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.19
     },
     {
      "ngram": "c for 0",
@@ -26453,15 +26453,6 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "00 min at",
-     "G2": 42.4,
-     "rate_C": 0.0,
-     "rate_J": 1.06,
-     "ratio": 0.04,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.16
-    },
-    {
      "ngram": "0 ml of",
      "G2": 42.4,
      "rate_C": 0.0,
@@ -26469,6 +26460,15 @@
      "ratio": 0.04,
      "docfreq_C": 0.0,
      "docfreq_J": 0.27
+    },
+    {
+     "ngram": "00 min at",
+     "G2": 42.4,
+     "rate_C": 0.0,
+     "rate_J": 1.06,
+     "ratio": 0.04,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.16
     },
     {
      "ngram": "figure 0 g",
@@ -26480,15 +26480,6 @@
      "docfreq_J": 0.18
     },
     {
-     "ngram": "surface of the",
-     "G2": 37.0,
-     "rate_C": 0.0,
-     "rate_J": 0.93,
-     "ratio": 0.05,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.23
-    },
-    {
      "ngram": "000 c for",
      "G2": 37.0,
      "rate_C": 0.0,
@@ -26496,6 +26487,15 @@
      "ratio": 0.05,
      "docfreq_C": 0.0,
      "docfreq_J": 0.24
+    },
+    {
+     "ngram": "surface of the",
+     "G2": 37.0,
+     "rate_C": 0.0,
+     "rate_J": 0.93,
+     "ratio": 0.05,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.23
     },
     {
      "ngram": "on the surface",
@@ -26561,7 +26561,7 @@
      "docfreq_J": 0.26
     },
     {
-     "ngram": "<s> these data",
+     "ngram": "a and 0",
      "G2": 29.4,
      "rate_C": 0.0,
      "rate_J": 0.74,
@@ -26570,7 +26570,7 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "a and 0",
+     "ngram": "<s> these data",
      "G2": 29.4,
      "rate_C": 0.0,
      "rate_J": 0.74,
@@ -26624,15 +26624,6 @@
      "docfreq_J": 0.28
     },
     {
-     "ngram": "as well as",
-     "G2": 27.6,
-     "rate_C": 1.96,
-     "rate_J": 4.34,
-     "ratio": 0.46,
-     "docfreq_C": 0.49,
-     "docfreq_J": 0.72
-    },
-    {
      "ngram": "was used for",
      "G2": 27.6,
      "rate_C": 0.04,
@@ -26651,13 +26642,13 @@
      "docfreq_J": 0.18
     },
     {
-     "ngram": "was performed on",
-     "G2": 27.2,
-     "rate_C": 0.0,
-     "rate_J": 0.68,
-     "ratio": 0.07,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
+     "ngram": "as well as",
+     "G2": 27.6,
+     "rate_C": 1.96,
+     "rate_J": 4.34,
+     "ratio": 0.46,
+     "docfreq_C": 0.49,
+     "docfreq_J": 0.72
     },
     {
      "ngram": "was observed in",
@@ -26667,6 +26658,15 @@
      "ratio": 0.07,
      "docfreq_C": 0.0,
      "docfreq_J": 0.27
+    },
+    {
+     "ngram": "was performed on",
+     "G2": 27.2,
+     "rate_C": 0.0,
+     "rate_J": 0.68,
+     "ratio": 0.07,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.19
     },
     {
      "ngram": "was carried out",
@@ -26696,13 +26696,13 @@
      "docfreq_J": 0.35
     },
     {
-     "ngram": "were used as",
+     "ngram": "0 and 000",
      "G2": 25.0,
      "rate_C": 0.0,
      "rate_J": 0.63,
      "ratio": 0.07,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.22
+     "docfreq_J": 0.19
     },
     {
      "ngram": "and 0 c",
@@ -26723,22 +26723,13 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "in 0 ml",
+     "ngram": "were used as",
      "G2": 25.0,
      "rate_C": 0.0,
      "rate_J": 0.63,
      "ratio": 0.07,
      "docfreq_C": 0.0,
-     "docfreq_J": 0.18
-    },
-    {
-     "ngram": "0 and 000",
-     "G2": 25.0,
-     "rate_C": 0.0,
-     "rate_J": 0.63,
-     "ratio": 0.07,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
+     "docfreq_J": 0.22
     },
     {
      "ngram": "transmission electron microscopy",
@@ -26748,6 +26739,15 @@
      "ratio": 0.07,
      "docfreq_C": 0.0,
      "docfreq_J": 0.23
+    },
+    {
+     "ngram": "in 0 ml",
+     "G2": 25.0,
+     "rate_C": 0.0,
+     "rate_J": 0.63,
+     "ratio": 0.07,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.18
     },
     {
      "ngram": "<s> as expected",
@@ -26777,15 +26777,6 @@
      "docfreq_J": 0.19
     },
     {
-     "ngram": "the samples were",
-     "G2": 23.9,
-     "rate_C": 0.0,
-     "rate_J": 0.6,
-     "ratio": 0.08,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
-    },
-    {
      "ngram": "formation of the",
      "G2": 23.9,
      "rate_C": 0.0,
@@ -26793,6 +26784,15 @@
      "ratio": 0.08,
      "docfreq_C": 0.0,
      "docfreq_J": 0.22
+    },
+    {
+     "ngram": "the samples were",
+     "G2": 23.9,
+     "rate_C": 0.0,
+     "rate_J": 0.6,
+     "ratio": 0.08,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.19
     },
     {
      "ngram": "higher than that",
@@ -26831,7 +26831,7 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "was used as",
+     "ngram": "<s> it was",
      "G2": 21.8,
      "rate_C": 0.0,
      "rate_J": 0.55,
@@ -26840,7 +26840,7 @@
      "docfreq_J": 0.19
     },
     {
-     "ngram": "<s> it was",
+     "ngram": "was used as",
      "G2": 21.8,
      "rate_C": 0.0,
      "rate_J": 0.55,
@@ -27150,15 +27150,6 @@
      "docfreq_J": 0.01
     },
     {
-     "ngram": "<s> we consider",
-     "G2": 45.5,
-     "rate_C": 1.47,
-     "rate_J": 0.11,
-     "ratio": 9.57,
-     "docfreq_C": 0.35,
-     "docfreq_J": 0.04
-    },
-    {
      "ngram": "we observe that",
      "G2": 45.5,
      "rate_C": 1.47,
@@ -27166,6 +27157,15 @@
      "ratio": 9.57,
      "docfreq_C": 0.38,
      "docfreq_J": 0.01
+    },
+    {
+     "ngram": "<s> we consider",
+     "G2": 45.5,
+     "rate_C": 1.47,
+     "rate_J": 0.11,
+     "ratio": 9.57,
+     "docfreq_C": 0.35,
+     "docfreq_J": 0.04
     },
     {
      "ngram": "number of parameters",
@@ -27204,21 +27204,21 @@
      "docfreq_J": 0.14
     },
     {
-     "ngram": "a sequence of",
-     "G2": 41.7,
-     "rate_C": 0.91,
-     "rate_J": 0.0,
-     "ratio": 19.12,
-     "docfreq_C": 0.21,
-     "docfreq_J": 0.0
-    },
-    {
      "ngram": "effectiveness of our",
      "G2": 41.7,
      "rate_C": 0.91,
      "rate_J": 0.0,
      "ratio": 19.12,
      "docfreq_C": 0.3,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "a sequence of",
+     "G2": 41.7,
+     "rate_C": 0.91,
+     "rate_J": 0.0,
+     "ratio": 19.12,
+     "docfreq_C": 0.21,
      "docfreq_J": 0.0
     },
     {
@@ -27276,15 +27276,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "we evaluate the",
-     "G2": 37.7,
-     "rate_C": 0.98,
-     "rate_J": 0.03,
-     "ratio": 13.35,
-     "docfreq_C": 0.3,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "<s> then we",
      "G2": 37.7,
      "rate_C": 0.98,
@@ -27303,13 +27294,13 @@
      "docfreq_J": 0.03
     },
     {
-     "ngram": "<s> we follow",
-     "G2": 36.5,
-     "rate_C": 0.79,
-     "rate_J": 0.0,
-     "ratio": 16.86,
-     "docfreq_C": 0.19,
-     "docfreq_J": 0.0
+     "ngram": "we evaluate the",
+     "G2": 37.7,
+     "rate_C": 0.98,
+     "rate_J": 0.03,
+     "ratio": 13.35,
+     "docfreq_C": 0.3,
+     "docfreq_J": 0.01
     },
     {
      "ngram": "<s> we introduce",
@@ -27318,6 +27309,15 @@
      "rate_J": 0.0,
      "ratio": 16.86,
      "docfreq_C": 0.24,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "<s> we follow",
+     "G2": 36.5,
+     "rate_C": 0.79,
+     "rate_J": 0.0,
+     "ratio": 16.86,
+     "docfreq_C": 0.19,
      "docfreq_J": 0.0
     },
     {
@@ -27411,15 +27411,6 @@
      "docfreq_J": 0.01
     },
     {
-     "ngram": "we do not",
-     "G2": 31.8,
-     "rate_C": 1.28,
-     "rate_J": 0.16,
-     "ratio": 6.24,
-     "docfreq_C": 0.33,
-     "docfreq_J": 0.07
-    },
-    {
      "ngram": "a set of",
      "G2": 31.8,
      "rate_C": 1.96,
@@ -27429,22 +27420,13 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "we employ the",
-     "G2": 31.3,
-     "rate_C": 0.68,
-     "rate_J": 0.0,
-     "ratio": 14.59,
-     "docfreq_C": 0.22,
-     "docfreq_J": 0.0
-    },
-    {
-     "ngram": "our proposed method",
-     "G2": 31.3,
-     "rate_C": 0.68,
-     "rate_J": 0.0,
-     "ratio": 14.59,
-     "docfreq_C": 0.17,
-     "docfreq_J": 0.0
+     "ngram": "we do not",
+     "G2": 31.8,
+     "rate_C": 1.28,
+     "rate_J": 0.16,
+     "ratio": 6.24,
+     "docfreq_C": 0.33,
+     "docfreq_J": 0.07
     },
     {
      "ngram": "we introduce a",
@@ -27453,6 +27435,15 @@
      "rate_J": 0.0,
      "ratio": 14.59,
      "docfreq_C": 0.24,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "we conduct experiments",
+     "G2": 31.3,
+     "rate_C": 0.68,
+     "rate_J": 0.0,
+     "ratio": 14.59,
+     "docfreq_C": 0.17,
      "docfreq_J": 0.0
     },
     {
@@ -27465,12 +27456,21 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "we conduct experiments",
+     "ngram": "our proposed method",
      "G2": 31.3,
      "rate_C": 0.68,
      "rate_J": 0.0,
      "ratio": 14.59,
      "docfreq_C": 0.17,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "we employ the",
+     "G2": 31.3,
+     "rate_C": 0.68,
+     "rate_J": 0.0,
+     "ratio": 14.59,
+     "docfreq_C": 0.22,
      "docfreq_J": 0.0
     },
     {
@@ -27564,15 +27564,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "<s> our method",
-     "G2": 27.8,
-     "rate_C": 0.76,
-     "rate_J": 0.03,
-     "ratio": 10.42,
-     "docfreq_C": 0.19,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "our method is",
      "G2": 27.8,
      "rate_C": 0.6,
@@ -27580,6 +27571,15 @@
      "ratio": 13.08,
      "docfreq_C": 0.17,
      "docfreq_J": 0.0
+    },
+    {
+     "ngram": "<s> our method",
+     "G2": 27.8,
+     "rate_C": 0.76,
+     "rate_J": 0.03,
+     "ratio": 10.42,
+     "docfreq_C": 0.19,
+     "docfreq_J": 0.01
     },
     {
      "ngram": "the set of",
@@ -27609,13 +27609,13 @@
      "docfreq_J": 0.01
     },
     {
-     "ngram": "allows us to",
+     "ngram": "<s> we train",
      "G2": 26.1,
-     "rate_C": 0.91,
-     "rate_J": 0.08,
-     "ratio": 7.25,
-     "docfreq_C": 0.21,
-     "docfreq_J": 0.04
+     "rate_C": 0.57,
+     "rate_J": 0.0,
+     "ratio": 12.33,
+     "docfreq_C": 0.19,
+     "docfreq_J": 0.0
     },
     {
      "ngram": "our approach is",
@@ -27625,6 +27625,15 @@
      "ratio": 12.33,
      "docfreq_C": 0.17,
      "docfreq_J": 0.0
+    },
+    {
+     "ngram": "allows us to",
+     "G2": 26.1,
+     "rate_C": 0.91,
+     "rate_J": 0.08,
+     "ratio": 7.25,
+     "docfreq_C": 0.21,
+     "docfreq_J": 0.04
     },
     {
      "ngram": "<s> our experiments",
@@ -27645,13 +27654,13 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "<s> we train",
-     "G2": 26.1,
-     "rate_C": 0.57,
-     "rate_J": 0.0,
-     "ratio": 12.33,
-     "docfreq_C": 0.19,
-     "docfreq_J": 0.0
+     "ngram": "<s> this approach",
+     "G2": 26.0,
+     "rate_C": 0.98,
+     "rate_J": 0.11,
+     "ratio": 6.48,
+     "docfreq_C": 0.3,
+     "docfreq_J": 0.05
     },
     {
      "ngram": "<s> we define",
@@ -27661,15 +27670,6 @@
      "ratio": 6.48,
      "docfreq_C": 0.27,
      "docfreq_J": 0.04
-    },
-    {
-     "ngram": "<s> this approach",
-     "G2": 26.0,
-     "rate_C": 0.98,
-     "rate_J": 0.11,
-     "ratio": 6.48,
-     "docfreq_C": 0.3,
-     "docfreq_J": 0.05
     },
     {
      "ngram": "we show that",
@@ -27699,15 +27699,6 @@
      "docfreq_J": 0.32
     },
     {
-     "ngram": "<s> more details",
-     "G2": 25.1,
-     "rate_C": 0.79,
-     "rate_J": 0.05,
-     "ratio": 8.06,
-     "docfreq_C": 0.22,
-     "docfreq_J": 0.03
-    },
-    {
      "ngram": "we adopt the",
      "G2": 25.1,
      "rate_C": 0.79,
@@ -27717,13 +27708,13 @@
      "docfreq_J": 0.01
     },
     {
-     "ngram": "can see that",
-     "G2": 24.5,
-     "rate_C": 0.68,
-     "rate_J": 0.03,
-     "ratio": 9.44,
-     "docfreq_C": 0.16,
-     "docfreq_J": 0.01
+     "ngram": "<s> more details",
+     "G2": 25.1,
+     "rate_C": 0.79,
+     "rate_J": 0.05,
+     "ratio": 8.06,
+     "docfreq_C": 0.22,
+     "docfreq_J": 0.03
     },
     {
      "ngram": "results in table",
@@ -27744,6 +27735,15 @@
      "docfreq_J": 0.01
     },
     {
+     "ngram": "can see that",
+     "G2": 24.5,
+     "rate_C": 0.68,
+     "rate_J": 0.03,
+     "ratio": 9.44,
+     "docfreq_C": 0.16,
+     "docfreq_J": 0.01
+    },
+    {
      "ngram": "<s> our work",
      "G2": 24.5,
      "rate_C": 0.94,
@@ -27753,7 +27753,25 @@
      "docfreq_J": 0.04
     },
     {
+     "ngram": "the cosine similarity",
+     "G2": 24.3,
+     "rate_C": 0.53,
+     "rate_J": 0.0,
+     "ratio": 11.57,
+     "docfreq_C": 0.17,
+     "docfreq_J": 0.0
+    },
+    {
      "ngram": "we compare our",
+     "G2": 24.3,
+     "rate_C": 0.53,
+     "rate_J": 0.0,
+     "ratio": 11.57,
+     "docfreq_C": 0.16,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "batch size of",
      "G2": 24.3,
      "rate_C": 0.53,
      "rate_J": 0.0,
@@ -27771,24 +27789,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "batch size of",
-     "G2": 24.3,
-     "rate_C": 0.53,
-     "rate_J": 0.0,
-     "ratio": 11.57,
-     "docfreq_C": 0.16,
-     "docfreq_J": 0.0
-    },
-    {
-     "ngram": "the cosine similarity",
-     "G2": 24.3,
-     "rate_C": 0.53,
-     "rate_J": 0.0,
-     "ratio": 11.57,
-     "docfreq_C": 0.17,
-     "docfreq_J": 0.0
-    },
-    {
      "ngram": "we analyze the",
      "G2": 24.3,
      "rate_C": 0.53,
@@ -27796,15 +27796,6 @@
      "ratio": 11.57,
      "docfreq_C": 0.17,
      "docfreq_J": 0.0
-    },
-    {
-     "ngram": "<s> we present",
-     "G2": 23.5,
-     "rate_C": 0.76,
-     "rate_J": 0.05,
-     "ratio": 7.7,
-     "docfreq_C": 0.27,
-     "docfreq_J": 0.03
     },
     {
      "ngram": "<s> in figure",
@@ -27825,13 +27816,13 @@
      "docfreq_J": 0.03
     },
     {
-     "ngram": "we focus on",
-     "G2": 23.4,
-     "rate_C": 1.36,
-     "rate_J": 0.3,
-     "ratio": 4.02,
-     "docfreq_C": 0.35,
-     "docfreq_J": 0.08
+     "ngram": "<s> we present",
+     "G2": 23.5,
+     "rate_C": 0.76,
+     "rate_J": 0.05,
+     "ratio": 7.7,
+     "docfreq_C": 0.27,
+     "docfreq_J": 0.03
     },
     {
      "ngram": "<s> in particular",
@@ -27841,6 +27832,15 @@
      "ratio": 2.9,
      "docfreq_C": 0.38,
      "docfreq_J": 0.28
+    },
+    {
+     "ngram": "we focus on",
+     "G2": 23.4,
+     "rate_C": 1.36,
+     "rate_J": 0.3,
+     "ratio": 4.02,
+     "docfreq_C": 0.35,
+     "docfreq_J": 0.08
     },
     {
      "ngram": "is defined as",
@@ -27879,15 +27879,6 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "see appendix a",
-     "G2": 22.6,
-     "rate_C": 0.49,
-     "rate_J": 0.0,
-     "ratio": 10.82,
-     "docfreq_C": 0.16,
-     "docfreq_J": 0.0
-    },
-    {
      "ngram": "a batch size",
      "G2": 22.6,
      "rate_C": 0.49,
@@ -27897,13 +27888,13 @@
      "docfreq_J": 0.0
     },
     {
-     "ngram": "that we can",
-     "G2": 21.7,
-     "rate_C": 0.79,
-     "rate_J": 0.08,
-     "ratio": 6.39,
-     "docfreq_C": 0.25,
-     "docfreq_J": 0.04
+     "ngram": "see appendix a",
+     "G2": 22.6,
+     "rate_C": 0.49,
+     "rate_J": 0.0,
+     "ratio": 10.82,
+     "docfreq_C": 0.16,
+     "docfreq_J": 0.0
     },
     {
      "ngram": "we provide a",
@@ -27913,6 +27904,15 @@
      "ratio": 6.39,
      "docfreq_C": 0.22,
      "docfreq_J": 0.01
+    },
+    {
+     "ngram": "that we can",
+     "G2": 21.7,
+     "rate_C": 0.79,
+     "rate_J": 0.08,
+     "ratio": 6.39,
+     "docfreq_C": 0.25,
+     "docfreq_J": 0.04
     },
     {
      "ngram": "the problem of",
@@ -27951,6 +27951,15 @@
      "docfreq_J": 0.05
     },
     {
+     "ngram": "<s> more specifically",
+     "G2": 20.4,
+     "rate_C": 0.68,
+     "rate_J": 0.05,
+     "ratio": 6.98,
+     "docfreq_C": 0.17,
+     "docfreq_J": 0.03
+    },
+    {
      "ngram": "we present the",
      "G2": 20.4,
      "rate_C": 0.68,
@@ -27975,15 +27984,6 @@
      "rate_J": 0.05,
      "ratio": 6.98,
      "docfreq_C": 0.19,
-     "docfreq_J": 0.03
-    },
-    {
-     "ngram": "<s> more specifically",
-     "G2": 20.4,
-     "rate_C": 0.68,
-     "rate_J": 0.05,
-     "ratio": 6.98,
-     "docfreq_C": 0.17,
      "docfreq_J": 0.03
     },
     {
@@ -28014,21 +28014,21 @@
      "docfreq_J": 0.11
     },
     {
-     "ngram": "sampled from a",
-     "G2": 19.7,
-     "rate_C": 0.57,
-     "rate_J": 0.03,
-     "ratio": 7.97,
-     "docfreq_C": 0.17,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "evaluate the performance",
      "G2": 19.7,
      "rate_C": 0.57,
      "rate_J": 0.03,
      "ratio": 7.97,
      "docfreq_C": 0.19,
+     "docfreq_J": 0.01
+    },
+    {
+     "ngram": "sampled from a",
+     "G2": 19.7,
+     "rate_C": 0.57,
+     "rate_J": 0.03,
+     "ratio": 7.97,
+     "docfreq_C": 0.17,
      "docfreq_J": 0.01
     },
     {
@@ -28050,24 +28050,6 @@
      "docfreq_J": 0.18
     },
     {
-     "ngram": "we adopt a",
-     "G2": 19.1,
-     "rate_C": 0.42,
-     "rate_J": 0.0,
-     "ratio": 9.31,
-     "docfreq_C": 0.17,
-     "docfreq_J": 0.0
-    },
-    {
-     "ngram": "<s> our goal",
-     "G2": 19.1,
-     "rate_C": 0.42,
-     "rate_J": 0.0,
-     "ratio": 9.31,
-     "docfreq_C": 0.17,
-     "docfreq_J": 0.0
-    },
-    {
      "ngram": "in other words",
      "G2": 19.1,
      "rate_C": 0.87,
@@ -28083,6 +28065,24 @@
      "rate_J": 0.0,
      "ratio": 9.31,
      "docfreq_C": 0.16,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "we adopt a",
+     "G2": 19.1,
+     "rate_C": 0.42,
+     "rate_J": 0.0,
+     "ratio": 9.31,
+     "docfreq_C": 0.17,
+     "docfreq_J": 0.0
+    },
+    {
+     "ngram": "<s> our goal",
+     "G2": 19.1,
+     "rate_C": 0.42,
+     "rate_J": 0.0,
+     "ratio": 9.31,
+     "docfreq_C": 0.17,
      "docfreq_J": 0.0
     },
     {
@@ -28104,21 +28104,21 @@
      "docfreq_J": 0.41
     },
     {
-     "ngram": "we show the",
-     "G2": 18.1,
-     "rate_C": 0.53,
-     "rate_J": 0.03,
-     "ratio": 7.49,
-     "docfreq_C": 0.16,
-     "docfreq_J": 0.01
-    },
-    {
      "ngram": "we compute the",
      "G2": 18.1,
      "rate_C": 0.53,
      "rate_J": 0.03,
      "ratio": 7.49,
      "docfreq_C": 0.21,
+     "docfreq_J": 0.01
+    },
+    {
+     "ngram": "we show the",
+     "G2": 18.1,
+     "rate_C": 0.53,
+     "rate_J": 0.03,
+     "ratio": 7.49,
+     "docfreq_C": 0.16,
      "docfreq_J": 0.01
     },
     {
@@ -28149,15 +28149,6 @@
      "docfreq_J": 0.05
     },
     {
-     "ngram": "inspired by the",
-     "G2": 17.4,
-     "rate_C": 0.6,
-     "rate_J": 0.05,
-     "ratio": 6.25,
-     "docfreq_C": 0.21,
-     "docfreq_J": 0.03
-    },
-    {
      "ngram": "<s> we refer",
      "G2": 17.4,
      "rate_C": 0.6,
@@ -28167,13 +28158,13 @@
      "docfreq_J": 0.03
     },
     {
-     "ngram": "we define the",
-     "G2": 16.9,
-     "rate_C": 0.87,
-     "rate_J": 0.16,
-     "ratio": 4.3,
-     "docfreq_C": 0.3,
-     "docfreq_J": 0.05
+     "ngram": "inspired by the",
+     "G2": 17.4,
+     "rate_C": 0.6,
+     "rate_J": 0.05,
+     "ratio": 6.25,
+     "docfreq_C": 0.21,
+     "docfreq_J": 0.03
     },
     {
      "ngram": "<s> for a",
@@ -28183,6 +28174,15 @@
      "ratio": 3.55,
      "docfreq_C": 0.33,
      "docfreq_J": 0.12
+    },
+    {
+     "ngram": "we define the",
+     "G2": 16.9,
+     "rate_C": 0.87,
+     "rate_J": 0.16,
+     "ratio": 4.3,
+     "docfreq_C": 0.3,
+     "docfreq_J": 0.05
     },
     {
      "ngram": "we note that",
@@ -28203,12 +28203,12 @@
      "docfreq_J": 0.15
     },
     {
-     "ngram": "is trained to",
+     "ngram": "we propose an",
      "G2": 16.5,
      "rate_C": 0.49,
      "rate_J": 0.03,
      "ratio": 7.0,
-     "docfreq_C": 0.16,
+     "docfreq_C": 0.17,
      "docfreq_J": 0.01
     },
     {
@@ -28221,12 +28221,12 @@
      "docfreq_J": 0.01
     },
     {
-     "ngram": "we propose an",
+     "ngram": "is trained to",
      "G2": 16.5,
      "rate_C": 0.49,
      "rate_J": 0.03,
      "ratio": 7.0,
-     "docfreq_C": 0.17,
+     "docfreq_C": 0.16,
      "docfreq_J": 0.01
     },
     {
@@ -28239,13 +28239,13 @@
      "docfreq_J": 0.08
     },
     {
-     "ngram": "<s> we set",
+     "ngram": "the output of",
      "G2": 15.9,
-     "rate_C": 0.57,
-     "rate_J": 0.05,
-     "ratio": 5.89,
-     "docfreq_C": 0.17,
-     "docfreq_J": 0.03
+     "rate_C": 0.64,
+     "rate_J": 0.08,
+     "ratio": 5.25,
+     "docfreq_C": 0.16,
+     "docfreq_J": 0.04
     },
     {
      "ngram": "we compare the",
@@ -28257,15 +28257,6 @@
      "docfreq_J": 0.03
     },
     {
-     "ngram": "performance of our",
-     "G2": 15.9,
-     "rate_C": 0.64,
-     "rate_J": 0.08,
-     "ratio": 5.25,
-     "docfreq_C": 0.17,
-     "docfreq_J": 0.04
-    },
-    {
      "ngram": "to address the",
      "G2": 15.9,
      "rate_C": 0.64,
@@ -28275,13 +28266,13 @@
      "docfreq_J": 0.04
     },
     {
-     "ngram": "serves as a",
+     "ngram": "<s> we set",
      "G2": 15.9,
-     "rate_C": 0.64,
-     "rate_J": 0.08,
-     "ratio": 5.25,
-     "docfreq_C": 0.27,
-     "docfreq_J": 0.04
+     "rate_C": 0.57,
+     "rate_J": 0.05,
+     "ratio": 5.89,
+     "docfreq_C": 0.17,
+     "docfreq_J": 0.03
     },
     {
      "ngram": "we hypothesize that",
@@ -28293,12 +28284,21 @@
      "docfreq_J": 0.03
     },
     {
-     "ngram": "the output of",
+     "ngram": "serves as a",
      "G2": 15.9,
      "rate_C": 0.64,
      "rate_J": 0.08,
      "ratio": 5.25,
-     "docfreq_C": 0.16,
+     "docfreq_C": 0.27,
+     "docfreq_J": 0.04
+    },
+    {
+     "ngram": "performance of our",
+     "G2": 15.9,
+     "rate_C": 0.64,
+     "rate_J": 0.08,
+     "ratio": 5.25,
+     "docfreq_C": 0.17,
      "docfreq_J": 0.04
     },
     {
@@ -28475,15 +28475,6 @@
      "docfreq_J": 0.28
     },
     {
-     "ngram": "as well as",
-     "G2": 27.6,
-     "rate_C": 1.96,
-     "rate_J": 4.34,
-     "ratio": 0.46,
-     "docfreq_C": 0.49,
-     "docfreq_J": 0.72
-    },
-    {
      "ngram": "was used for",
      "G2": 27.6,
      "rate_C": 0.04,
@@ -28502,13 +28493,13 @@
      "docfreq_J": 0.18
     },
     {
-     "ngram": "was performed on",
-     "G2": 27.2,
-     "rate_C": 0.0,
-     "rate_J": 0.68,
-     "ratio": 0.07,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
+     "ngram": "as well as",
+     "G2": 27.6,
+     "rate_C": 1.96,
+     "rate_J": 4.34,
+     "ratio": 0.46,
+     "docfreq_C": 0.49,
+     "docfreq_J": 0.72
     },
     {
      "ngram": "was observed in",
@@ -28518,6 +28509,15 @@
      "ratio": 0.07,
      "docfreq_C": 0.0,
      "docfreq_J": 0.27
+    },
+    {
+     "ngram": "was performed on",
+     "G2": 27.2,
+     "rate_C": 0.0,
+     "rate_J": 0.68,
+     "ratio": 0.07,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.19
     },
     {
      "ngram": "was carried out",
@@ -28592,15 +28592,6 @@
      "docfreq_J": 0.19
     },
     {
-     "ngram": "the samples were",
-     "G2": 23.9,
-     "rate_C": 0.0,
-     "rate_J": 0.6,
-     "ratio": 0.08,
-     "docfreq_C": 0.0,
-     "docfreq_J": 0.19
-    },
-    {
      "ngram": "formation of the",
      "G2": 23.9,
      "rate_C": 0.0,
@@ -28608,6 +28599,15 @@
      "ratio": 0.08,
      "docfreq_C": 0.0,
      "docfreq_J": 0.22
+    },
+    {
+     "ngram": "the samples were",
+     "G2": 23.9,
+     "rate_C": 0.0,
+     "rate_J": 0.6,
+     "ratio": 0.08,
+     "docfreq_C": 0.0,
+     "docfreq_J": 0.19
     },
     {
      "ngram": "higher than that",
@@ -28646,7 +28646,7 @@
      "docfreq_J": 0.16
     },
     {
-     "ngram": "was used as",
+     "ngram": "<s> it was",
      "G2": 21.8,
      "rate_C": 0.0,
      "rate_J": 0.55,
@@ -28655,7 +28655,7 @@
      "docfreq_J": 0.19
     },
     {
-     "ngram": "<s> it was",
+     "ngram": "was used as",
      "G2": 21.8,
      "rate_C": 0.0,
      "rate_J": 0.55,
@@ -28799,7 +28799,7 @@
      "docfreq_J": 0.2
     },
     {
-     "ngram": "there was no",
+     "ngram": "studies have shown",
      "G2": 15.2,
      "rate_C": 0.0,
      "rate_J": 0.38,
@@ -28808,7 +28808,7 @@
      "docfreq_J": 0.18
     },
     {
-     "ngram": "studies have shown",
+     "ngram": "there was no",
      "G2": 15.2,
      "rate_C": 0.0,
      "rate_J": 0.38,
@@ -28948,15 +28948,6 @@
    "example_J": "[CIT] The atomic-level periodicity of metal complexes or metal clusters in MOFs allows the precise control over the rational design of the active metals as potential electrocatalysts for the CO2RR."
   },
   {
-   "bigram": "opens up",
-   "rate_C": 0.08,
-   "rate_J": 0.08,
-   "docfreq_C": 0.032,
-   "docfreq_J": 0.041,
-   "example_C": "This work opens up a ton of interesting open questions for future exploration.",
-   "example_J": "3D printing opens up possibilities to design and manufacture objects that not only exhibit desired catalytic properties but also meet specific physical and mechanical requirements set by the reaction environment."
-  },
-  {
    "bigram": "scaled up",
    "rate_C": 0.08,
    "rate_J": 0.16,
@@ -28964,6 +28955,15 @@
    "docfreq_J": 0.041,
    "example_C": "In this paper, we evaluate open-source (to ensure reproducibility) and advanced large VLMs, such as UniDiffuser [CIT], which uses a diffusion-based framework to jointly model the distribution of image-text pairs …",
    "example_J": "The manufactured catalytic objects were simple stir bar covers suitable for lab-scale batch reactions, but the same printing technique can be easily scaled up to fabricate tailor-made catalytically active objects …"
+  },
+  {
+   "bigram": "opens up",
+   "rate_C": 0.08,
+   "rate_J": 0.08,
+   "docfreq_C": 0.032,
+   "docfreq_J": 0.041,
+   "example_C": "This work opens up a ton of interesting open questions for future exploration.",
+   "example_J": "3D printing opens up possibilities to design and manufacture objects that not only exhibit desired catalytic properties but also meet specific physical and mechanical requirements set by the reaction environment."
   },
   {
    "bigram": "turns out",
@@ -28975,12 +28975,12 @@
    "example_J": "The model performance on the larger Clear set using the DSC, MCD, ASSD, and RHD measures turns out to be similar to those obtained for the primary test data."
   },
   {
-   "bigram": "scaling up",
-   "rate_C": 0.23,
+   "bigram": "distributions over",
+   "rate_C": 0.15,
    "rate_J": 0.0,
    "docfreq_C": 0.063,
    "docfreq_J": 0.0,
-   "example_C": "There are two main challenges of scaling up Retro: the large-scale retrieval database and the pretraining cost of LLMs. To overcome the challenges, we leverage the Faiss index [CIT] to …",
+   "example_C": "In particular, we analyse the contrastive loss from an average distance maximisation perspective, which gives intuitive insights as to why a large temperature emphasises group-wise discrimination, whereas a small temperature …",
    "example_J": ""
   },
   {
@@ -28993,12 +28993,12 @@
    "example_J": ""
   },
   {
-   "bigram": "distributions over",
-   "rate_C": 0.15,
+   "bigram": "scaling up",
+   "rate_C": 0.23,
    "rate_J": 0.0,
    "docfreq_C": 0.063,
    "docfreq_J": 0.0,
-   "example_C": "In particular, we analyse the contrastive loss from an average distance maximisation perspective, which gives intuitive insights as to why a large temperature emphasises group-wise discrimination, whereas a small temperature …",
+   "example_C": "There are two main challenges of scaling up Retro: the large-scale retrieval database and the pretraining cost of LLMs. To overcome the challenges, we leverage the Faiss index [CIT] to …",
    "example_J": ""
   },
   {
@@ -29011,15 +29011,6 @@
    "example_J": "At the herb level, the ADME properties were also utilized to filter out those compounds with low water solubility or low gastrointestinal absorption (see Materials and Methods for more details)."
   },
   {
-   "bigram": "made up",
-   "rate_C": 0.08,
-   "rate_J": 0.08,
-   "docfreq_C": 0.016,
-   "docfreq_J": 0.041,
-   "example_C": "Since CIFAR100 is made up of naturalistic object images and so were the pre-training dataset and alignment evaluation datasets, we now test few-shot transfer learning performance on the MNIST [CIT] …",
-   "example_J": "[CIT] Pharmacological prevention is relatively inexpensive and made up just 5% of the €37 billion spent on fracture care in Europe during 2013, [CIT] with the remaining 95% spent on …"
-  },
-  {
    "bigram": "set out",
    "rate_C": 0.04,
    "rate_J": 0.08,
@@ -29029,13 +29020,13 @@
    "example_J": "Using a series of linear equations, similar to those previously used to define T-cell dynamics during the first decades of human life [CIT]], we set out to quantify the processes …"
   },
   {
-   "bigram": "turned out",
-   "rate_C": 0.0,
-   "rate_J": 0.25,
-   "docfreq_C": 0.0,
-   "docfreq_J": 0.054,
-   "example_C": "",
-   "example_J": "The catalysts derived from H4salen turned out to be more active than those derived from H2salen."
+   "bigram": "made up",
+   "rate_C": 0.08,
+   "rate_J": 0.08,
+   "docfreq_C": 0.016,
+   "docfreq_J": 0.041,
+   "example_C": "Since CIFAR100 is made up of naturalistic object images and so were the pre-training dataset and alignment evaluation datasets, we now test few-shot transfer learning performance on the MNIST [CIT] …",
+   "example_J": "[CIT] Pharmacological prevention is relatively inexpensive and made up just 5% of the €37 billion spent on fracture care in Europe during 2013, [CIT] with the remaining 95% spent on …"
   },
   {
    "bigram": "taken up",
@@ -29045,6 +29036,15 @@
    "docfreq_J": 0.054,
    "example_C": "",
    "example_J": "The 14C generated by the nuclear detonations reacted with oxygen to form 14CO2, which is taken up by plants through photosynthesis."
+  },
+  {
+   "bigram": "turned out",
+   "rate_C": 0.0,
+   "rate_J": 0.25,
+   "docfreq_C": 0.0,
+   "docfreq_J": 0.054,
+   "example_C": "",
+   "example_J": "The catalysts derived from H4salen turned out to be more active than those derived from H2salen."
   }
  ],
  "we_tense_past_share": {
@@ -30937,8 +30937,8 @@
     "METHODS": 0.73,
     "DISCUSSION": 0.608,
     "RESULTS": 0.608,
-    "CONCLUSION(any heading)": 0.419,
     "CONCLUSION": 0.419,
+    "CONCLUSION(any heading)": 0.419,
     "RESULTS_DISCUSSION": 0.297,
     "X": 0.162,
     "LIMITATIONS(heading at any level)": 0.149,

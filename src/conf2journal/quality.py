@@ -76,6 +76,16 @@ VARIANT_GROUPS = [
     ("state of the art", "state-of-the-art"), ("on-line", "online"), ("non-linear", "nonlinear"),
     ("time scale", "timescale", "time-scale"), ("first-principles", "first principles"),
 ]
+METHODS_SECTION = re.compile(
+    r"method|experimental|materials|procedure|protocol|synthes[ie]s of|preparation|characteri[sz]ation techniques|"
+    r"instrument|statistical analys|data (collection|analysis|availability)|reagents|key resources|"
+    r"supplementary|ethic|acknowledg|contribution|funding|declaration|competing|reference", re.I)
+
+
+def _in_methods(b) -> bool:
+    return bool(METHODS_SECTION.search(f"{b.top_section} || {b.section}"))
+
+
 COMMON_ACRONYMS = {
     "DNA", "RNA", "mRNA", "PCR", "UV", "IR", "NMR", "pH", "USA", "UK", "EU", "CPU", "GPU", "SI", "AI", "ID", "OK",
     "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "ATP", "ADP", "NADH", "NADPH", "TV", "PDF", "HTML",
@@ -135,7 +145,7 @@ class QualityChecker:
         sections: list[tuple[str, int, set]] = []
         for b in doc.blocks:
             if b.kind == "heading":
-                sections.append((b.text, b.start, set()))
+                sections.append((b.text if not _in_methods(b) else "Methods: " + b.text, b.start, set()))
             elif b.kind == "paragraph" and sections:
                 sections[-1][2].update(stem(w) for w in content_words(doc.masked[b.start:b.end]))
         for (prev_t, _, prev_words), (t, start, words) in zip(sections, sections[1:]):
@@ -181,7 +191,8 @@ class QualityChecker:
         metrics["repeated_4grams_per_1000_words"] = round(1000 * len(repeated) / words_total, 2)
 
         # near-duplicate sentences
-        sets = [(s, {stem(w) for w in content_words(s.text)}) for s in sents]
+        methods_sents = {id(s) for b in doc.blocks if b.kind in ("paragraph", "item") and _in_methods(b) for s in b.sentences}
+        sets = [(s, {stem(w) for w in content_words(s.text)}) for s in sents if id(s) not in methods_sents]
         sets = [(s, w) for s, w in sets if len(w) >= 6]
         for i in range(len(sets)):
             for k in range(i + 1, len(sets)):
@@ -204,7 +215,7 @@ class QualityChecker:
                 if run and key == run[-1][0]:
                     run.append((key, s))
                     continue
-                if len(run) >= 3:
+                if len(run) >= 3 and run[0][0] not in ("the", "a", "an"):
                     col.add("repeated-opener", "redundancy", "info", run[0][1].start, run[-1][1].end,
                             f"{len(run)} consecutive sentences begin with '{run[0][0].capitalize()}'.",
                             ["Vary the sentence openings, e.g. by making the result or the condition the subject."])
@@ -229,10 +240,14 @@ class QualityChecker:
 
     def _abbreviations(self, doc: Document, col: Collector) -> None:
         prose = [(b.start, doc.masked[b.start:b.end]) for b in doc.blocks if b.kind in ("paragraph", "item")]
+        methods_spans = [(b.start, b.end) for b in doc.blocks if b.kind in ("paragraph", "item") and _in_methods(b)]
+        abstract_spans = [(b.start, b.end) for b in doc.blocks if b.kind in ("paragraph", "item")
+                          and re.search(r"abstract|summary", f"{b.top_section} {b.section}", re.I)]
+        in_spans = lambda p, spans: any(a <= p < e for a, e in spans)
         definitions: dict[str, list[int]] = defaultdict(list)
         uses: dict[str, list[int]] = defaultdict(list)
         acro = re.compile(r"\b([A-Z][A-Za-z]*[A-Z][A-Za-z0-9]*|[A-Z]{2,}[0-9]*)s?\b")
-        define = re.compile(r"\(([A-Z][A-Za-z0-9\-]*[A-Z][A-Za-z0-9\-]*s?|[A-Z]{2,}s?)\)")
+        define = re.compile(r"(?<=[A-Za-z,] )\(([A-Z][A-Za-z0-9\-]*[A-Z][A-Za-z0-9\-]*s?|[A-Z]{2,}s?)\)(?![\w(])")
         for base, txt in prose:
             for m in define.finditer(txt):
                 key = m.group(1).rstrip("s") if m.group(1).endswith("s") and m.group(1)[:-1].isupper() else m.group(1)
@@ -254,16 +269,21 @@ class QualityChecker:
                 if before:
                     col.add("abbreviation-late-definition", "consistency", "warning", before[0], before[0] + len(tok),
                             f"'{tok}' is used before it is defined.", ["Define it at its first use."])
-            elif len(tok) >= 2 and tok.isupper() and len(pos) >= 1:
+            elif len(tok) >= 2 and tok.isupper() and not any(ch.isdigit() for ch in tok) and \
+                    not all(in_spans(p, methods_spans) for p in pos):
+                pos = [p for p in pos if not in_spans(p, methods_spans)]
                 col.add("undefined-abbreviation", "consistency", "info", pos[0], pos[0] + len(tok),
                         f"Abbreviation '{tok}' is not defined in this text.",
                         ["Spell it out at first use, followed by the abbreviation in parentheses (if not defined earlier in the manuscript)."])
         for tok, defs in definitions.items():
-            if len(defs) > 1:
+            plain = tok.replace("-", "").isupper() and not any(ch.isdigit() for ch in tok)
+            main_defs = [d for d in defs if not in_spans(d, abstract_spans)]
+            if len(main_defs) > 1 and plain:
+                defs = main_defs
                 col.add("abbreviation-redefined", "consistency", "warning", defs[1], defs[1] + len(tok) + 2,
                         f"'{tok}' is defined more than once.", ["Define it once, at first use (abstract and main text may each define it)."])
             n_uses = len([p for p in uses.get(tok, []) if not any(abs(p - d) <= 2 for d in defs)])
-            if n_uses == 0:
+            if n_uses == 0 and plain:
                 col.add("abbreviation-unused", "consistency", "info", defs[0], defs[0] + len(tok) + 2,
                         f"'{tok}' is defined but not used again in this text.",
                         ["Omit the abbreviation and use the full term."])

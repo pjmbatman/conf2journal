@@ -1,0 +1,112 @@
+"""Rules derived from the corpus study, and false positives found by running the
+checker on human-written journal articles (research/corpus_study/linter_validation.md)."""
+import pytest
+
+from conf2journal.doc import parse
+from conf2journal.harness import check
+from conf2journal.lint import lint_text
+
+
+def rules(text, **kw):
+    return {f.rule for f in check(text, **kw).findings}
+
+
+# ----------------------------------------------------------------- new rules
+
+@pytest.mark.parametrize("text, rule", [
+    ("Our method outperforms the baselines.", "our-method"),
+    ("The proposed framework is evaluated on three datasets.", "our-method"),
+    ("In this paper, the effect of pressure is examined.", "this-paper"),
+    ("We propose a graph network for property prediction.", "propose-artefact"),
+    ("Proofs are given in Appendix C.", "appendix-ref"),
+    ("As discussed in Section 4, the error decreases.", "section-number-ref"),
+    ("Let x denote the input concentration.", "imperative-opener"),
+    ("Specifically, the films were annealed twice.", "specifically-opener"),
+    ("This work builds on prior work on solid electrolytes.", "build-upon"),
+])
+def test_corpus_markers_are_flagged(text, rule):
+    assert rule in rules(text)
+
+
+@pytest.mark.parametrize("text", [
+    "We propose that the interphase forms by reduction of the anion.",
+    "Details are given in SI Appendix, Fig. S3.",
+    "Consistent with this model, the rate increased.",
+])
+def test_journal_usages_are_not_flagged(text):
+    found = rules(text)
+    assert not found & {"propose-artefact", "appendix-ref", "imperative-opener"}, found
+
+
+def test_present_tense_narration_in_results():
+    text = ("# Title\n\n## Results\n\nWe train the model for 100 epochs. We then evaluate it on the test set, "
+            "and we observe a lower error. We compare it with the baseline.\n")
+    assert "present-tense-narration" in rules(text)
+    past = text.replace("We train", "We trained").replace("evaluate", "evaluated").replace(
+        "we observe", "we observed").replace("We compare", "We compared")
+    assert "present-tense-narration" not in rules(past)
+    # Interpretation in the Discussion is in the present tense.
+    disc = text.replace("## Results", "## Discussion")
+    assert "present-tense-narration" not in rules(disc)
+
+
+def test_heading_title_case():
+    text = "# Title\n\n## Performance Of The Proposed Catalyst\n\nThe catalyst was stable.\n"
+    assert "heading-title-case" in rules(text)
+    assert "heading-title-case" not in rules(text.replace("Performance Of The Proposed Catalyst",
+                                                          "Performance of the catalyst in LiPF6 electrolyte"))
+    # IEEE uses Title Case for headings.
+    assert "heading-title-case" not in rules(text, journal="ieee")
+
+
+def test_contrast_templates_capped_not_banned():
+    one = "The gain is not from the coating but from the interphase, as shown by the control cells."
+    assert "contrast-template-density" not in rules(one)
+    many = ("The gain is not from size, but from data. It is not just faster; it is better. "
+            "The method is not only fast but also accurate.")
+    assert "contrast-template-density" in rules(many)
+
+
+def test_title_heading_does_not_hide_sections():
+    doc = parse("# A study of X\n\n## Introduction\n\nText here.\n\n## Methods\n\nMore text.\n")
+    tops = [b.top_section for b in doc.blocks if b.kind == "paragraph"]
+    assert tops == ["Introduction", "Methods"]
+
+
+# ------------------------------------------- false positives from journal articles
+
+@pytest.mark.parametrize("text, rule", [
+    ("VO2 is known to have overoxidized surface layers.", "numeral-start"),
+    ("At 30 min, the morphology changed.", "numeral-start"),
+    ("The PDOS in Fig. 4h shows the Co d orbitals.", "unit-spacing"),
+    ("The potential was 0.2 V vs SCE.", "ampersand"),
+    ("Membranes were blocked with 5% (w/v) milk.", "ampersand"),
+    ("The electrode contained 10 wt% super P.", "informal-quantity"),
+    ("The complex turned out to be inactive.", "pv-end-up"),
+    ("Cells were washed 3× with PBS at 100× magnification.", "times-x"),
+    ("Domain patterns are clearly visible in the amplitude map.", "clearly"),
+    ("Surprisingly, the knockout mice survived.", "emphatic-opener"),
+])
+def test_journal_false_positives_fixed(text, rule):
+    assert rule not in rules(text)
+
+
+def test_formula_parentheses_are_not_definitions():
+    text = ("Palladium acetate (Pd(OAc)2) was used. The Pd(OAc)2 system was active, "
+            "and Pd(OAc)2 was recovered.")
+    found = rules(text)
+    assert "abbreviation-redefined" not in found
+
+
+def test_methods_sections_exempt_from_repetition_rules():
+    text = ("# T\n\n## Methods\n\n### Synthesis of 9a\n\nYellow powder; mp 228 °C; yield 81% after recrystallization "
+            "from ethanol.\n\n### Synthesis of 9b\n\nYellow powder; mp 245 °C; yield 78% after recrystallization "
+            "from ethanol.\n")
+    assert "near-duplicate-sentence" not in rules(text)
+
+
+def test_significant_is_strict_in_biomedical_only():
+    s = "The treatment significantly reduced tumour size."
+    gen = [f.severity for f in lint_text(s).findings if f.rule == "significant-without-statistics"]
+    bio = [f.severity for f in lint_text(s, field="biomedical").findings if f.rule == "significant-without-statistics"]
+    assert gen == ["info"] and bio == ["warning"]

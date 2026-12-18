@@ -10,5 +10,6 @@ Journal articles in computer science and AI (for example IEEE Transactions, ACM 
 - Report results with variability across runs (mean ± standard deviation over N seeds) and, when claiming an improvement, a statistical test or confidence interval; avoid "SOTA" and "beats"; say "achieves a higher F1 score than X (0.83 vs 0.79)".
 - If the paper is an extended version of a conference paper, the journal usually requires substantial new material and a statement of the differences.
 - When AI methods are applied in a domain journal (chemistry, materials, biology, energy, medicine), write for the domain reader: explain the model in terms of its inputs, outputs and validation, and do not use ML jargon without definition. In that case choose the domain field profile instead of this one.
+- CS and AI articles in journals sit between the two registers: in the corpus study they used "we" with present-tense verbs three times as often as other journal articles, but still about one third as often as conference papers, and they followed the journal section structure without appendix pointers or contribution bullets.
 
 Profile defaults: default voice: active.

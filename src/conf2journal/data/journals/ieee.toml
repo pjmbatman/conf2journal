@@ -22,7 +22,7 @@ voice = "active"
 spelling = "american"
 
 [lint]
-relax = ["contribution-list", "contribution-bullets", "roadmap", "end-to-end"]
+relax = ["contribution-list", "contribution-bullets", "roadmap", "end-to-end", "appendix-ref", "section-number-ref", "heading-title-case"]
 
 [[front_matter]]
 name = "Abstract"

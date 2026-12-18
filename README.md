@@ -8,14 +8,14 @@ Ask Claude, Gemini or ChatGPT to write a paper and you usually get the register 
 
 conf2journal is a **harness** for writing in journal register with any LLM:
 
-1. **A feature catalogue** ([`docs/features.md`](docs/features.md)): 59 features in 14 dimensions and three families.
+1. **A feature catalogue** ([`docs/features.md`](docs/features.md)): 62 features in 14 dimensions and three families, each tied where possible to rates measured in real papers (see [Evidence](#evidence)).
    - **Register**: what separates conference from journal style. It covers stance, agency, sentence architecture, vocabulary, phrase templates such as "not X but Y" and "not only… but also", phrasal verbs such as *find out* vs *determine*, symbols and typography, section architecture, heading and title style, and evidence reporting.
    - **Writing quality**: basic craft in any register. It covers cohesion between paragraphs and between sections, repetition and near-duplicate sentences, concision, and consistency of terms, abbreviations, spelling and units, plus clarity.
    - **Integrity**: numbers, citations and cross-references must stay unchanged, and nothing may be invented.
 
    Each feature records the conference habit, the journal convention, a rule, examples, how it varies by journal or field, and how it is checked.
 2. **Prompts generated from the catalogue**, which tell the model to **draft** in journal register or to **rewrite** into it.
-3. **Checks mapped to the catalogue.** 132 deterministic rules (86 lexicon entries with 294 patterns, plus 46 structural, quality and integrity rules), a source-vs-output integrity comparison, and an LLM review rubric for features that need judgement. Results come back as a per-feature scorecard.
+3. **Checks mapped to the catalogue.** 145 deterministic rules (94 lexicon entries with 305 patterns, plus 51 structural, quality and integrity rules), a source-vs-output integrity comparison, and an LLM review rubric for features that need judgement. Results come back as a per-feature scorecard.
 4. **A loop**: generate → check → feed the findings back → revise, with any LLM (`conf2journal run --llm-cmd "claude -p"`). An evaluation set covers several fields.
 
 | Conference register | Journal register |
@@ -24,7 +24,7 @@ conf2journal is a **harness** for writing in journal register with any LLM:
 | Remarkably, FluoroShield boosts Coulombic efficiency to 99.6% and enables 800 cycles at 3 mA cm−2, an unprecedented result that paves the way for next-generation batteries. | With this additive, the Coulombic efficiency reached 99.6%, and cells were cycled for 800 cycles at 3 mA cm−2 [AUTHOR: specify areal capacity, electrolyte volume, temperature and capacity retention]. |
 | Our contributions are as follows: • We propose FluoroShield, the first additive that ... | Here, we report an electrolyte additive, FluoroShield, that undergoes in situ fluorination to form a LiF-rich interphase ... |
 
-The full example is in [`examples/`](examples/). The linter reports 3 errors, 18 warnings and 8 info findings on the left-hand text and none on the right-hand text.
+The full example is in [`examples/`](examples/). The linter reports 4 errors, 15 warnings and 13 info findings on the left-hand text and none on the right-hand text.
 
 ## What it does and does not do
 
@@ -32,6 +32,25 @@ The full example is in [`examples/`](examples/). The linter reports 3 errors, 18
 - It does **not** force the passive voice. Nature Portfolio advises the active voice ("we performed the experiment ..."), and the ACS Style Guide recommends it when it is more direct. Others ask for an impersonal style (the Wiley Advanced portfolio wants abstracts without "we"). Voice is an option (`active`, `balanced`, `passive`) with a default for each journal.
 - It **never changes the science**. Data, numbers, units, statistics, citations and the scope of claims stay as they are. Missing information is marked with placeholders such as `[CITATION NEEDED]` and is never invented. Claims may be weakened to match the evidence but are never strengthened.
 - It does not handle reference styles or templates.
+
+## Evidence
+
+The catalogue started from style guides and from the habits LLMs show when they write papers. It was then checked against a corpus of human-written text: 63 NeurIPS, ICML and ICLR main-track papers from 2023 to 2025 (265,000 words), and 74 open-access articles from 2019 to 2022 in 17 chemistry, materials, energy, life-science, biomedical and CS journals (367,000 words). The method, the document list and the full tables are in [`research/corpus_study/`](research/corpus_study/).
+
+- **The largest differences.**
+  - Tense: *was/were* occurs 6.9 times per 10,000 words in conference papers and 157 times in journal articles. After *we*, 6% of verbs are past tense in conference papers and 63% in journal articles.
+  - Self-reference: *our method/approach/framework* occurs 18.0 vs 0.95 times per 10,000 words.
+  - Cross-references: *Appendix* occurs 15.7 vs 0.06 times, against *Supplementary* 0.9 vs 18.2.
+  - Formatting: bold run-in paragraph labels appear in 71% of conference papers and 3% of journal articles. A Related Work section appears in 73% vs 0%, and Title Case headings in 69% vs 17%.
+  - Length: mean sentence length is 21 vs 26 words, and paragraphs are 93 vs 144 words.
+- **What the corpus changed.** It added the rules for tense, *our method*, *this paper* and *propose*, appendix and section pointers, *Let/Consider/Specifically* openers, and Title Case headings. Rules that turned out to be over-corrections were relaxed:
+  - Journals use more `~`, `×`, `%`, `±` and en-dash ranges than conference papers, so these symbols are allowed. Only shorthand such as *w.r.t.* and comparisons such as *2x faster* are flagged.
+  - *Not X but Y* and *not only … but also* are equally rare in both human corpora, so one use is fine. Only repeated use, an LLM habit, is flagged.
+  - Em dashes, sentence-initial *This/These*, *However* and *may* do not differ between the corpora and are not removed.
+  - *We* appears in 95% of journal articles. It is capped at about one sentence in seven, not removed.
+- **Validation of the checker.** All rules were run on the same corpus ([`linter_validation.md`](research/corpus_study/linter_validation.md)).
+  - The median conference paper receives 236 register findings per 10,000 words and the median journal article 70. The two distributions do not overlap (AUC 1.00).
+  - Every register rule that fired on many journal articles was examined, and the false positives found were fixed and covered by regression tests. Examples: *VO2 is*, *Fig. 4h*, *0.2 V vs SCE*, *5% (w/v)*, *super P* and *clearly visible*.
 
 ## Targets
 

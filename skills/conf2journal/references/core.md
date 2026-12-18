@@ -45,10 +45,15 @@ Conference papers argue for acceptance in a competitive review and sell the work
   Varies: Science asks authors to avoid statements of future work at the end of the paper.
   Example: "This work paves the way for next-generation batteries and opens exciting new directions." -> "The approach may be applicable to other alkali-metal anodes, which have similar interfacial instabilities [5]."
 
+- **The work presented as a product** [work-as-product]: Refer to the work as 'this study' or 'the present work', not 'this paper'; name the method or material by what it is instead of 'our method' or 'the proposed approach'; use 'propose' for hypotheses and mechanisms, and 'developed', 'designed' or 'prepared' for methods and materials.
+  Avoid: The paper presents an artefact: 'In this paper, we propose a novel framework', 'our method', 'the proposed approach', '(ours)' in tables.
+  Varies: CS and AI journals use 'our method' and 'we propose' more than other journals (still about one fifth of the conference rate).
+  Example: "In this paper, we propose a novel framework. Our method outperforms the baselines." -> "In this study, a graph-based classifier was developed for ... The classifier reached an F1 score of 0.83, compared with 0.79 for ..."
+
 ## Agency and perspective
 Conference prose centres the authors and their method as actors; journal prose centres the phenomenon, the material or the result, and uses the first person for the authors' actions where the journal's voice convention allows it.
 
-- **Author-centred sentence subjects** [author-centred-subjects]: Make the phenomenon, material, sample or result the grammatical subject of observations ('The conductivity increased ...', 'Figure 2 shows ...'). Keep 'we' for the authors' actions and decisions if the voice setting allows it.
+- **Author-centred sentence subjects** [author-centred-subjects]: Make the phenomenon, material, sample or result the grammatical subject of observations ('The conductivity increased ...', 'Figure 2 shows ...'). Keep 'we' for the authors' actions and decisions if the voice setting allows it, but in no more than about one sentence in seven, and do not begin consecutive sentences with 'We'.
   Avoid: Most sentences begin with 'We' or 'Our method', and observations are reported as the authors' achievements (we achieve, we obtain, we observe a 2x gain).
   Example: "We achieve a 2x increase in conductivity, and we observe that annealing is key." -> "The conductivity doubled after annealing at 400 °C, which indicates that the annealing step is required for ..."
 
@@ -58,7 +63,7 @@ Conference prose centres the authors and their method as actors; journal prose c
 
 - **Addressing the reader** [reader-address]: Remove direct address of the reader and conversational guidance; state the point directly.
   Avoid: The text talks to the reader: Let us, note that, as we will see, you can, we can see that.
-  Example: "Note that, as we will see, you can tune the band gap." -> "The band gap can be tuned by changing the Br content (Section 3.2)."
+  Example: "Note that, as we will see, you can tune the band gap." -> "The band gap can be tuned by changing the Br content."
 
 - **Voice convention of the target journal** [voice-convention]: Apply the voice setting given in the Target section. In every setting, prefer the active voice when the passive would hide who or what caused an effect.
   Avoid: Active first person throughout, regardless of section or venue.
@@ -67,7 +72,7 @@ Conference prose centres the authors and their method as actors; journal prose c
 ## Sentence architecture
 Conference prose compresses reasoning into short, punchy sentences and dramatic punctuation; journal prose states causal, conditional and concessive relations explicitly in complete sentences, without becoming stilted.
 
-- **Fragmented, punchy sentences** [fragmentation]: Combine runs of short sentences into complete sentences that state how the statements are related.
+- **Fragmented, punchy sentences** [fragmentation]: Combine runs of short sentences into complete sentences that state how the statements are related (because, which, whereas, although). Aim for a mean of roughly 22-28 words per sentence, keep sentences under 10 words rare, and develop each paragraph over several sentences.
   Avoid: Reasoning is compressed into runs of very short sentences or fragments: 'Dendrites form. Cells fail. We fix this.'
   Example: "Dendrites form. Cells short. Cells fail." -> "Dendrites that form during plating can penetrate the separator and short-circuit the cell, which leads to failure."
 
@@ -140,6 +145,11 @@ Conference papers follow a problem-solution pitch with contribution lists, roadm
   Varies: Common and acceptable in engineering and CS journals.
   Example: "The rest of this paper is organized as follows." -> "(deleted)"
 
+- **Cross-references and supplementary material** [cross-references]: Point to figures, tables and Supplementary Information rather than to numbered sections and appendices; refer to sections by name ('see Methods') or not at all. Keep the source's figure and table numbers unchanged, and mark a needed supplementary pointer with an [AUTHOR: ...] placeholder rather than inventing its number.
+  Avoid: Pointers to numbered sections and appendices: 'as discussed in Section 3', 'see Appendix C for details', footnotes for asides.
+  Varies: IEEE, ACM and physics journals number sections and use appendices; PNAS uses 'SI Appendix'; PLOS uses 'S1 Appendix'.
+  Example: "Details are given in Appendix C, and Section 4 discusses the ablations." -> "Synthesis details are given in the Supplementary Information [AUTHOR: confirm Supplementary Note number], and the control experiments are described below."
+
 - **Slide-like formatting** [slide-formatting]: Remove bold or italic run-in labels and convert main-text bullets to prose; write figure captions that describe what is shown, not 'Overview of our approach'.
   Avoid: Bold run-in labels ('**Key insight.**'), bullet lists in the main text, teaser figures captioned 'Overview of our approach'.
   Example: "**Why it works.** Fluorine is key." -> "The improvement is attributed to the fluorine content of the interphase."
@@ -168,7 +178,7 @@ Conference papers use a fixed ML architecture (Introduction, Related Work, Metho
   Example: "## 4 Experiments
 ## 5 Ablation Study" -> "## Results and discussion"
 
-- **Heading style** [heading-style]: Use conventional names for main sections and descriptive subsection headings in the form preferred by the target journal (noun phrases, or plain declarative findings where the journal uses them). No questions, puns, colons, exclamations or catchy phrases in headings.
+- **Heading style** [heading-style]: Use conventional names for main sections and descriptive subsection headings in sentence case, in the form preferred by the target journal (noun phrases, or plain declarative findings where the journal uses them). No questions, puns, colons, exclamations, Title Case or catchy phrases in headings.
   Avoid: Rhetorical, catchy or question headings: 'Why does it work?', 'Putting it all together', 'Scaling up', 'X strikes back', 'A closer look at Y', 'Beyond Z'.
   Varies: Cell Press and many life-science journals use full-sentence declarative result headings; Nature limits subheadings to about 40 characters; IEEE and Elsevier number their sections.
   Example: "### Why does fluorination help?" -> "### Origin of the improved cycling stability"
@@ -181,11 +191,11 @@ Conference papers use a fixed ML architecture (Introduction, Related Work, Metho
 ## Phrase templates and verb choice
 Conference and LLM prose relies on rhetorical templates (not X but Y, not only ... but also, the key idea is) and informal phrasal verbs (find out, come up with, look into); journals state claims directly and prefer single, precise verbs (determine, develop, investigate).
 
-- **Phrasal verbs** [phrasal-verbs]: Replace informal phrasal verbs with a single precise verb (find out -> determine; come up with -> develop; look into -> investigate; get -> obtain or become; go up -> increase). Keep established technical phrasal verbs that are standard in journals (carry out, rule out, account for, give rise to).
+- **Phrasal verbs** [phrasal-verbs]: Replace informal phrasal verbs with a single precise verb (find out -> determine; come up with -> develop; look into -> investigate; get -> obtain or become; go up -> increase; build on -> extend). Keep the formal multi-word verbs that are standard in journals (carry out, account for, give rise to, take into account, result in, rule out).
   Avoid: find out, figure out, come up with, look into, look at, get, go up, end up, turn out, deal with, speed up.
   Example: "We wanted to find out why the capacity goes down, so we looked into the interphase." -> "To determine the cause of the capacity decrease, the interphase was examined by XPS."
 
-- **Rhetorical phrase templates** [rhetorical-templates]: Do not use contrast or amplification templates for effect. State the positive claim directly with its evidence; use 'whereas' or 'rather than' only for a real comparison; prefer 'both X and Y' to 'not only X but also Y'; delete presentation formulae such as 'The key idea is', 'To this end', 'Intuitively'.
+- **Rhetorical phrase templates** [rhetorical-templates]: Do not use contrast or amplification templates for effect. State the positive claim directly with its evidence; use 'whereas' or 'rather than' only for a real comparison, and at most once or twice in a manuscript; prefer 'both X and Y' to 'not only X but also Y'; delete presentation formulae such as 'The key idea is', 'To this end', 'Intuitively'.
   Avoid: Antithesis and amplification templates: 'not X, but Y', 'It's not just X — it's Y', 'not only ... but also', 'goes beyond', 'more than just', 'The key idea is', 'This is where X comes in', 'To this end', 'Intuitively'.
   Example: "The gain is not from the coating, but from the interphase." -> "The improvement was attributed to the interphase rather than to the coating, because cells with the coating alone showed no improvement (Figure S4)."
 
@@ -193,11 +203,16 @@ Conference and LLM prose relies on rhetorical templates (not X but Y, not only .
   Avoid: 'Extensive experiments', 'comprehensive evaluation', 'rigorous analysis' as self-praise.
   Example: "Extensive experiments demonstrate the effectiveness of our approach." -> "Cells with five additive concentrations were cycled at three current densities (n = 3 each)."
 
+- **Lecture-style openers** [expository-openers]: Introduce variables and assumptions declaratively ('where x is ...', 'It is assumed that ...') instead of 'Let/Consider/Recall/Suppose'; delete 'Specifically,' and 'Note that' as openers and state the detail directly.
+  Avoid: Textbook and lecture framing: 'Let x denote ...', 'Consider a system ...', 'Recall that ...', 'Specifically, ...', 'Note that ...' as habitual sentence openers.
+  Varies: Mathematical derivations in physics and theory papers legitimately use 'Consider' and 'Let'.
+  Example: "Let c denote the concentration. Specifically, we vary c from 0.1 to 1 M." -> "The concentration, c, was varied from 0.1 to 1 M."
+
 ## Symbols, notation and typography in prose
 Conference prose borrows notation from slides and code (~10, 2x, arrows, &, w.r.t., bold emphasis); journal prose writes these out in words and reserves symbols and italics for quantities, units, species and defined terms.
 
-- **Notation from slides and code** [informal-symbols]: In running text write out approximately (or ca.), n-fold or 'by a factor of n', 'leads to', 'and', 'with', 'with respect to' and 'versus'; keep symbols for equations, units, tables and chemical reaction arrows.
-  Avoid: ~10 for approximately, 2x faster, arrows (→, ↑), &, w/, w.r.t., vs, and/or shorthand in running text.
+- **Notation from slides and code** [informal-symbols]: In running text write n-fold or 'by a factor of n' for comparisons, and 'leads to', 'and', 'with', 'with respect to' and 'versus' instead of arrows and shorthand. Keep the symbols journals use: en dashes for ranges (20–40 °C), % and SI units, ± for uncertainties, × for dimensions, magnification and scientific notation, and ~ or ca. for approximate values where the target journal accepts them.
+  Avoid: Shorthand from notes, code and slides: 2x faster, 1.8x as fast, arrows (→, ↑), &, w/, w.r.t., vs, and ~ for approximately where the journal objects to it.
   Varies: 'ca.' is common in chemistry journals; reaction arrows are standard in chemical equations.
   Example: "Fluorination gives ~2x higher CE w/ 3 mA cm−2 → stable cycling." -> "Fluorination approximately doubled the Coulombic efficiency at 3 mA cm−2 and resulted in stable cycling."
 
@@ -225,7 +240,7 @@ Conference papers report headline numbers; journal articles report quantities wi
   Avoid: 'X times better than prior work' without naming the work, the value or the conditions.
   Example: "Our catalyst is 3x better than prior work." -> "The mass activity (1.2 A mg−1 at 0.9 V) was about three times that reported for Pt/C under similar conditions [CITATION NEEDED]."
 
-- **Tense conventions** [tense]: Use the past tense for the authors' procedures and observations and the present tense for established facts and for describing figures and tables.
+- **Tense conventions** [tense]: Use the past tense for the authors' procedures and observations ('the films were annealed', 'we found that', 'the capacity decreased to'), and the present tense for established knowledge, for what figures and tables show, and for the conclusions drawn ('these results indicate'). Do not narrate the work as an ongoing present ('we use ... we train ... we find').
   Avoid: Present tense for everything ('we train', 'the model achieves'), as in a talk.
   Varies: Wiley Advanced abstracts use the present tense; ACS accepts present or past for results and conclusions.
   Example: "We anneal the films and the conductivity increases." -> "The films were annealed at 400 °C, and the conductivity increased from ... Figure 2 shows ..."

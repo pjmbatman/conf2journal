@@ -46,6 +46,7 @@ class Feature:
     rule: str
     examples: tuple[tuple[str, str], ...] = ()
     variation: str = ""
+    evidence: str = ""
     checks: tuple[str, ...] = ()
     judge: str = ""
     modes: tuple[str, ...] = ("draft", "rewrite")
@@ -101,7 +102,7 @@ def catalog() -> Catalog:
             id=f["id"], dimension=f["dimension"], title=f["title"], title_ko=f.get("title_ko", ""),
             conference=f.get("conference", ""), journal=f.get("journal", ""), rule=f["rule"],
             examples=tuple(tuple(e) for e in f.get("examples", ())), variation=f.get("variation", ""),
-            checks=tuple(f.get("checks", ())), judge=f.get("judge", ""),
+            evidence=f.get("evidence", ""), checks=tuple(f.get("checks", ())), judge=f.get("judge", ""),
             modes=tuple(f.get("modes", ("draft", "rewrite"))), family=dims[f["dimension"]].family,
         )
     cat = Catalog(dims, feats)
@@ -235,7 +236,9 @@ def features_markdown() -> str:
            "Generated from `src/conf2journal/data/features.toml`. Each feature lists what conference-register text "
            "does, what journal-register text does instead, the rule given to the model, and how the harness checks "
            "it (`lint:` deterministic rule or lexicon category, `integrity:` source/output comparison, `metric:` "
-           "reported statistic, `review`: LLM rubric question).", ""]
+           "reported statistic, `review`: LLM rubric question). 'Evidence' lines give rates measured in a corpus of "
+           "63 ML conference papers and 74 journal articles (rates per 10,000 words; see "
+           "[research/corpus_study/report.md](../research/corpus_study/report.md)).", ""]
     n = len(cat.features)
     out.append(f"{len(cat.dimensions)} dimensions, {n} features.\n")
     out.append("| Family | Dimension | Feature | 한국어 | Checks |")
@@ -257,6 +260,8 @@ def features_markdown() -> str:
                 out.append(f"- Rule: {f.rule}")
                 if f.variation:
                     out.append(f"- Varies by target: {f.variation}")
+                if f.evidence:
+                    out.append(f"- Evidence: {f.evidence}")
                 for a, b in f.examples:
                     out.append(f"- Example: “{a}” → “{b}”")
                 if f.checks:

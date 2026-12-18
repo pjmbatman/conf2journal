@@ -12,8 +12,9 @@ guidance = """
 - Models are "consistent with" the data; mechanisms are "proposed". Generalization from model organisms or cell lines to humans is stated as a hypothesis.
 - Follow relevant reporting guidelines (for example ARRIVE for animal research) and journal checklists; mention ethics approvals in Methods.
 - "Ablation" is a legitimate term in biology (cell or tissue ablation, genetic ablation) and must not be replaced; only the ML sense ("ablation study") is conference jargon.
+- Results subheadings are often full declarative statements of the finding ("Magnesium inhibits the breakage of protofilament curls"); in the corpus study 93% of life-science articles had at least one such subheading, against 0% in energy and materials articles. Use them where the journal does (Cell Press, eLife, PLOS Biology, Nature Communications biology).
 """
 
 [lint]
 relax = []
-strict = ["causal-language"]
+strict = ["causal-language", "significant-without-statistics"]

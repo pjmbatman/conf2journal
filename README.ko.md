@@ -19,7 +19,7 @@ Claude, Gemini, ChatGPT 같은 LLM에게 논문을 써 달라고 하면 대부�
 
 conf2journal은 어떤 LLM과도 함께 쓸 수 있는 **하네스(harness)**예요. 네 부분으로 이루어져 있어요.
 
-1. **요소 카탈로그** ([`docs/features.md`](docs/features.md)): 14개 차원, 59개 요소를 세 계열로 나눴어요.
+1. **요소 카탈로그** ([`docs/features.md`](docs/features.md)): 14개 차원, 62개 요소를 세 계열로 나눴어요. 가능한 요소마다 실제 논문에서 측정한 빈도를 근거로 달았어요 ([근거](#근거-실제-논문-코퍼스)).
    - **문체(register):** 학회체와 저널체를 가르는 요소예요.
      - 수사적 태도, 행위 주체, 문장 구조, 어휘
      - 구문 템플릿 (not A but B, not only… but also)
@@ -33,14 +33,14 @@ conf2journal은 어떤 LLM과도 함께 쓸 수 있는 **하네스(harness)**예
    - 요소마다 학회식, 저널식, 규칙, 예시, 저널·분야별 차이, 검사 방법을 적어 뒀어요.
 2. **카탈로그에서 생성한 프롬프트:** 처음부터 저널 문체로 쓰게 하거나(draft), 기존 글을 고쳐 쓰게 해요(rewrite).
 3. **카탈로그에 연결된 검사:** 결과는 요소별 점수표로 나와요.
-   - 결정론적 규칙 132개
+   - 결정론적 규칙 145개 (어휘 항목 94개 + 구조·품질·무결성 규칙 51개)
    - 원문과 결과를 대조하는 무결성 검사
    - 기계로 판정하기 어려운 요소를 위한 LLM 채점표
 4. **실행 루프:** 생성 → 검사 → 지적 사항 피드백 → 재작성을 반복해요. 어떤 LLM이든 붙일 수 있어요 (`conf2journal run --llm-cmd "claude -p"`). 분야별 평가 세트도 들어 있어요.
 
 예시: [`examples/battery-intro.conference.md`](examples/battery-intro.conference.md) → [`examples/battery-intro.journal.md`](examples/battery-intro.journal.md)
 
-린터 결과는 원문이 오류 3개, 경고 18개, 참고 8개이고, 고쳐 쓴 글은 0개예요.
+린터 결과는 원문이 오류 4개, 경고 15개, 참고 13개이고, 고쳐 쓴 글은 0개예요.
 
 ## 원칙
 
@@ -66,6 +66,31 @@ conf2journal은 어떤 LLM과도 함께 쓸 수 있는 **하네스(harness)**예
 - 표준 학술 용어(IUPAC, SI 단위, 유전자 명명법)를 쓰고, 비유와 신조어는 피해요.
 - "significant"는 통계 검정이 있을 때만 써요.
 - "first", "novel", "unprecedented" 같은 우선권 주장은 빼요.
+
+## 근거: 실제 논문 코퍼스
+
+규칙은 저널 스타일 가이드와 LLM의 글쓰기 습관에서 출발했어요. 그다음 사람이 쓴 논문과 대조해 검증했어요.
+
+- **학회 논문:** NeurIPS·ICML·ICLR 2023–2025 본 트랙 63편 (26만 5천 단어)
+- **저널 논문:** 2019–2022년 화학·재료·에너지·생명과학·의학·CS 저널 17종의 오픈액세스 논문 74편 (36만 7천 단어)
+
+방법, 문서 목록, 전체 표는 [`research/corpus_study/`](research/corpus_study/)에 있어요. 아래 수치는 1만 단어당 빈도예요.
+
+- **가장 크게 다른 점**
+  - 시제: was/were가 학회 6.9회, 저널 157회예요. "we" 뒤 동사 중 과거형 비율은 학회 6%, 저널 63%예요.
+  - 자기 지칭: *our method/approach/framework*가 18.0회 대 0.95회예요.
+  - 참조: *Appendix*가 15.7회 대 0.06회이고, *Supplementary*는 0.9회 대 18.2회예요.
+  - 서식: 굵은 글씨로 문단을 시작하는 논문이 71% 대 3%, Related Work 섹션이 있는 논문이 73% 대 0%, Title Case 소제목 비율이 69% 대 17%예요.
+  - 길이: 평균 문장 길이가 21단어 대 26단어, 문단이 93단어 대 144단어예요.
+- **코퍼스 결과로 바꾼 것**
+  - 새 규칙: 시제, our method·this paper·propose, Appendix·Section 번호 참조, Let·Consider·Specifically 문두 표현, Title Case 소제목.
+  - 기호: 저널이 `~`, `×`, `%`, `±`, 범위 표기 대시를 오히려 더 많이 써요. 그래서 이 기호들은 허용하고, w.r.t. 같은 약식 표기와 "2x faster" 같은 비교 표현만 잡아요.
+  - "not A but B", "not only … but also": 사람이 쓴 학회·저널 논문 모두 드물게 써서 차이가 없어요. 한 번 쓰는 건 괜찮고, 여러 번 반복될 때(LLM 습관)만 경고해요.
+  - em dash, 문두 This/These, However, may: 두 코퍼스 간 차이가 없어서 고치지 않아요.
+  - "we": 저널 논문의 95%가 써요. 없애지 않고, 대략 일곱 문장에 한 번 정도로만 줄여요.
+- **검사기 검증:** 모든 규칙을 같은 코퍼스에 돌렸어요 ([`linter_validation.md`](research/corpus_study/linter_validation.md)).
+  - 1만 단어당 문체 지적 수(중앙값)가 학회 논문 236개, 저널 논문 70개로 두 분포가 겹치지 않아요 (AUC 1.00).
+  - 저널 논문에서 자주 걸린 규칙은 하나씩 확인했어요. 오탐(VO2 is, Fig. 4h, 0.2 V vs SCE, 5% (w/v), super P, clearly visible 등)은 고치고 회귀 테스트로 막았어요.
 
 ## 대상: 저널 프로필 + 분야 프로필
 

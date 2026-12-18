@@ -215,12 +215,21 @@ def parse(text: str) -> Document:
     if any(b.kind == "heading" for b in blocks):
         min_level = min(b.level for b in blocks if b.kind == "heading" and b.level > 0) if any(
             b.level > 0 for b in blocks if b.kind == "heading") else 1
+        heads = [b for b in blocks if b.kind == "heading"]
+        top_level = min_level
+        # A single heading at the top level that opens the document is the title: sections are one level down.
+        if (sum(1 for h in heads if h.level == min_level) == 1 and heads[0].level == min_level
+                and any(h.level > min_level for h in heads)):
+            top_level = min(h.level for h in heads if h.level > min_level)
+    else:
+        top_level = 1
     section = top = ""
     for b in blocks:
         if b.kind == "heading":
             section = b.text
-            if b.level <= min_level + 1:
-                top = b.text if b.level <= min_level else top
+            if b.level <= top_level:
+                top = b.text
+            b.section, b.top_section = section, top
             continue
         b.section, b.top_section = section, top
         b.sentences = split_sentences(masked[b.start:b.end], base=b.start)

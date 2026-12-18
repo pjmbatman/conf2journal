@@ -15,6 +15,7 @@ Cell Press journals combine a single-paragraph Summary, bullet-point Highlights,
 - Broader-audience boxes: Joule requires a "Context & Scale" statement (at most 300 words); Chem and Matter use a "Bigger Picture"-type box for non-experts (Chem: at most 300 words, two paragraphs). Write them without hype and with referenced claims.
 - Energy papers in Joule: complete the journal's photovoltaic or battery reporting checklist when it applies, and state the corresponding conditions in Methods.
 - Spelling: American (stated for Matter); titles are short (Cell: about 10 to 12 words, at most 85 characters).
+- Results subsections in Cell Press life-science journals usually carry declarative headings that state the finding ("Loss of X impairs Y"); physical-science journals (Joule, Chem, Matter) more often use descriptive noun phrases. Headings use sentence case.
 
 Front-matter elements (write them only when requested; these are the only places where bullet points are appropriate):
 - Summary (<= 150 words, one paragraph)

@@ -15,6 +15,7 @@ guidance = """
 - Acknowledgements avoid effusive wording ("excellent assistance", "insightful comments").
 - Nature Human Behaviour explicitly removes novelty and priority claims and self-laudatory language at acceptance; treat this as good practice for all Nature journals.
 - Some fields require reporting summaries (for example solar cells and claims of lasing for physical sciences, and life-sciences reporting summaries); state the corresponding details in Methods.
+- Main-text cross-references point to figures and to Supplementary Information ("Supplementary Fig. 3", "Supplementary Note 2"), not to numbered sections or appendices; Methods comes after the Discussion.
 """
 sources = [
   "https://www.nature.com/nature-portfolio/for-authors/write",

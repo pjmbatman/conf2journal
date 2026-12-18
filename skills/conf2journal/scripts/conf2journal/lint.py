@@ -28,7 +28,7 @@ STRUCTURAL_RULES: dict[str, tuple[str, str]] = {
     "em-dash-density": ("warning", "punctuation"),
     "fragmented-sentences": ("info", "sentence"),
     "one-sentence-paragraph": ("info", "sentence"),
-    "significant-without-statistics": ("warning", "claim"),
+    "significant-without-statistics": ("info", "claim"),
     "we-subject-density": ("info", "voice"),
     "method-as-agent": ("info", "voice"),
     "pitch-opening": ("warning", "structure"),
@@ -37,7 +37,26 @@ STRUCTURAL_RULES: dict[str, tuple[str, str]] = {
     "heading-question": ("warning", "headings"),
     "heading-rhetorical": ("warning", "headings"),
     "title-style": ("warning", "headings"),
+    "heading-title-case": ("info", "headings"),
+    "present-tense-narration": ("warning", "tense"),
+    "contrast-template-density": ("warning", "rhetorical-template"),
 }
+
+# Verbs that narrate the authors' own procedures or observations.
+NARRATION_VERBS = (
+    "use|train|evaluate|find|observe|measure|prepare|synthesi[sz]e|compare|set|perform|apply|obtain|see|run|conduct|"
+    "test|fix|select|collect|follow|adopt|employ|compute|calculate|analy[sz]e|investigate|examine|construct|design|"
+    "build|implement|record|vary|fabricate|anneal|deposit|incubate|treat|stain|isolate|sequence|simulate|fit|sample|"
+    "randomi[sz]e|recruit|assess|estimate|report|note|notice|identify|characteri[sz]e|quantify|monitor|determine"
+)
+WE_PRESENT = re.compile(rf"\bwe (?:also |then |first |further |additionally |next |now |again )?(?:{NARRATION_VERBS})s?\b", re.I)
+WE_PAST = re.compile(r"\bwe (?:also |then |first |further |additionally |next |subsequently )?(?:[a-z]+ed|found|ran|set|chose|made|took|saw|built|wrote|sought|kept|held|gave|got|undertook)\b", re.I)
+NARRATION_SECTIONS = re.compile(
+    r"result|method|experiment|material|procedure|protocol|synthesis|characteri[sz]ation|evaluation|setup|"
+    r"implementation|stud(y|ies) design|participants|statistical|measurement|data collection", re.I)
+SMALL_WORDS = {"a", "an", "the", "and", "or", "but", "nor", "of", "in", "on", "at", "to", "for", "by", "with", "from",
+               "as", "via", "vs", "versus", "into", "onto", "per", "upon", "than", "under", "over", "between", "during"}
+CONTRAST_TEMPLATES = {"not-x-but-y", "not-just", "not-only-but-also"}
 
 
 @dataclass
@@ -140,6 +159,9 @@ ALLOWED_LIST_SECTION = re.compile(
     r"declaration|funding|abbreviations|nomenclature",
     re.I,
 )
+BACK_MATTER = re.compile(
+    r"(?:^|\|\| )[\W\d]*(references|bibliography|acknowledg\w*|author contributions?|contributions|funding|competing interests|"
+    r"conflicts? of interest|declaration\w*|data availability|code availability|ethics\w*)\b", re.I | re.M)
 CONFERENCE_SECTIONS = re.compile(
     r"^\s*(?:\d+(?:\.\d+)*\.?\s+)?(experiments|experimental results|experimental setup|evaluation|our (approach|method)|"
     r"proposed (method|approach|framework)|the proposed \w+|method|approach|preliminaries|problem (formulation|setup|statement|setting)|"
@@ -174,6 +196,7 @@ class Linter:
         col = Collector(text, self.adj, "register")
         self._lexicon(doc, col)
         col.findings = _dedupe(col.findings)
+        self._contrast_density(doc, col)
         self._structure(doc, col)
         self._headings(doc, col)
         findings = sorted(col.findings, key=lambda f: (f.line, f.column, f.rule))
@@ -185,7 +208,8 @@ class Linter:
         sents = doc.sentences
         starts = {s.start for s in sents}
         # Lexicon terms apply to prose: paragraphs and list items, not headings.
-        spans = [(b.start, b.end) for b in doc.blocks if b.kind in ("paragraph", "item")]
+        spans = [(b.start, b.end) for b in doc.blocks if b.kind in ("paragraph", "item")
+                 and not BACK_MATTER.search(f"{b.top_section} || {b.section}")]
         for term, pats in self._compiled:
             for start, end in spans:
                 region = doc.masked[start:end]
@@ -196,13 +220,36 @@ class Linter:
                             pre = doc.masked[:pos]
                             k = len(pre.rstrip(" \t*_\"'([")) if pre else 0
                             if pos not in starts and k not in starts and not any(
-                                s.start <= pos <= s.start + 3 for s in sents
+                                s.start <= pos <= s.start + 3 and not re.search(r"\w", doc.masked[s.start:pos])
+                                for s in sents
                             ):
                                 continue
                         if term.id == "soft-opener" and m.group(0).lower().startswith("significantly"):
                             continue
                         col.add(term.id, term.category, term.severity, pos, start + m.end(),
                                 f"'{m.group(0).strip()}': {term.note}", term.alternatives)
+
+    def _contrast_density(self, doc: Document, col: Collector) -> None:
+        spans = [(b.start, b.end) for b in doc.blocks if b.kind in ("paragraph", "item")
+                 and not BACK_MATTER.search(f"{b.top_section} || {b.section}")]
+        hits: list[tuple[int, int]] = []
+        for term, pats in self._compiled:
+            if term.id not in CONTRAST_TEMPLATES:
+                continue
+            for start, end in spans:
+                region = doc.masked[start:end]
+                for pat in pats:
+                    hits.extend((start + m.start(), start + m.end()) for m in pat.finditer(region))
+        hits = sorted(set(hits))
+        words = len(re.findall(r"\w+", " ".join(doc.masked[a:b] for a, b in spans))) or 1
+        rate = len(hits) / words * 1000
+        # Human prose of both registers: about 0.25 per 1000 words (corpus study).
+        if len(hits) >= 2 and rate > 1.5:
+            col.add("contrast-template-density", "rhetorical-template", "warning", hits[0][0], hits[0][1],
+                    f"{len(hits)} contrast or amplification templates (not X but Y, not just, not only ... but also) "
+                    f"in {words} words ({rate:.1f} per 1000 words; human conference and journal prose: about 0.25). "
+                    "Repeated antithesis is an LLM habit.",
+                    ["Keep at most one, for a real contrast; state the other claims directly."])
 
     # -------------------------------------------------------------- structure
 
@@ -300,7 +347,7 @@ class Linter:
                     ):
                         m = re.search(r"\bsignifican(t|tly|ce)\b", body, re.I)
                         st = s.start + m.start()
-                        col.add("significant-without-statistics", "claim", "warning", st, st + len(m.group(0)),
+                        col.add("significant-without-statistics", "claim", "info", st, st + len(m.group(0)),
                                 "'significant' without a statistical test in the sentence. Journals reserve it for "
                                 "statistical significance.",
                                 ["substantial", "marked", "appreciable", "(give the value)", "(report the test and P value)"])
@@ -349,6 +396,28 @@ class Linter:
                         "Make results and phenomena the subject where natural.",
                         ["The yield increased ...", "Figure 2 shows ...", "X was attributed to ..."])
 
+        self._tense(doc, col)
+
+    def _tense(self, doc: Document, col: Collector) -> None:
+        by_section: dict[str, list] = {}
+        for b in doc.blocks:
+            if b.kind in ("paragraph", "item"):
+                names = f"{b.top_section} {b.section}"
+                if NARRATION_SECTIONS.search(names) and not re.search(r"discussion|conclusion", names, re.I):
+                    by_section.setdefault(b.section or b.top_section, []).extend(b.sentences)
+        for sec, sents in by_section.items():
+            present = [s for s in sents if WE_PRESENT.search(s.text)]
+            n_present = sum(len(WE_PRESENT.findall(s.text)) for s in sents)
+            past = sum(len(WE_PAST.findall(s.text)) + len(re.findall(r"\b(was|were)\b", s.text)) for s in sents)
+            if n_present >= 3 and n_present > past:
+                first = present[0]
+                m = WE_PRESENT.search(first.text)
+                col.add("present-tense-narration", "tense", "warning", first.start + m.start(), first.start + m.end(),
+                        f"'{sec.strip()}' narrates the authors' procedures in the present tense ({n_present} instances "
+                        f"such as '{m.group(0)}', {past} in the past). Journals report what was done and observed in the "
+                        "past tense (corpus: 63% of verbs after 'we' are past tense in journal articles, 6% in conference papers).",
+                        ["We trained ... / The model was trained ...", "We found that ...", "The samples were annealed ..."])
+
     # --------------------------------------------------------------- headings
 
     def _headings(self, doc: Document, col: Collector) -> None:
@@ -378,6 +447,14 @@ class Linter:
                 col.add("conference-section-name", "headings", "warning", h.start, h.end,
                         f"Section name typical of conference papers ('{t}'). Use the section structure of the target journal.",
                         ["Results and discussion", "Results", "Methods", "Experimental section", "Materials and methods"])
+            words = [w for w in re.findall(r"[A-Za-z][A-Za-z'-]*", re.sub(r"^\s*[\dIVX.]+\s+", "", t))]
+            content = [w for w in words[1:] if w.lower() not in SMALL_WORDS and not w.isupper()
+                       and not re.search(r"[A-Z].*[A-Z]|\d", w)]
+            if len(words) >= 3 and len(content) >= 2 and all(w[0].isupper() for w in content) and not t.isupper():
+                col.add("heading-title-case", "headings", "info", h.start, h.end,
+                        f"Title Case heading ('{t}'). Most science journals use sentence case for headings "
+                        "(corpus: Title Case in 69% of conference headings, 17% of journal headings).",
+                        [_sentence_case(t)])
             if t.endswith("?"):
                 col.add("heading-question", "headings", "warning", h.start, h.end,
                         "Question as a heading. Journal headings are descriptive or state the finding.",
@@ -388,16 +465,35 @@ class Linter:
                         "plainly.", ["(descriptive noun phrase or plain declarative finding)"])
 
 
+def _sentence_case(t: str) -> str:
+    """Lower-case capitalised ordinary words after the first; keep acronyms, formulae and names with digits."""
+    out = []
+    for i, w in enumerate(t.split(" ")):
+        if i > 0 and re.fullmatch(r"[A-Z][a-z'-]+[,:;]?", w):
+            w = w[0].lower() + w[1:]
+        out.append(w)
+    return " ".join(out)
+
+
 def register_stats(doc: Document) -> dict:
     sents = doc.sentences
     words = len(re.findall(r"[A-Za-z][A-Za-z'-]*", " ".join(s.text for s in sents)))
     we = sum(1 for s in sents if re.match(r"(?:[\"'(\[]\s*)?We\b", s.text))
+    we_any = sum(1 for s in sents if re.search(r"\bwe\b", s.text, re.I))
+    we_present = sum(len(WE_PRESENT.findall(s.text)) for s in sents)
+    we_past = sum(len(WE_PAST.findall(s.text)) for s in sents)
+    short = sum(1 for s in sents if 0 < len(re.findall(r"\w+", s.text)) < 10)
+    par_words = [len(re.findall(r"\w+", b.text)) for b in doc.paragraphs]
     return {
         "words": words,
         "sentences": len(sents),
         "paragraphs": len(doc.paragraphs),
         "mean_sentence_length": round(words / len(sents), 1) if sents else 0.0,
         "we_initial_sentence_ratio": round(we / len(sents), 2) if sents else 0.0,
+        "we_sentence_share": round(we_any / len(sents), 2) if sents else 0.0,
+        "we_past_share": round(we_past / (we_past + we_present), 2) if (we_past + we_present) else None,
+        "short_sentence_share": round(short / len(sents), 2) if sents else 0.0,
+        "mean_paragraph_words": round(sum(par_words) / len(par_words), 1) if par_words else 0.0,
     }
 
 

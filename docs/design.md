@@ -59,7 +59,19 @@ Profiles also adjust the linter: `relax` lowers the severity of a rule or catego
 
 The linter is a set of regular expressions (from `lexicon.toml`) plus structural rules (contribution lists and bullets, roadmap paragraphs, run-in bold headings, colon reveals, rhetorical questions, fragmented sentence runs, "significant" without statistics, em-dash density, "We"-initial sentence ratio against the chosen voice). Code, math, citation commands, URLs and comments are masked before matching. It is deliberately conservative and reports severities rather than rewriting: it exists so that a model (or a person) can verify a draft or rewrite, and so that the tool can be evaluated.
 
+## Evidence and validation
+
+The catalogue began with style guides and with the habits LLMs show when they write papers. It was then compared with a corpus of 63 ML conference papers and 74 journal articles ([`research/corpus_study/`](../research/corpus_study/)), which was used in three ways:
+
+1. **New rules** for the largest measured differences: tense of the authors' own procedures, the work presented as a product (*our method*, *this paper*, *we propose a*), appendix and numbered-section pointers, lecture-style openers, and Title Case headings. Feature entries carry an `evidence` field with the measured rates, which appears in [`features.md`](features.md).
+2. **Calibration.** Rules were relaxed or capped where the corpus shows that journals use a form as much as conference papers do, or more:
+   - Symbols such as `~`, `×`, `%` and `±`.
+   - *Not X but Y* and *not only … but also*, which are rare in both corpora and are flagged only when repeated.
+   - Em dashes, *This/These* openers and *may*.
+   - *We*, which is capped rather than removed.
+3. **Validation of the checker.** `validate_linter.py` runs every rule on both corpora and reports, per rule, the share of papers flagged in each corpus and an AUC ([`linter_validation.md`](../research/corpus_study/linter_validation.md)). A register rule that flags many human journal articles is either a false positive, which is fixed and covered by a regression test in `tests/test_corpus_rules.py`, or a field-dependent convention, which becomes an `info` finding or a profile setting. Quality rules are expected to fire in both corpora. Methods sections and back matter are exempt from the repetition, abbreviation and lexicon rules that misfire on reagent lists and templated characterisation data.
+
 ## Extending
 
-- Add a term: append a `[[term]]` to `lexicon.toml` with a test in `tests/test_lint.py` that it fires on a positive example and not on a legitimate technical use.
+- Add a term: append a `[[term]]` to `lexicon.toml` with a test in `tests/test_lint.py` that it fires on a positive example and not on a legitimate technical use. If the corpus is available, rerun `validate_linter.py` and check the term's docfreq in journal articles.
 - Add a journal or field: add a TOML file in `data/journals` or `data/fields` (see existing files for the schema), cite official sources in `sources`, then run `python scripts/build.py` and `pytest`.

@@ -21,7 +21,7 @@ voice = "active"
 spelling = "either"
 
 [lint]
-relax = ["contribution-list", "contribution-bullets", "roadmap"]
+relax = ["contribution-list", "contribution-bullets", "roadmap", "appendix-ref", "section-number-ref", "heading-title-case"]
 
 [[front_matter]]
 name = "CCS Concepts and Keywords"

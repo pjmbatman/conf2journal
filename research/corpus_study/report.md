@@ -25,9 +25,9 @@ Ordered by size and consistency of the difference (AUC far from 0.5, high docfre
 | 'our' per 10k words | 65.6 | 18.1 | 3.63 | 100% | 93% | 0.92 |
 | Appendix mentions | 15.7 | 0.06 | 150 | 84% | 3% | 0.92 |
 | propose | 19.6 | 3.16 | 6.11 | 97% | 53% | 0.89 |
-| en_dash_range | 0.23 | 13.3 | 0.02 | 5% | 80% | 0.11 |
+| en dash in numeric range (20–40) | 0.23 | 13.3 | 0.02 | 5% | 80% | 0.11 |
 | sentences beginning with 'We' (per 1,000 sentences) | 122 | 46.9 | 2.61 | 100% | 84% | 0.88 |
-| paren_open | 119 | 244 | 0.49 | 100% | 100% | 0.14 |
+| opening parenthesis | 119 | 244 | 0.49 | 100% | 100% | 0.14 |
 | paragraphs that begin with a bold lead-in phrase (per 100 paragraphs) | 16.3 | 0.08 | 129 | 71% | 3% | 0.85 |
 | specifically | 7.13 | 1.25 | 5.51 | 84% | 36% | 0.85 |
 | Section/Sec. N | 8.04 | 0.41 | 17.6 | 73% | 5% | 0.85 |
@@ -36,8 +36,8 @@ Ordered by size and consistency of the difference (AUC far from 0.5, high docfre
 | leverage | 7.06 | 0.22 | 26.5 | 70% | 8% | 0.83 |
 | imperatives: Recall/Consider/Let/Suppose (sentence-initial) | 7.25 | 0.08 | 55.3 | 65% | 4% | 0.82 |
 | bold spans in running prose | 31.9 | 15.7 | 2.03 | 90% | 27% | 0.82 |
-| eg | 9.21 | 2.32 | 3.91 | 86% | 36% | 0.81 |
-| percent_sign | 11.0 | 37.4 | 0.29 | 56% | 92% | 0.19 |
+| e.g. | 9.21 | 2.32 | 3.91 | 86% | 36% | 0.81 |
+| % sign | 11.0 | 37.4 | 0.29 | 56% | 92% | 0.19 |
 | focus on | 5.96 | 1.99 | 2.95 | 81% | 27% | 0.80 |
 | while | 18.1 | 8.46 | 2.14 | 98% | 86% | 0.80 |
 | is/are per 10k words | 193 | 125 | 1.54 | 100% | 100% | 0.80 |
@@ -47,15 +47,15 @@ Ordered by size and consistency of the difference (AUC far from 0.5, high docfre
 | consistent(ly) (not 'consistent with') | 5.89 | 1.23 | 4.65 | 73% | 32% | 0.77 |
 | citation clusters per 10k words ([CIT] markers after merging adjacent references, plus textual 'et al.' citations) | 129 | 86.8 | 1.48 | 100% | 95% | 0.77 |
 | Note that / It is worth noting / notice that | 6.34 | 2.29 | 2.73 | 79% | 46% | 0.75 |
-| colon | 38.2 | 25.3 | 1.51 | 100% | 92% | 0.75 |
+| colon (not ratio) | 38.2 | 25.3 | 1.51 | 100% | 92% | 0.75 |
 | -tion/-ment/-ness/-ity/-ance/-ence nouns per 10k words | 660 | 540 | 1.22 | 100% | 100% | 0.75 |
 | footnotes | 4.19 | 3.46 | 1.21 | 62% | 10% | 0.75 |
 | In this paper/work/study(,) we | 3.17 | 0.85 | 3.60 | 73% | 28% | 0.74 |
 | run-in paragraph headings (\paragraph{...}) per 10k words | 10.9 | 0.00 | 218 | 48% | 0% | 0.74 |
-| ie | 11.5 | 3.38 | 3.36 | 79% | 46% | 0.74 |
-| slash_or | 2.38 | 8.48 | 0.28 | 51% | 80% | 0.26 |
+| i.e. | 11.5 | 3.38 | 3.36 | 79% | 46% | 0.74 |
+| word/word slash (and/or sense) | 2.38 | 8.48 | 0.28 | 51% | 80% | 0.26 |
 
-In addition (not in the table because they are not per-word rates): mean sentence length 21.2 vs 26.1 words (AUC 0.10), intro contribution statements 54% vs 7% of papers, *Related Work* section 73% vs 0%, Title Case headings 69% vs 17%.
+In addition (not in the table because they are not per-word rates): mean sentence length 21.21 vs 26.06 words (AUC 0.096), introductions with a contribution statement 54% vs 7% of papers, top-level *Related Work* section 73% vs 0%, Title Case headings 69% vs 17%.
 
 ### 1. Tense: conference papers narrate in the present, journals report in the past
 
@@ -358,18 +358,18 @@ Examples:
 
 | feature | rate C | rate J | C/J | docfreq C | docfreq J | AUC |
 |---|---:|---:|---:|---:|---:|---:|
-| en_dash_range | 0.23 | 13.3 | 0.02 | 5% | 80% | 0.11 |
-| percent_sign | 11.0 | 37.4 | 0.29 | 56% | 92% | 0.19 |
-| paren_open | 119 | 244 | 0.49 | 100% | 100% | 0.14 |
-| tilde_approx | 0.19 | 5.62 | 0.04 | 6% | 40% | 0.32 |
-| times_multiplier | 1.36 | 6.33 | 0.22 | 19% | 51% | 0.33 |
-| vs | 0.98 | 3.49 | 0.29 | 32% | 60% | 0.32 |
-| slash_or | 2.38 | 8.48 | 0.28 | 51% | 80% | 0.26 |
-| pm_sign | 0.30 | 3.85 | 0.09 | 3% | 24% | 0.39 |
-| et_al | 13.4 | 2.51 | 5.27 | 70% | 35% | 0.73 |
-| ampersand | 1.40 | 0.35 | 3.57 | 29% | 12% | 0.59 |
-| wrt | 0.64 | 0.00 | 13.8 | 3% | 0% | 0.52 |
-| arrow | 0.79 | 0.22 | 3.15 | 6% | 5% | 0.51 |
+| en dash in numeric range (20–40) | 0.23 | 13.3 | 0.02 | 5% | 80% | 0.11 |
+| % sign | 11.0 | 37.4 | 0.29 | 56% | 92% | 0.19 |
+| opening parenthesis | 119 | 244 | 0.49 | 100% | 100% | 0.14 |
+| ~ before a number (approximately) | 0.19 | 5.62 | 0.04 | 6% | 40% | 0.32 |
+| number + × / x (3×, 10x) | 1.36 | 6.33 | 0.22 | 19% | 51% | 0.33 |
+| vs. / versus | 0.98 | 3.49 | 0.29 | 32% | 60% | 0.32 |
+| word/word slash (and/or sense) | 2.38 | 8.48 | 0.28 | 51% | 80% | 0.26 |
+| ± sign | 0.30 | 3.85 | 0.09 | 3% | 24% | 0.39 |
+| et al. in running text | 13.4 | 2.51 | 5.27 | 70% | 35% | 0.73 |
+| & | 1.40 | 0.35 | 3.57 | 29% | 12% | 0.59 |
+| w.r.t. | 0.64 | 0.00 | 13.8 | 3% | 0% | 0.52 |
+| arrows → ← ↑ ↓ ⇒ | 0.79 | 0.22 | 3.15 | 6% | 5% | 0.51 |
 
 Examples:
   - C `arXiv:2506.20024`: “Such priors are orthogonal to our sliding-window framework and can replace the i.i.d. draws in Algorithms 1–2.”
@@ -459,21 +459,21 @@ Lists below are the *lexical* keyness lists (n-grams with digits, single letters
 
 ### Keyness: over-used in conference papers
 
-- **Authorial presence / self-mention** (35): we (3.25; 1.00/0.95); our (3.63; 1.00/0.93); ⟨S⟩ we (3.30; 1.00/0.84); our method (36.9; 0.62/0.05); ⟨S⟩ our (3.30; 0.94/0.62); of our (4.84; 0.90/0.42); our proposed (20.9; 0.46/0.05); our approach (13.6; 0.56/0.07); this paper (9.24; 0.67/0.12); our experiments (17.2; 0.51/0.04); that our (6.80; 0.62/0.20); we also (2.99; 0.87/0.50); in this paper (9.76; 0.54/0.09); our framework (22.1; 0.24/0.01); our algorithm (29.7; 0.19/0.00); our work (7.41; 0.48/0.11); that we (4.14; 0.60/0.22); that our method (22.9; 0.30/0.00); of our proposed (22.1; 0.27/0.00); where we (8.77; 0.40/0.05); of our method (15.3; 0.27/0.01); effectiveness of our (19.1; 0.30/0.00); our goal is (15.3; 0.22/0.00); our proposed method (14.6; 0.17/0.00); ⟨S⟩ our method (10.4; 0.19/0.01); our method is (13.1; 0.17/0.00); of our approach (9.93; 0.22/0.01); our approach is (12.3; 0.17/0.00); ⟨S⟩ our experiments (12.3; 0.19/0.00); ⟨S⟩ our work (6.25; 0.22/0.04)
-- **Procedural verbs in the first person (present tense)** (96): we use (15.0; 0.90/0.11); use (3.59; 0.95/0.74); propose (14.4; 0.83/0.18); introduce (21.7; 0.76/0.07); consider (6.54; 0.71/0.18); we propose (12.2; 0.75/0.15); we can (6.55; 0.79/0.24); compute (11.7; 0.68/0.08); use the (9.65; 0.65/0.14); ⟨S⟩ we use (19.9; 0.63/0.07); we introduce (40.7; 0.57/0.01); generate (4.71; 0.65/0.36); learn (10.4; 0.52/0.08); train (9.91; 0.57/0.05); evaluate (4.71; 0.81/0.34); we compare (25.4; 0.59/0.03); propose a (16.9; 0.54/0.03); we use the (10.1; 0.60/0.07); we evaluate (15.5; 0.52/0.01); we adopt (19.6; 0.48/0.01); we conduct (24.6; 0.43/0.01); we employ (34.2; 0.30/0.00); we present (9.62; 0.63/0.08); we consider (4.84; 0.56/0.11); to generate (4.38; 0.46/0.28); propose to (22.6; 0.25/0.01); we find (8.47; 0.35/0.08); we observe (8.91; 0.49/0.07); we show (4.62; 0.63/0.27); we propose a (14.4; 0.49/0.03)
+- **Authorial presence / self-mention** (35): we (3.25; 1.00/0.95); our (3.63; 1.00/0.93); ⟨S⟩ we (3.30; 1.00/0.84); our method (36.9; 0.62/0.05); ⟨S⟩ our (3.30; 0.94/0.62); of our (4.84; 0.90/0.42); our proposed (20.9; 0.46/0.05); our approach (13.6; 0.56/0.07); this paper (9.24; 0.67/0.12); our experiments (17.2; 0.51/0.04); that our (6.80; 0.62/0.20); we also (2.99; 0.87/0.50); in this paper (9.76; 0.54/0.09); our framework (22.1; 0.24/0.01); our algorithm (29.7; 0.19/0.00); our work (7.41; 0.48/0.11); that we (4.14; 0.60/0.22); that our method (22.9; 0.30/0.00); of our proposed (22.1; 0.27/0.00); where we (8.77; 0.40/0.05); of our method (15.3; 0.27/0.01); effectiveness of our (19.1; 0.30/0.00); our goal is (15.3; 0.22/0.00); our proposed method (14.6; 0.17/0.00); our method is (13.1; 0.17/0.00); ⟨S⟩ our method (10.4; 0.19/0.01); of our approach (9.93; 0.22/0.01); our approach is (12.3; 0.17/0.00); ⟨S⟩ our experiments (12.3; 0.19/0.00); ⟨S⟩ our work (6.25; 0.22/0.04)
+- **Procedural verbs in the first person (present tense)** (96): we use (15.0; 0.90/0.11); use (3.59; 0.95/0.74); propose (14.4; 0.83/0.18); introduce (21.7; 0.76/0.07); consider (6.54; 0.71/0.18); we propose (12.2; 0.75/0.15); we can (6.55; 0.79/0.24); compute (11.7; 0.68/0.08); use the (9.65; 0.65/0.14); ⟨S⟩ we use (19.9; 0.63/0.07); we introduce (40.7; 0.57/0.01); generate (4.71; 0.65/0.36); learn (10.4; 0.52/0.08); train (9.91; 0.57/0.05); evaluate (4.71; 0.81/0.34); we compare (25.4; 0.59/0.03); propose a (16.9; 0.54/0.03); we use the (10.1; 0.60/0.07); we evaluate (15.5; 0.52/0.01); we adopt (19.6; 0.48/0.01); we employ (34.2; 0.30/0.00); we conduct (24.6; 0.43/0.01); we present (9.62; 0.63/0.08); we consider (4.84; 0.56/0.11); to generate (4.38; 0.46/0.28); propose to (22.6; 0.25/0.01); we find (8.47; 0.35/0.08); we observe (8.91; 0.49/0.07); we show (4.62; 0.63/0.27); we propose a (14.4; 0.49/0.03)
 - **Evaluative / promotional** (21): achieves (41.3; 0.63/0.03); across (3.63; 0.86/0.45); better (3.76; 0.89/0.58); outperforms (24.0; 0.63/0.05); existing (5.89; 0.81/0.24); leverage (22.4; 0.51/0.05); guarantees (30.1; 0.25/0.01); improves (10.8; 0.60/0.14); optimal (4.83; 0.60/0.41); effectiveness (13.1; 0.65/0.09); capabilities (12.8; 0.46/0.11); effectiveness of (10.1; 0.54/0.08); the effectiveness (9.76; 0.51/0.08); the effectiveness of (9.29; 0.51/0.08); consistently outperforms (22.9; 0.27/0.00); across all (6.07; 0.43/0.11); across various (20.6; 0.29/0.00); across different (12.4; 0.32/0.03); with the highest (11.4; 0.17/0.01); demonstrate the effectiveness (13.8; 0.19/0.00); is able to (4.12; 0.19/0.08)
-- **Mathematical-expository framing** (40): where (4.35; 1.00/0.74); is (1.67; 1.00/1.00); let (42.2; 0.57/0.04); ⟨S⟩ let (35.1; 0.52/0.03); given (2.87; 0.94/0.58); can (1.61; 1.00/0.96); theorem (28.3; 0.22/0.03); denote (19.8; 0.51/0.04); is a (2.31; 1.00/0.86); the proof (38.0; 0.24/0.00); given a (17.6; 0.46/0.04); set of (3.62; 0.70/0.32); the following (3.16; 0.79/0.51); denote the (20.0; 0.40/0.03); is the (2.00; 0.97/0.77); the probability (12.2; 0.32/0.04); for any (5.39; 0.33/0.16); ⟨S⟩ given a (18.2; 0.35/0.01); as follows (5.05; 0.65/0.19); probability of (10.5; 0.29/0.05); proof is (22.9; 0.16/0.00); such that (6.07; 0.41/0.08); the true (6.68; 0.35/0.07); sequence of (13.1; 0.30/0.03); a sequence (15.8; 0.24/0.01); space of (15.8; 0.27/0.01); assume that (9.57; 0.27/0.05); ⟨S⟩ consider (20.6; 0.21/0.00); the probability of (19.9; 0.19/0.00); a sequence of (19.1; 0.21/0.00)
+- **Mathematical-expository framing** (40): where (4.35; 1.00/0.74); is (1.67; 1.00/1.00); let (42.2; 0.57/0.04); ⟨S⟩ let (35.1; 0.52/0.03); given (2.87; 0.94/0.58); can (1.61; 1.00/0.96); theorem (28.3; 0.22/0.03); denote (19.8; 0.51/0.04); is a (2.31; 1.00/0.86); the proof (38.0; 0.24/0.00); given a (17.6; 0.46/0.04); set of (3.62; 0.70/0.32); the following (3.16; 0.79/0.51); denote the (20.0; 0.40/0.03); is the (2.00; 0.97/0.77); the probability (12.2; 0.32/0.04); for any (5.39; 0.33/0.16); ⟨S⟩ given a (18.2; 0.35/0.01); as follows (5.05; 0.65/0.19); probability of (10.5; 0.29/0.05); proof is (22.9; 0.16/0.00); such that (6.07; 0.41/0.08); the true (6.68; 0.35/0.07); sequence of (13.1; 0.30/0.03); space of (15.8; 0.27/0.01); a sequence (15.8; 0.24/0.01); assume that (9.57; 0.27/0.05); ⟨S⟩ consider (20.6; 0.21/0.00); the probability of (19.9; 0.19/0.00); a sequence of (19.1; 0.21/0.00)
 - **Discourse signposting / cross-reference** (44): appendix (143; 0.83/0.03); in appendix (175; 0.68/0.00); section (5.77; 0.89/0.34); in section (17.0; 0.57/0.05); details (4.66; 0.79/0.39); this section (12.4; 0.71/0.05); appendix a (50.8; 0.52/0.00); in this section (12.9; 0.62/0.05); ⟨S⟩ in this (3.01; 0.94/0.62); see appendix (35.7; 0.30/0.00); in table (3.32; 0.78/0.35); note that (3.44; 0.68/0.28); ⟨S⟩ note (4.97; 0.54/0.12); goal is (17.8; 0.54/0.03); in appendix a (30.4; 0.33/0.00); goal is to (16.4; 0.49/0.03); to appendix (27.4; 0.17/0.00); refer to (7.58; 0.41/0.08); the appendix (18.7; 0.30/0.01); ⟨S⟩ see (11.8; 0.29/0.03); ⟨S⟩ note that (4.25; 0.49/0.12); provided in appendix (22.1; 0.22/0.00); in this (1.78; 0.98/0.86); shown in table (5.01; 0.33/0.14); in the appendix (13.8; 0.27/0.01); ⟨S⟩ in table (17.6; 0.25/0.00); found in appendix (16.1; 0.21/0.00); objective is to (15.3; 0.16/0.00); the goal is (11.9; 0.29/0.01); ⟨S⟩ to address (4.24; 0.35/0.11)
-- **Connectives, framing phrases and function words** (29): on (1.64; 1.00/0.99); this (1.59; 1.00/1.00); ⟨S⟩ specifically (10.1; 0.70/0.19); specifically (5.51; 0.84/0.36); to (1.22; 1.00/1.00); ⟨S⟩ in (1.70; 1.00/1.00); each (1.91; 1.00/0.85); more (1.87; 1.00/0.97); while (2.14; 0.98/0.86); ⟨S⟩ for (1.91; 1.00/0.89); ⟨S⟩ while (3.26; 0.79/0.41); the problem (7.83; 0.48/0.09); these methods (7.17; 0.48/0.11); ⟨S⟩ more (4.35; 0.67/0.18); ⟨S⟩ for instance (4.89; 0.43/0.12); models such as (14.6; 0.21/0.00); allows us to (7.25; 0.21/0.04); ⟨S⟩ this approach (6.48; 0.30/0.05); ⟨S⟩ the key (9.44; 0.25/0.01); ⟨S⟩ in particular (2.90; 0.38/0.28); the problem of (5.77; 0.24/0.04); in terms of (2.45; 0.51/0.28); ⟨S⟩ more specifically (6.98; 0.17/0.03); ⟨S⟩ while these (9.31; 0.16/0.00); methods such as (5.82; 0.22/0.04); ⟨S⟩ in contrast (2.02; 0.65/0.41); ⟨S⟩ the results (2.48; 0.44/0.23); ⟨S⟩ for a (3.55; 0.33/0.12); serves as a (5.25; 0.27/0.04)
-- *Topic / domain vocabulary, excluded from interpretation* (185): model; models; tasks; training; llms; latent; text; image; llm; noise; attention; task; reasoning; alignment; algorithm; generation; performance; knowledge; token; methods; problem; tokens; learning; datasets; pre-trained; semantic; benchmarks; space; sampling; loss; inference; fine-tuning; setting; data; language; diffusion; dataset; bound; target; encoder; pretraining; probability; domain; graph; clip; method; the model; prompt; representations; zero-shot; trajectory; generalization; bounds; scaling; baselines; similarity; diffusion models; set; generative; scenarios
+- **Connectives, framing phrases and function words** (30): on (1.64; 1.00/0.99); this (1.59; 1.00/1.00); ⟨S⟩ specifically (10.1; 0.70/0.19); specifically (5.51; 0.84/0.36); to (1.22; 1.00/1.00); ⟨S⟩ in (1.70; 1.00/1.00); each (1.91; 1.00/0.85); more (1.87; 1.00/0.97); while (2.14; 0.98/0.86); ⟨S⟩ for (1.91; 1.00/0.89); ⟨S⟩ while (3.26; 0.79/0.41); the problem (7.83; 0.48/0.09); these methods (7.17; 0.48/0.11); ⟨S⟩ more (4.35; 0.67/0.18); for instance (4.76; 0.52/0.15); ⟨S⟩ for instance (4.89; 0.43/0.12); models such as (14.6; 0.21/0.00); allows us to (7.25; 0.21/0.04); ⟨S⟩ this approach (6.48; 0.30/0.05); ⟨S⟩ the key (9.44; 0.25/0.01); ⟨S⟩ in particular (2.90; 0.38/0.28); the problem of (5.77; 0.24/0.04); in terms of (2.45; 0.51/0.28); ⟨S⟩ more specifically (6.98; 0.17/0.03); ⟨S⟩ while these (9.31; 0.16/0.00); methods such as (5.82; 0.22/0.04); ⟨S⟩ in contrast (2.02; 0.65/0.41); ⟨S⟩ the results (2.48; 0.44/0.23); ⟨S⟩ for a (3.55; 0.33/0.12); serves as a (5.25; 0.27/0.04)
+- *Topic / domain vocabulary, excluded from interpretation* (184): model; models; tasks; training; llms; latent; text; image; llm; noise; attention; task; reasoning; alignment; algorithm; generation; performance; knowledge; token; methods; problem; tokens; learning; datasets; pre-trained; semantic; benchmarks; space; sampling; loss; inference; fine-tuning; setting; data; language; diffusion; dataset; bound; target; encoder; pretraining; probability; domain; graph; clip; method; the model; prompt; representations; zero-shot; trajectory; generalization; bounds; scaling; baselines; similarity; diffusion models; set; generative; scenarios
 
 ### Keyness: over-used in journal articles
 
 - **Past tense and passive procedure (reporting)** (96): were (0.04; 0.48/1.00); was (0.05; 0.57/0.99); performed (0.12; 0.33/0.80); was used (0.04; 0.06/0.76); was performed (0.01; 0.00/0.57); cells were (0.01; 0.00/0.26); reported (0.14; 0.27/0.84); had (0.06; 0.10/0.54); showed (0.16; 0.21/0.73); increased (0.13; 0.25/0.72); did (0.06; 0.08/0.59); calculated (0.11; 0.19/0.74); prepared (0.03; 0.02/0.57); did not (0.05; 0.06/0.57); confirmed (0.05; 0.03/0.62); decreased (0.03; 0.02/0.50); incubated (0.02; 0.00/0.23); was used to (0.03; 0.02/0.50); washed (0.02; 0.00/0.24); observed (0.40; 0.63/0.89); was observed (0.02; 0.00/0.55); examined (0.05; 0.03/0.43); samples were (0.05; 0.03/0.41); found (0.37; 0.57/0.84); was also (0.05; 0.03/0.59); identified (0.12; 0.10/0.53); were used (0.10; 0.06/0.55); were performed (0.06; 0.03/0.53); obtained (0.36; 0.51/0.82); data were (0.03; 0.00/0.34)
 - **Evidential and hedged stance** (17): no (0.39; 0.68/0.88); previously (0.21; 0.27/0.66); could be (0.33; 0.37/0.70); these data (0.06; 0.02/0.24); consistent with (0.26; 0.17/0.57); been shown (0.14; 0.08/0.42); consistent with the (0.16; 0.06/0.42); previously reported (0.06; 0.00/0.28); ⟨S⟩ no (0.09; 0.02/0.30); ⟨S⟩ these data (0.06; 0.00/0.16); been reported (0.09; 0.02/0.31); no significant (0.07; 0.00/0.19); has been shown (0.12; 0.03/0.30); been shown to (0.17; 0.06/0.35); ⟨S⟩ as expected (0.10; 0.02/0.27); we hypothesized that (0.10; 0.00/0.18); studies have shown (0.12; 0.00/0.18)
-- **Complex prepositions and nominal phrasing** (75): at (0.38; 0.94/1.00); ⟨S⟩ the (0.59; 1.00/1.00); of (0.82; 1.00/1.00); after (0.33; 0.70/0.92); group (0.19; 0.21/0.61); groups (0.15; 0.21/0.59); presence of (0.09; 0.10/0.58); formation of (0.02; 0.00/0.47); the presence (0.11; 0.11/0.58); the presence of (0.10; 0.10/0.57); of the (0.76; 1.00/1.00); at the (0.43; 0.75/0.99); effect (0.33; 0.37/0.80); effects (0.21; 0.24/0.58); activity of (0.03; 0.00/0.31); in the (0.73; 1.00/1.00); study (0.45; 0.71/0.80); concentration of (0.03; 0.00/0.41); the formation (0.03; 0.00/0.38); the formation of (0.03; 0.00/0.38); expression of (0.07; 0.03/0.18); surface of (0.03; 0.00/0.31); this study (0.17; 0.11/0.42); activation of (0.04; 0.00/0.26); the surface of (0.04; 0.00/0.27); density of (0.09; 0.03/0.34); differences in (0.21; 0.14/0.32); after the (0.19; 0.16/0.51); increase in (0.27; 0.19/0.47); addition of (0.15; 0.06/0.35)
+- **Complex prepositions and nominal phrasing** (75): at (0.38; 0.94/1.00); ⟨S⟩ the (0.59; 1.00/1.00); of (0.82; 1.00/1.00); after (0.33; 0.70/0.92); group (0.19; 0.21/0.61); groups (0.15; 0.21/0.59); presence of (0.09; 0.10/0.58); formation of (0.02; 0.00/0.47); the presence (0.11; 0.11/0.58); the presence of (0.10; 0.10/0.57); of the (0.76; 1.00/1.00); at the (0.43; 0.75/0.99); effect (0.33; 0.37/0.80); effects (0.21; 0.24/0.58); activity of (0.03; 0.00/0.31); in the (0.73; 1.00/1.00); study (0.45; 0.71/0.80); the formation (0.03; 0.00/0.38); concentration of (0.03; 0.00/0.41); the formation of (0.03; 0.00/0.38); expression of (0.07; 0.03/0.18); surface of (0.03; 0.00/0.31); this study (0.17; 0.11/0.42); activation of (0.04; 0.00/0.26); the surface of (0.04; 0.00/0.27); density of (0.09; 0.03/0.34); differences in (0.21; 0.14/0.32); after the (0.19; 0.16/0.51); increase in (0.27; 0.19/0.47); addition of (0.15; 0.06/0.35)
 - **Laboratory reporting formulae** (8): room temperature (0.02; 0.00/0.43); room (0.05; 0.03/0.50); at room (0.03; 0.00/0.42); at room temperature (0.03; 0.00/0.42); in situ (0.03; 0.00/0.24); purchased from (0.04; 0.00/0.20); were purchased from (0.08; 0.00/0.19); approved by the (0.11; 0.00/0.16)
-- *Topic / domain vocabulary, excluded from interpretation* (158): cells; cell; reaction; surface; supplementary; activity; patients; catalyst; water; figure; porous; energy; electron; co; expression; metal; electrolyte; formation; oxygen; acid; treatment; electrode; protein; age; catalysts; media; conditions; measurements; the reaction; the surface; charge; disease; na; materials; absorption; catalytic; resistance; nanoparticles; concentration; dna; magnetic; fluorescence; reactions; patient; cu; ir; electrochemical; years; delivery; x-ray; ligand; mouse; clinical; signaling; care; active; presence; films; si; activation
+- *Topic / domain vocabulary, excluded from interpretation* (158): cells; cell; reaction; surface; supplementary; activity; patients; catalyst; water; figure; porous; energy; electron; co; expression; metal; electrolyte; formation; oxygen; acid; treatment; electrode; protein; age; catalysts; media; conditions; measurements; the reaction; the surface; charge; disease; na; materials; catalytic; absorption; resistance; nanoparticles; concentration; dna; magnetic; fluorescence; reactions; patient; cu; ir; electrochemical; years; delivery; x-ray; mouse; ligand; clinical; signaling; care; active; presence; films; si; activation
 
 ⟨S⟩ marks the start of a sentence.
 
@@ -534,7 +534,7 @@ All listed verb + particle combinations were searched with inflection (and an op
 
 Zero occurrences in both corpora: boil down to, pin down, single out, spell out, lay out, kick off, roll out, zoom in, dive into, leave out, give up, come into play, show up, bring together, pay attention to.
 
-Data-driven verb + adverbial-particle bigrams (up/out/down/off/back/over/…) with ≥ 4 documents: carried out (0.19/2.07); distribution over (0.76/0.00); averaged over (0.19/0.19); performance over (0.34/0.03); advantages over (0.11/0.14); set up (0.04/0.22); improvement over (0.23/0.03); scale up (0.34/0.05); average over (0.23/0.08); carry out (0.15/0.08); point out (0.19/0.08); advantage over (0.15/0.08); taken over (0.19/0.03); control over (0.30/0.08); opens up (0.08/0.08); scaled up (0.08/0.16); turns out (0.11/0.14); scaling up (0.23/0.00); improves over (0.30/0.00); distributions over (0.15/0.00).
+Data-driven verb + adverbial-particle bigrams (up/out/down/off/back/over/…) with ≥ 4 documents: carried out (0.19/2.07); distribution over (0.76/0.00); averaged over (0.19/0.19); performance over (0.34/0.03); advantages over (0.11/0.14); set up (0.04/0.22); improvement over (0.23/0.03); scale up (0.34/0.05); average over (0.23/0.08); carry out (0.15/0.08); point out (0.19/0.08); advantage over (0.15/0.08); taken over (0.19/0.03); control over (0.30/0.08); scaled up (0.08/0.16); opens up (0.08/0.08); turns out (0.11/0.14); distributions over (0.15/0.00); improves over (0.30/0.00); scaling up (0.23/0.00).
 
 Single-word counterparts:
 
@@ -828,35 +828,35 @@ Finding: idiomatic phrasal verbs are rare in *both* human corpora (C 5.9, J 2.8 
 
 | feature | rate C | rate J | C/J | docfreq C | docfreq J | AUC |
 |---|---:|---:|---:|---:|---:|---:|
-| en_dash_range | 0.23 | 13.3 | 0.02 | 5% | 80% | 0.11 |
-| paren_open | 119 | 244 | 0.49 | 100% | 100% | 0.14 |
-| eg | 9.21 | 2.32 | 3.91 | 86% | 36% | 0.81 |
-| percent_sign | 11.0 | 37.4 | 0.29 | 56% | 92% | 0.19 |
-| colon | 38.2 | 25.3 | 1.51 | 100% | 92% | 0.75 |
-| ie | 11.5 | 3.38 | 3.36 | 79% | 46% | 0.74 |
-| slash_or | 2.38 | 8.48 | 0.28 | 51% | 80% | 0.26 |
-| et_al | 13.4 | 2.51 | 5.27 | 70% | 35% | 0.73 |
-| question_mark | 3.44 | 0.49 | 6.44 | 49% | 11% | 0.70 |
-| tilde_approx | 0.19 | 5.62 | 0.04 | 6% | 40% | 0.32 |
-| vs | 0.98 | 3.49 | 0.29 | 32% | 60% | 0.32 |
-| times_multiplier | 1.36 | 6.33 | 0.22 | 19% | 51% | 0.33 |
-| and_or | 0.23 | 0.98 | 0.27 | 10% | 32% | 0.39 |
-| pm_sign | 0.30 | 3.85 | 0.09 | 3% | 24% | 0.39 |
-| quoted_term | 11.4 | 9.41 | 1.21 | 84% | 70% | 0.60 |
-| ampersand | 1.40 | 0.35 | 3.57 | 29% | 12% | 0.59 |
+| en dash in numeric range (20–40) | 0.23 | 13.3 | 0.02 | 5% | 80% | 0.11 |
+| opening parenthesis | 119 | 244 | 0.49 | 100% | 100% | 0.14 |
+| e.g. | 9.21 | 2.32 | 3.91 | 86% | 36% | 0.81 |
+| % sign | 11.0 | 37.4 | 0.29 | 56% | 92% | 0.19 |
+| colon (not ratio) | 38.2 | 25.3 | 1.51 | 100% | 92% | 0.75 |
+| i.e. | 11.5 | 3.38 | 3.36 | 79% | 46% | 0.74 |
+| word/word slash (and/or sense) | 2.38 | 8.48 | 0.28 | 51% | 80% | 0.26 |
+| et al. in running text | 13.4 | 2.51 | 5.27 | 70% | 35% | 0.73 |
+| question mark | 3.44 | 0.49 | 6.44 | 49% | 11% | 0.70 |
+| ~ before a number (approximately) | 0.19 | 5.62 | 0.04 | 6% | 40% | 0.32 |
+| vs. / versus | 0.98 | 3.49 | 0.29 | 32% | 60% | 0.32 |
+| number + × / x (3×, 10x) | 1.36 | 6.33 | 0.22 | 19% | 51% | 0.33 |
+| and/or | 0.23 | 0.98 | 0.27 | 10% | 32% | 0.39 |
+| ± sign | 0.30 | 3.85 | 0.09 | 3% | 24% | 0.39 |
+| quoted short term (scare quotes) | 11.4 | 9.41 | 1.21 | 84% | 70% | 0.60 |
+| & | 1.40 | 0.35 | 3.57 | 29% | 12% | 0.59 |
 | semicolon | 12.0 | 26.1 | 0.46 | 89% | 81% | 0.42 |
-| em_dash | 3.96 | 2.70 | 1.46 | 35% | 23% | 0.56 |
-| etc | 0.76 | 0.25 | 2.72 | 22% | 12% | 0.56 |
-| approx_sign | 0.04 | 1.06 | 0.08 | 2% | 11% | 0.45 |
-| percent_word | 0.08 | 0.35 | 0.31 | 3% | 12% | 0.46 |
-| cf | 0.94 | 0.08 | 7.53 | 8% | 3% | 0.53 |
+| em dash — | 3.96 | 2.70 | 1.46 | 35% | 23% | 0.56 |
+| etc. | 0.76 | 0.25 | 2.72 | 22% | 12% | 0.56 |
+| ≈ | 0.04 | 1.06 | 0.08 | 2% | 11% | 0.45 |
+| per cent / percent | 0.08 | 0.35 | 0.31 | 3% | 12% | 0.46 |
+| cf. | 0.94 | 0.08 | 7.53 | 8% | 3% | 0.53 |
 | ellipsis | 0.19 | 0.85 | 0.27 | 5% | 8% | 0.48 |
-| wrt | 0.64 | 0.00 | 13.8 | 3% | 0% | 0.52 |
-| spaced_en_dash | 1.44 | 0.63 | 2.19 | 19% | 19% | 0.51 |
-| arrow | 0.79 | 0.22 | 3.15 | 6% | 5% | 0.51 |
-| exclamation | 0.11 | 0.03 | 2.12 | 2% | 1% | 0.50 |
-| double_hyphen | 0.00 | 0.00 | 1.00 | 0% | 0% | 0.50 |
-| checkmark | 0.00 | 0.00 | 1.00 | 0% | 0% | 0.50 |
+| w.r.t. | 0.64 | 0.00 | 13.8 | 3% | 0% | 0.52 |
+| spaced en dash ' – ' (parenthetical) | 1.44 | 0.63 | 2.19 | 19% | 19% | 0.51 |
+| arrows → ← ↑ ↓ ⇒ | 0.79 | 0.22 | 3.15 | 6% | 5% | 0.51 |
+| exclamation mark | 0.11 | 0.03 | 2.12 | 2% | 1% | 0.50 |
+| double hyphen -- | 0.00 | 0.00 | 1.00 | 0% | 0% | 0.50 |
+| ✓ | 0.00 | 0.00 | 1.00 | 0% | 0% | 0.50 |
 
 ### typography
 
@@ -1019,7 +1019,7 @@ Observations (small groups, treat as indicative): materials and energy papers us
 | Here(,) we | 1.55 | 1.15 | 1.34 | 36% | 35% | 0.53 |
 | to summarize | 1.09 | 0.95 | 1.14 | 38% | 42% | 0.50 |
 | share of paragraphs with >=1 citation (per 100 paragraphs) | 44.0 | 44.0 | 1.00 | 100% | 95% | 0.47 |
-| quoted_term | 11.4 | 9.41 | 1.21 | 84% | 70% | 0.60 |
+| quoted short term (scare quotes) | 11.4 | 9.41 | 1.21 | 84% | 70% | 0.60 |
 | to (the best of) our knowledge | 0.72 | 0.52 | 1.35 | 22% | 19% | 0.52 |
 | perform | 9.17 | 11.0 | 0.83 | 89% | 84% | 0.48 |
 | obtain | 8.27 | 8.76 | 0.94 | 73% | 86% | 0.41 |

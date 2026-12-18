@@ -14,4 +14,4 @@ guidance = """
 """
 
 [lint]
-relax = ["roadmap", "end-to-end", "plug-and-play", "main-text-bullets"]
+relax = ["roadmap", "end-to-end", "plug-and-play", "main-text-bullets", "section-number-ref"]
