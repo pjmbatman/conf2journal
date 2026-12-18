@@ -66,7 +66,7 @@ A target is a **journal profile** plus a **field profile**. Run `conf2journal li
 | `rsc` (Chemical Science, EES, J. Mater. Chem. A, ...) | balanced | Broader context, UK or US spelling used consistently |
 | `wiley` (Advanced Materials, Angewandte, ...) | passive | impersonal abstract, third-person ToC text |
 | `pnas` | balanced | Significance Statement for non-specialists |
-| `ieee` | active | 150–250-word abstract without abbreviations, Index Terms, contribution lists allowed |
+| `ieee` | active | 150–250-word abstract without abbreviations, Index Terms, contribution list kept as a list (wording made factual) |
 | `acm` | active | CCS concepts, contribution lists allowed, extended-version requirements |
 | `generic` | balanced | shared conventions |
 

@@ -21,7 +21,7 @@ from .compose import build_prompt, target_line
 from .doc import parse
 from .integrity import check_integrity
 from .lint import Finding, Linter
-from .profiles import SEVERITIES
+from .profiles import SEVERITIES, kept_features, target_keep
 from .quality import QualityChecker
 
 LLM = Callable[[str], str]
@@ -75,7 +75,8 @@ def check(text: str, source: str | None = None, mode: str = "rewrite", journal: 
                      if SEVERITIES.index(f.severity) >= SEVERITIES.index(min_severity)]
     metrics = {**rep.stats, **qmetrics}
     findings.sort(key=lambda f: (f.family != "integrity", f.line, f.column))
-    return CheckResult(findings, metrics, scorecard(findings, metrics, review, mode, source is not None),
+    keep = kept_features(linter.journal, linter.field)
+    return CheckResult(findings, metrics, scorecard(findings, metrics, review, mode, source is not None, keep),
                        rep.journal, rep.field,
                        rep.voice, review)
 
@@ -99,6 +100,7 @@ def format_check(result: CheckResult, path: str = "<text>", show_info: bool = Tr
         fails = [r["id"] for r in rows if r["status"] == "fail"]
         notes = [r["id"] for r in rows if r["status"] == "note"]
         review = [r["id"] for r in rows if r["status"] == "review"]
+        kept = [r["id"] for r in rows if r["status"] == "kept"]
         passed = sum(1 for r in rows if r["status"] == "pass")
         if all(r["status"] == "n/a" for r in rows):
             lines.append(f"  {fam:<9} n/a (no --source given)")
@@ -106,7 +108,8 @@ def format_check(result: CheckResult, path: str = "<text>", show_info: bool = Tr
         lines.append(f"  {fam:<9} pass {passed}/{len(rows)}"
                      + (f" | fail: {', '.join(fails)}" if fails else "")
                      + (f" | note: {', '.join(notes)}" if notes else "")
-                     + (f" | review: {len(review)}" if review else ""))
+                     + (f" | review: {len(review)}" if review else "")
+                     + (f" | kept by target: {', '.join(kept)}" if kept else ""))
     m = result.metrics
     lines.append(
         f"Metrics: {m.get('words')} words, {m.get('sentences')} sentences, mean {m.get('mean_sentence_length')} "
@@ -222,7 +225,8 @@ def run(source: str, llm: LLM, mode: str = "rewrite", journal: str | None = None
         if use_review:
             log(f"round {r}: reviewing")
             try:
-                review = parse_review(llm(review_prompt(text, source, mode, target_line(journal, field, voice))))
+                review = parse_review(llm(review_prompt(text, source, mode, target_line(journal, field, voice),
+                                                          target_keep(journal, field))))
             except (ValueError, RuntimeError) as exc:
                 review = {"scores": [], "error": str(exc)}
         res = check(text, source, mode, journal, field, voice, spelling, review=review)

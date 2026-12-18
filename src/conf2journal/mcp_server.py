@@ -114,8 +114,9 @@ def get_review_rubric(text: str, source: str | None = None, mode: str = "rewrite
     every feature that scores below 2."""
     from .catalog import review_prompt
     from .compose import target_line
+    from .profiles import target_keep
 
-    return review_prompt(text, source, mode, target_line(journal, field))
+    return review_prompt(text, source, mode, target_line(journal, field), target_keep(journal, field))
 
 
 @server.tool()

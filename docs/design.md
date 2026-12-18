@@ -55,6 +55,8 @@ A target is the combination of a journal profile and a field profile. The journa
 
 Profiles also adjust the linter: `relax` lowers the severity of a rule or category by one level, `ignore` removes it, `strict` raises it. For example the cs-ai field relaxes ML jargon and contribution lists, which are normal in CS journals; the energy field relaxes "harness" (as in harnessing solar energy); the biomedical field makes priority claims stricter.
 
+A profile can also **keep** a catalogue feature with a `[[keep]]` entry (feature id and an instruction). The general rule is then overridden everywhere: the prompt states the override in the target block, the feature's deterministic checks are switched off, the review rubric does not score it, and the scorecard reports it as `kept`. IEEE keeps the contribution list at the end of the Introduction this way; hype inside the list (*novel*, *first*, *state-of-the-art*) is still flagged.
+
 ## The linter
 
 The linter is a set of regular expressions (from `lexicon.toml`) plus structural rules (contribution lists and bullets, roadmap paragraphs, run-in bold headings, colon reveals, rhetorical questions, fragmented sentence runs, "significant" without statistics, em-dash density, "We"-initial sentence ratio against the chosen voice). Code, math, citation commands, URLs and comments are masked before matching. It is deliberately conservative and reports severities rather than rewriting: it exists so that a model (or a person) can verify a draft or rewrite, and so that the tool can be evaluated.

@@ -151,10 +151,14 @@ def rules_markdown(mode: str = "rewrite", examples: bool = True, families=("regi
     return "\n\n".join(out)
 
 
-def review_prompt(text: str, source: str | None = None, mode: str = "rewrite", target: str = "") -> str:
-    """A rubric prompt asking an LLM to score the features that need judgement."""
+def review_prompt(text: str, source: str | None = None, mode: str = "rewrite", target: str = "",
+                  keep: set[str] | frozenset = frozenset()) -> str:
+    """A rubric prompt asking an LLM to score the features that need judgement.
+
+    Features in ``keep`` are conventions the target keeps (for example IEEE contribution lists); they are
+    not scored."""
     cat = catalog()
-    items = [f for f in cat.features.values() if f.judge and f.applies(mode)]
+    items = [f for f in cat.features.values() if f.judge and f.applies(mode) and f.id not in keep]
     rubric = "\n".join(f"- {f.id}: {f.judge}" for f in items)
     src = f"\n\n# Source given to the writer\n\n<source>\n{source}\n</source>" if source else ""
     return f"""You are reviewing a scientific manuscript excerpt for a traditional journal. {target}
@@ -188,7 +192,7 @@ def parse_review(reply: str) -> dict:
 
 
 def scorecard(findings, metrics: dict, review: dict | None = None, mode: str = "rewrite",
-              has_source: bool = True) -> list[dict]:
+              has_source: bool = True, keep: set[str] | frozenset = frozenset()) -> list[dict]:
     """Per-feature status from deterministic findings, metrics and an optional review."""
     cat = catalog()
     per: dict[str, list] = {fid: [] for fid in cat.features}
@@ -213,7 +217,9 @@ def scorecard(findings, metrics: dict, review: dict | None = None, mode: str = "
         if feat.family == "integrity" and not has_source and not fs:
             status = "n/a"
         r = reviewed.get(fid)
-        if r is not None:
+        if fid in keep:
+            status, r = "kept", None
+        elif r is not None:
             if r.get("score") == 0:
                 status = "fail"
             elif r.get("score") == 1 and status in ("pass", "review"):

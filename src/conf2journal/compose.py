@@ -78,6 +78,11 @@ def _profile_block(p: Profile, heading: str) -> str:
         parts.append(p.summary)
     if p.guidance:
         parts.append(p.guidance)
+    if p.keep:
+        lines = ["Conventions of this target that override the general rules above (keep them):"]
+        for k in p.keep:
+            lines.append(f"- [{k['feature']}] {k['note']}")
+        parts.append("\n".join(lines))
     if p.front_matter:
         fm = ["Front-matter elements (write them only when requested; these are the only places where "
               "bullet points are appropriate):"]

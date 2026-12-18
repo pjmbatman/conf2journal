@@ -1,0 +1,398 @@
+[
+  {
+    "id": "cs-ai-intro",
+    "mode": "rewrite",
+    "journal": "ieee",
+    "field": "cs-ai",
+    "before": {
+      "register": {
+        "info": 7,
+        "warning": 5,
+        "error": 0
+      },
+      "quality": {
+        "info": 1,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 3,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 9,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 3,
+            "warning": 0,
+            "error": 0
+          },
+          "quality": {
+            "info": 0,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 9,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": []
+      }
+    ],
+    "seconds": 44.7,
+    "failed_features_before": [
+      "self-evaluation",
+      "emphatic-signposting",
+      "leaderboard-framing",
+      "informal-symbols"
+    ],
+    "failed_features_after": [],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 135,
+      "sentences": 12,
+      "paragraphs": 4,
+      "mean_sentence_length": 11.2,
+      "we_initial_sentence_ratio": 0.0,
+      "we_sentence_share": 0.33,
+      "we_past_share": 0.0,
+      "short_sentence_share": 0.33,
+      "mean_paragraph_words": 30.5,
+      "adjacent_paragraph_overlap": 0.0,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 4.6,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.0,
+      "quantities": 4,
+      "uncertainty_ratio": 0.0
+    },
+    "metrics_after": {
+      "words": 206,
+      "sentences": 15,
+      "paragraphs": 4,
+      "mean_sentence_length": 13.7,
+      "we_initial_sentence_ratio": 0.07,
+      "we_sentence_share": 0.4,
+      "we_past_share": 1.0,
+      "short_sentence_share": 0.27,
+      "mean_paragraph_words": 61.8,
+      "adjacent_paragraph_overlap": 0.38,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 5.8,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.07,
+      "quantities": 3,
+      "uncertainty_ratio": 0.0
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "nomenclature",
+          "score": 1,
+          "evidence": "Training required 2.4-fold less compute",
+          "fix": "State the comparison as a ratio, e.g., 'Training required 1/2.4 of the compute (GPU-hours) of [reference method]'."
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "cross-references",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "slide-formatting",
+          "score": 1,
+          "evidence": "- We developed a distillation method for vision transformers that transfers attention maps",
+          "fix": "Bulleted contributions lists are common in IEEE papers, but consider writing them as a short paragraph because the bullets repeat the preceding paragraph."
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "tense",
+          "score": 1,
+          "evidence": "We released the code and pretrained models",
+          "fix": "Use the present tense for an ongoing release ('The code and pretrained models are available at [URL]')."
+        },
+        {
+          "id": "no-strengthening",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "expository-openers",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "work-as-product",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "repetition",
+          "score": 1,
+          "evidence": "transfers attention maps rather than output logits from the teacher to the student",
+          "fix": "Shorten the first contribution bullet so it does not restate the earlier sentence 'Instead of distilling the teacher's output logits, the method distills its attention maps'."
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      ],
+      "summary": "The revision removes the source's hype, priority claims, informal language and leaderboard framing, and it uses author placeholders instead of unsupported numbers or citations. The remaining problems are minor: the '2.4-fold less' wording, the past tense for the code release, and a contributions list that repeats the paragraph before it."
+    }
+  }
+]

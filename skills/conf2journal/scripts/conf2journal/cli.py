@@ -174,9 +174,11 @@ def _dispatch(args) -> int:
     if args.cmd == "review-prompt":
         from .catalog import review_prompt
         from .compose import target_line
+        from .profiles import target_keep
 
         sys.stdout.write(review_prompt(_read(args.file), _read(args.source) if args.source else None, args.mode,
-                                       target_line(args.journal, args.field, args.voice)) + "\n")
+                                       target_line(args.journal, args.field, args.voice),
+                                       target_keep(args.journal, args.field)) + "\n")
         return 0
 
     if args.cmd == "guide":

@@ -115,3 +115,44 @@ def test_significant_is_strict_in_biomedical_only():
 def test_combined_placeholders_are_masked():
     text = "Prior work in Asian populations is limited [CITATION NEEDED; AUTHOR: verify the claim]."
     assert "undefined-abbreviation" not in rules(text)
+
+
+IEEE_INTRO = """# Title
+
+## Introduction
+
+Vision transformers require large training sets [1]. Distillation reduces this requirement [2].
+
+The main contributions of this paper are as follows:
+
+- We propose a token-level distillation loss for vision transformers.
+- A training schedule that halves the number of epochs.
+- We show an accuracy of 82.9% on ImageNet with 300 epochs.
+"""
+
+
+def test_ieee_keeps_contribution_lists():
+    from conf2journal.catalog import review_prompt
+    from conf2journal.compose import build_prompt
+    from conf2journal.profiles import target_keep
+
+    generic = check(IEEE_INTRO)
+    assert {"contribution-list", "contribution-bullets"} <= {f.rule for f in generic.findings}
+    # every item of the list counts as a contribution bullet, not as a generic main-text bullet
+    assert "main-text-bullets" not in {f.rule for f in generic.findings}
+
+    ieee = check(IEEE_INTRO, journal="ieee", field="cs-ai")
+    found = {f.rule for f in ieee.findings}
+    assert not found & {"contribution-list", "contribution-bullets", "main-text-bullets"}, found
+    status = {r["id"]: r["status"] for r in ieee.scorecard}
+    assert status["contribution-lists"] == "kept"
+
+    assert "contribution-lists" in target_keep("ieee")
+    rubric = review_prompt(IEEE_INTRO, keep=target_keep("ieee"))
+    assert "- contribution-lists:" not in rubric
+    assert "- contribution-lists:" in review_prompt(IEEE_INTRO)
+    prompt = build_prompt("rewrite", journal="ieee", field="cs-ai")
+    assert "[contribution-lists] Keep the authors' contribution list" in prompt
+    # hype inside the kept list is still flagged
+    assert "novel" in {f.rule for f in check(IEEE_INTRO.replace("a token-level", "a novel token-level"),
+                                                journal="ieee").findings}

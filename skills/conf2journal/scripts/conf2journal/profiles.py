@@ -52,8 +52,19 @@ class Profile:
     relax: tuple[str, ...] = ()
     ignore: tuple[str, ...] = ()
     strict: tuple[str, ...] = ()
+    keep: tuple[dict, ...] = ()  # catalogue features this target keeps, overriding the general rule
     sources: tuple[str, ...] = ()
     extra: dict = field(default_factory=dict)
+
+
+def target_keep(journal: str | None = None, field: str | None = None) -> set[str]:
+    """Kept features for a journal/field pair given by name."""
+    return kept_features(get_profile("journal", journal), get_profile("field", field))
+
+
+def kept_features(*profiles: Profile) -> set[str]:
+    """Feature ids that the given profiles keep (the general rule does not apply)."""
+    return {k["feature"] for p in profiles if p is not None for k in p.keep}
 
 
 def _data():
@@ -106,7 +117,7 @@ def _load_profile(kind: str, filename: str) -> Profile:
     defaults = raw.get("defaults", {})
     known = {
         "id", "name", "summary", "guidance", "covers", "aliases", "defaults",
-        "front_matter", "lint", "sources",
+        "front_matter", "lint", "sources", "keep",
     }
     return Profile(
         id=raw["id"],
@@ -122,6 +133,7 @@ def _load_profile(kind: str, filename: str) -> Profile:
         relax=tuple(lint.get("relax", ())),
         ignore=tuple(lint.get("ignore", ())),
         strict=tuple(lint.get("strict", ())),
+        keep=tuple(raw.get("keep", ())),
         sources=tuple(raw.get("sources", ())),
         extra={k: v for k, v in raw.items() if k not in known},
     )

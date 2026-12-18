@@ -12,7 +12,7 @@ import re
 from dataclasses import asdict, dataclass
 
 from .doc import Document, excerpt, line_col, parse
-from .profiles import SEVERITIES, Profile, Term, get_profile, lexicon, resolve_settings
+from .profiles import SEVERITIES, Profile, Term, get_profile, kept_features, lexicon, resolve_settings
 
 # Structural rules implemented in code: id -> (default severity, category).
 STRUCTURAL_RULES: dict[str, tuple[str, str]] = {
@@ -106,6 +106,11 @@ class Adjuster:
     def __init__(self, journal: Profile, field: Profile, min_severity: str = "info") -> None:
         self.relax = set(journal.relax) | set(field.relax)
         self.ignore = set(journal.ignore) | set(field.ignore)
+        kept = kept_features(journal, field)
+        if kept:
+            from .catalog import catalog  # local import: catalog imports nothing from lint
+            for fid in kept:
+                self.ignore |= set(catalog().features[fid].lint_ids)
         self.strict = set(journal.strict) | set(field.strict)
         self.min_severity = min_severity
 
@@ -271,9 +276,24 @@ class Linter:
         )
         run_in = re.compile(r"^\s*(\*\*[^*\n]{2,80}?\*\*|__[^_\n]{2,80}?__|\\textbf\{[^}]{2,80}\}|\\paragraph\{[^}]{2,80}\}|\*[^*\n]{2,60}?\*)\s*[.:]?\s+\S")
 
+        # A list run belongs to a contribution list if one of its items is a contribution statement or the
+        # paragraph before it announces the contributions.
+        contrib_runs: set[int] = set()
+        run: list = []
+        prev_par = None
+        for b in doc.blocks + [None]:
+            if b is not None and b.kind == "item":
+                run.append(b)
+                continue
+            if run and (any(contrib_item.match(x.text) for x in run)
+                        or (prev_par is not None and contrib_intro.search(doc.masked[prev_par.start:prev_par.end]))):
+                contrib_runs |= {id(x) for x in run}
+            run = []
+            if b is not None and b.kind == "paragraph":
+                prev_par = b
         for b in doc.blocks:
             if b.kind == "item" and not ALLOWED_LIST_SECTION.search(b.section):
-                if contrib_item.match(b.text):
+                if id(b) in contrib_runs:
                     col.add("contribution-bullets", "structure", "error", b.start, b.end,
                             "Bulleted contribution statement. Journals expect the aim and principal findings in "
                             "continuous prose at the end of the Introduction.",

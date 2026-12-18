@@ -24,7 +24,7 @@ You will receive text that was written in the register of a machine-learning con
 Procedure
 1. Read the whole text first and identify its claims, data, citations, cross-references and technical terms. These are fixed.
 2. Identify the conference-register features: author- or method-centered subjects, emphatic adverbs, promotional verbs and adjectives, metaphors and coined names, fragments and colon reveals, bulleted contributions, bold run-in headings, unqualified claims, "significant" without statistics.
-3. Rewrite sentence by sentence and paragraph by paragraph. Merge fragmented sentences into sentences with explicit causal and conditional links; restore the funnel structure of an Introduction if the section is an Introduction; convert contribution lists into a closing paragraph of continuous prose.
+3. Rewrite sentence by sentence and paragraph by paragraph. Merge fragmented sentences into sentences with explicit causal and conditional links; restore the funnel structure of an Introduction if the section is an Introduction; convert contribution lists into a closing paragraph of continuous prose, unless the target-specific conventions keep them.
 4. Calibrate verbs to evidence (demonstrate, indicate, suggest, may). Where a claim exceeds the evidence in the text, weaken it rather than leave it; never strengthen a claim.
 5. Insert placeholders ([CITATION NEEDED], [AUTHOR: ...]) where the journal register requires information that the source does not provide. Do not fill them in.
 6. Check the result against the integrity constraints: every number, unit, citation marker and cross-reference in the input must appear unchanged in the output, and no new ones may appear.
@@ -171,7 +171,7 @@ Conference papers follow a problem-solution pitch with contribution lists, roadm
 
 - **Enumerated contribution lists** [contribution-lists]: Convert contribution lists into one closing paragraph of continuous prose stating the aim, the approach and the principal finding.
   Avoid: 'Our contributions are as follows:' followed by bullets beginning 'We propose', 'We demonstrate'.
-  Varies: CS journals (cs-ai, IEEE, ACM) and many engineering journals accept a factual contribution summary.
+  Varies: IEEE keeps the contribution list (profile override: the list is kept and only its wording is made factual). CS journals (cs-ai, ACM) and many engineering journals accept a factual contribution summary.
   Example: "Our contributions are: (1) we propose X; (2) we demonstrate Y." -> "Here, we report X and show that it Y under Z conditions."
 
 - **Paper roadmap** [roadmap]: Delete paper-roadmap paragraphs unless the field profile allows them.
@@ -439,8 +439,11 @@ Engineering and computing. IEEE asks authors to show what is new in the abstract
 - Abstract: a single self-contained paragraph of 150 to 250 words without abbreviations, footnotes, references or equations. It should state what is new in the work, by describing the difference from previous work rather than by the adjective "novel".
 - Index Terms: required, in alphabetical order, formatted as "Index Terms—..."; three to five keywords.
 - Titles avoid "new" and "novel".
-- The introduction should show what is new in the work; a short contribution summary and a paper outline are common, but keep each statement factual and verifiable.
+- The introduction should show what is new in the work; a contribution list at the end of the Introduction is standard and is kept (see the override below), and a paper outline is common. Keep each statement factual and verifiable.
 - Follow the IEEE Editorial Style Manual for units, equations and references.
+
+Conventions of this target that override the general rules above (keep them):
+- [contribution-lists] Keep the authors' contribution list at the end of the Introduction, in the form the source uses (bulleted or numbered items, or an enumerated paragraph). Do not merge it into prose. Make each item factual and verifiable: state what was done or shown and where, without 'novel', 'first', 'state-of-the-art' or evaluative adjectives, and keep every item that has evidence in the paper.
 
 Front-matter elements (write them only when requested; these are the only places where bullet points are appropriate):
 - Abstract (150-250 words, one paragraph): no abbreviations, references, footnotes or equations
