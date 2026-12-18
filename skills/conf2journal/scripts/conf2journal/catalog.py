@@ -261,7 +261,8 @@ def features_markdown() -> str:
                 if f.variation:
                     out.append(f"- Varies by target: {f.variation}")
                 if f.evidence:
-                    out.append(f"- Evidence: {f.evidence}")
+                    ev = f.evidence[len("Corpus: "):] if f.evidence.startswith("Corpus: ") else f.evidence
+                    out.append(f"- Corpus evidence: {ev}")
                 for a, b in f.examples:
                     out.append(f"- Example: “{a}” → “{b}”")
                 if f.checks:

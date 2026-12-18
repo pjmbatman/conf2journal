@@ -114,7 +114,7 @@ Conference papers argue for acceptance in a competitive review and sell the work
 - Conference: Inferences are stated as facts (clearly, obviously, prove, shows that X causes Y) and speculation is presented as finding.
 - Journal: Verb strength follows evidence: demonstrate or show for direct evidence, indicate or suggest for inference, may or could for hypotheses; interpretation is separated from observation.
 - Rule: Match each verb to the evidence: demonstrate/show only for direct, reproducible evidence; indicate/suggest for inference; may/could/is attributed to for proposed explanations. Remove certainty markers such as clearly and obviously. Never strengthen a claim.
-- Evidence: Corpus: journals hedge more with suggest (8.7 vs 4.2 per 10,000 words in the full table), could and 'consistent with' (3.2 vs 0.9); 'may' and 'possibly' do not differ.
+- Corpus evidence: journals hedge more with suggest (8.7 vs 4.2 per 10,000 words in the full table), could and 'consistent with' (3.2 vs 0.9); 'may' and 'possibly' do not differ.
 - Example: “This clearly proves that fluorine drives the stabilization.” → “These results suggest that the fluorine-rich interphase contributes to the improved stability.”
 - Checks: `lint:clearly`, `lint:prove`, `lint:causal-language`
 - Review question: Are any claims stated with more certainty than the described evidence supports (e.g., 'proves', 'clearly', causal verbs for correlations)?
@@ -126,7 +126,7 @@ Conference papers argue for acceptance in a competitive review and sell the work
 - Journal: Comparisons are reported as differences between stated quantities under stated conditions, with uncertainty.
 - Rule: Replace winning language with the compared quantities, the reference method or material (cited), the conditions and the uncertainty.
 - Varies by target: CS journals (cs-ai, IEEE, ACM) accept 'baseline' and 'state of the art' as technical terms but not 'SOTA' or 'beats'.
-- Evidence: Corpus: outperform 5.3 vs 0.3 per 10,000 words (75% vs 10% of papers); state-of-the-art 3.8 vs 0.3.
+- Corpus evidence: outperform 5.3 vs 0.3 per 10,000 words (75% vs 10% of papers); state-of-the-art 3.8 vs 0.3.
 - Example: “Our model beats all baselines by a large margin, achieving SOTA.” → “The model gave a mean absolute error of 0.21 ± 0.01 eV, compared with 0.34 ± 0.02 eV for the best previously reported model [15] on the same test set.”
 - Checks: `lint:sota`, `lint:state-of-the-art`, `lint:outperform`
 - Review question: Are comparisons framed as winning (beats, SOTA, by a large margin) instead of quantified differences with conditions?
@@ -159,7 +159,7 @@ Conference papers argue for acceptance in a competitive review and sell the work
 - Journal: The article reports a study: 'In this study ...', 'the present work', and names the object by what it is (the Ni–Fe catalyst, the fluorinated electrolyte, the classifier); 'propose' is kept for hypotheses and mechanisms ('we propose that ...').
 - Rule: Refer to the work as 'this study' or 'the present work', not 'this paper'; name the method or material by what it is instead of 'our method' or 'the proposed approach'; use 'propose' for hypotheses and mechanisms, and 'developed', 'designed' or 'prepared' for methods and materials.
 - Varies by target: CS and AI journals use 'our method' and 'we propose' more than other journals (still about one fifth of the conference rate).
-- Evidence: Corpus: 'our method/approach/framework/model' 18.0 vs 0.95 per 10,000 words (92% vs 26% of papers, AUC 0.93); 'this/our paper' 3.8 vs 0.33; 'this study' 0.79 vs 4.6; 'propose' 19.6 vs 3.2.
+- Corpus evidence: 'our method/approach/framework/model' 18.0 vs 0.95 per 10,000 words (92% vs 26% of papers, AUC 0.93); 'this/our paper' 3.8 vs 0.33; 'this study' 0.79 vs 4.6; 'propose' 19.6 vs 3.2.
 - Example: “In this paper, we propose a novel framework. Our method outperforms the baselines.” → “In this study, a graph-based classifier was developed for ... The classifier reached an F1 score of 0.83, compared with 0.79 for ...”
 - Example: “We propose a new electrolyte additive.” → “A fluorinated electrolyte additive was prepared and examined ...”
 - Checks: `lint:self-reference`
@@ -175,7 +175,7 @@ Conference prose centres the authors and their method as actors; journal prose c
 - Conference: Most sentences begin with 'We' or 'Our method', and observations are reported as the authors' achievements (we achieve, we obtain, we observe a 2x gain).
 - Journal: Phenomena, materials, samples and results are the subjects of observations; 'we' is used for the authors' actions and decisions where the journal's voice allows.
 - Rule: Make the phenomenon, material, sample or result the grammatical subject of observations ('The conductivity increased ...', 'Figure 2 shows ...'). Keep 'we' for the authors' actions and decisions if the voice setting allows it, but in no more than about one sentence in seven, and do not begin consecutive sentences with 'We'.
-- Evidence: Corpus (63 ML conference vs 74 journal papers): we/our/us 245 vs 74 per 10,000 words; sentences containing 'we' 35% vs 13%; 'We'-initial sentences 12% vs 4.7%. But 95% of journal articles use 'we': cap it, do not ban it.
+- Corpus evidence: Corpus (63 ML conference vs 74 journal papers): we/our/us 245 vs 74 per 10,000 words; sentences containing 'we' 35% vs 13%; 'We'-initial sentences 12% vs 4.7%. But 95% of journal articles use 'we': cap it, do not ban it.
 - Example: “We achieve a 2x increase in conductivity, and we observe that annealing is key.” → “The conductivity doubled after annealing at 400 °C, which indicates that the annealing step is required for ...”
 - Checks: `lint:we-subject-density`, `metric:we_initial_sentence_ratio`, `metric:we_sentence_share`
 - Review question: Are observations and results reported with the authors as subject ('we achieve', 'we obtain') where the phenomenon or result could be the subject?
@@ -206,7 +206,7 @@ Conference prose centres the authors and their method as actors; journal prose c
 - Conference: Active first person throughout, regardless of section or venue.
 - Journal: Voice follows the journal: active with 'we' (Nature Portfolio, ACS, IEEE, ACM), balanced (passive in Methods), or impersonal (Wiley Advanced abstracts). The passive is not a goal in itself.
 - Rule: Apply the voice setting given in the Target section. In every setting, prefer the active voice when the passive would hide who or what caused an effect.
-- Evidence: Corpus: sentences with a passive 21% (conference) vs 49% (journal); every journal family was at or above 31% (JAMA lowest, Nature 55%), so the passive is normal in journals even where 'we' is encouraged.
+- Corpus evidence: sentences with a passive 21% (conference) vs 49% (journal); every journal family was at or above 31% (JAMA lowest, Nature 55%), so the passive is normal in journals even where 'we' is encouraged.
 - Example: “(impersonal target) We synthesized the films by spin-coating.” → “The films were deposited by spin-coating.”
 - Checks: `lint:we-subject-density`
 - Review question: Does the voice match the target setting (active, balanced or impersonal) without gratuitous or agent-hiding passives?
@@ -221,7 +221,7 @@ Conference prose compresses reasoning into short, punchy sentences and dramatic 
 - Conference: Reasoning is compressed into runs of very short sentences or fragments: 'Dendrites form. Cells fail. We fix this.'
 - Journal: Related statements are combined in complete sentences that state the relation between them.
 - Rule: Combine runs of short sentences into complete sentences that state how the statements are related (because, which, whereas, although). Aim for a mean of roughly 22-28 words per sentence, keep sentences under 10 words rare, and develop each paragraph over several sentences.
-- Evidence: Corpus: mean sentence length 21 vs 26 words; sentences under 10 words 10% vs 4%; paragraphs 93 vs 144 words (4.4 vs 5.5 sentences).
+- Corpus evidence: mean sentence length 21 vs 26 words; sentences under 10 words 10% vs 4%; paragraphs 93 vs 144 words (4.4 vs 5.5 sentences).
 - Example: “Dendrites form. Cells short. Cells fail.” → “Dendrites that form during plating can penetrate the separator and short-circuit the cell, which leads to failure.”
 - Checks: `lint:fragmented-sentences`, `metric:mean_sentence_length`, `metric:short_sentence_share`, `metric:mean_paragraph_words`
 - Review question: Are there runs of short, punchy sentences or fragments where the logical relation is left implicit?
@@ -242,7 +242,7 @@ Conference prose compresses reasoning into short, punchy sentences and dramatic 
 - Conference: Colon reveals ('The answer: ...'), em-dash asides, rhetorical questions, exclamation marks, 'there's a catch'.
 - Journal: Punctuation serves syntax; research questions are stated declaratively; asides are rare and use parentheses or clauses.
 - Rule: Replace colon reveals, rhetorical questions and suspense phrases with declarative sentences; replace em-dash asides with commas, parentheses or a subordinate clause; remove exclamation marks.
-- Evidence: Corpus: rhetorical questions in 48% vs 10% of papers; em dashes do not differ (4.0 vs 2.7 per 10,000 words).
+- Corpus evidence: rhetorical questions in 48% vs 10% of papers; em dashes do not differ (4.0 vs 2.7 per 10,000 words).
 - Example: “Why does this work? The answer: fluorine.” → “The improvement is attributed to the fluorine-rich interphase, as discussed below.”
 - Checks: `lint:colon-reveal`, `lint:em-dash`, `lint:em-dash-density`, `lint:rhetorical-question`, `lint:exclamation`, `lint:catch`
 - Review question: Does the text use colon reveals, rhetorical questions, em-dash asides or exclamation for effect?
@@ -265,7 +265,7 @@ Performance doubles.” → “Doubling of the specific capacity (from 150 to 31
 - Conference: (Risk created by rewriting, not by conference style.) Stacked nominalizations, 'It was found that' chains, agentless passives and needless length.
 - Journal: Good journal prose is direct: verbs carry the action, sentences are as long as the reasoning requires, and the passive is used where the agent is irrelevant.
 - Rule: Do not over-correct: avoid stacked nominalizations ('the optimization of the improvement of'), repeated 'It was found/observed that', and passives that hide relevant agents. Prefer a strong verb to a noun phrase.
-- Evidence: Corpus features that do NOT differ between the registers and should not be 'corrected': em dashes, sentence-initial This/These (even with a bare verb), However, Thus, may, possibly, 'Here, we', 'to our knowledge', and the share of paragraphs with a citation (44% in both).
+- Corpus evidence: Corpus features that do NOT differ between the registers and should not be 'corrected': em dashes, sentence-initial This/These (even with a bare verb), However, Thus, may, possibly, 'Here, we', 'to our knowledge', and the share of paragraphs with a citation (44% in both).
 - Example: “(over-corrected) It was found that an improvement of the stabilization of the interphase was obtained.” → “The interphase became more stable.”
 - Checks: `lint:nominal-chain`, `lint:it-was-found`
 - Review question: Has the text become stilted (stacked nominalizations, repeated 'it was found that', agent-hiding passives)?
@@ -281,7 +281,7 @@ Conference prose uses dynamic business verbs, metaphors, coined names and commun
 - Journal: Plain verbs: use, employ, enable, increase, address, show.
 - Rule: Replace dynamic or business verbs with plain verbs that state what was done (use, employ, enable, increase, address, show).
 - Varies by target: 'Harness' or 'harvest' solar or thermal energy is accepted in energy science.
-- Evidence: Corpus: leverage 7.1 vs 0.2 per 10,000 words; utilize 4.8 vs 1.8; showcase, underscore, unlock and harness almost confined to conference papers.
+- Corpus evidence: leverage 7.1 vs 0.2 per 10,000 words; utilize 4.8 vs 1.8; showcase, underscore, unlock and harness almost confined to conference papers.
 - Example: “We leverage in situ fluorination to unlock stable cycling.” → “In situ fluorination was used to obtain stable cycling.”
 - Checks: `lint:promotional-verb`
 - Review question: Are dynamic or business verbs (leverage, unlock, boost, empower, tackle) used instead of plain verbs?
@@ -334,7 +334,7 @@ Conference prose uses dynamic business verbs, metaphors, coined names and commun
 - Conference: delve, showcase, underscore, intricate, pivotal, meticulous, realm, tapestry, a testament to, plays a crucial role.
 - Journal: Plain, specific vocabulary.
 - Rule: Avoid vocabulary that is strongly over-represented in LLM-generated scientific text; use the plain, specific word.
-- Evidence: Corpus: delve, showcase, underscore, navigate and landscape occur in 6-21% of 2023-2025 conference papers and almost never in journal articles.
+- Corpus evidence: delve, showcase, underscore, navigate and landscape occur in 6-21% of 2023-2025 conference papers and almost never in journal articles.
 - Example: “We delve into the intricate interplay, which underscores the pivotal role of fluorine.” → “We examined how the fluorine content affects the interphase composition.”
 - Checks: `lint:llm-boilerplate`
 - Review question: Does the text contain vocabulary typical of LLM output (delve, showcase, underscore, intricate, pivotal, realm)?
@@ -359,7 +359,7 @@ Conference papers follow a problem-solution pitch with contribution lists, roadm
 - Conference: The introduction opens with the paper's own claim or a dramatic problem statement, then lists failures of others and the paper's fixes.
 - Journal: The introduction moves from the broad, referenced context to the specific problem, what is known, what remains unresolved, and finally the aim and approach of this study.
 - Rule: Structure an Introduction as a funnel: broad referenced context, specific problem, what is known, the unresolved question, then the aim, approach and (where the journal expects it) principal finding. Do not open with 'In this paper' or the authors' claim.
-- Evidence: Corpus: contribution statement in 54% of conference vs 7% of journal introductions; a final 'Here, we ...' paragraph in 40% of journal introductions vs 10%; both registers open broadly.
+- Corpus evidence: contribution statement in 54% of conference vs 7% of journal introductions; a final 'Here, we ...' paragraph in 40% of journal introductions vs 10%; both registers open broadly.
 - Example: “In this paper, we propose a new additive that solves the dendrite problem.” → “Lithium-metal anodes could substantially increase the energy density of rechargeable batteries [1, 2]. ...”
 - Checks: `lint:pitch-opening`
 - Review question: Does the introduction move from broad referenced context to a specific gap and then to the aim of this study, rather than opening with the paper's own claim?
@@ -371,7 +371,7 @@ Conference papers follow a problem-solution pitch with contribution lists, roadm
 - Journal: The final paragraph of the introduction states the aim, approach and principal finding in continuous prose.
 - Rule: Convert contribution lists into one closing paragraph of continuous prose stating the aim, the approach and the principal finding.
 - Varies by target: CS journals (cs-ai, IEEE, ACM) and many engineering journals accept a factual contribution summary.
-- Evidence: Corpus: an introduction with a contribution statement and a list in 35% of conference papers and none of the journal articles.
+- Corpus evidence: an introduction with a contribution statement and a list in 35% of conference papers and none of the journal articles.
 - Example: “Our contributions are: (1) we propose X; (2) we demonstrate Y.” → “Here, we report X and show that it Y under Z conditions.”
 - Checks: `lint:contribution-list`, `lint:contribution-bullets`
 - Review question: Are contributions enumerated as a list rather than stated in prose (where the target does not accept lists)?
@@ -383,7 +383,7 @@ Conference papers follow a problem-solution pitch with contribution lists, roadm
 - Journal: Omitted; the conventional section structure makes it unnecessary.
 - Rule: Delete paper-roadmap paragraphs unless the field profile allows them.
 - Varies by target: Common and acceptable in engineering and CS journals.
-- Evidence: Corpus: roadmap paragraph in 13% of conference vs 3% of journal introductions.
+- Corpus evidence: roadmap paragraph in 13% of conference vs 3% of journal introductions.
 - Example: “The rest of this paper is organized as follows.” → “(deleted)”
 - Checks: `lint:roadmap`
 
@@ -394,7 +394,7 @@ Conference papers follow a problem-solution pitch with contribution lists, roadm
 - Journal: Pointers to figures, tables and the Supplementary Information ('Fig. 2b', 'Supplementary Fig. S3', 'Supplementary Note 2'); sections are unnumbered and referred to by name, if at all ('see Methods'); no footnotes in the main text.
 - Rule: Point to figures, tables and Supplementary Information rather than to numbered sections and appendices; refer to sections by name ('see Methods') or not at all. Keep the source's figure and table numbers unchanged, and mark a needed supplementary pointer with an [AUTHOR: ...] placeholder rather than inventing its number.
 - Varies by target: IEEE, ACM and physics journals number sections and use appendices; PNAS uses 'SI Appendix'; PLOS uses 'S1 Appendix'.
-- Evidence: Corpus: 'Appendix' 15.7 vs 0.06 per 10,000 words (84% vs 3% of papers); 'Section N' 8.0 vs 0.4; 'Supplementary' 0.9 vs 18.2; figure call-outs 22 vs 62; footnotes in 62% vs 10% of papers.
+- Corpus evidence: 'Appendix' 15.7 vs 0.06 per 10,000 words (84% vs 3% of papers); 'Section N' 8.0 vs 0.4; 'Supplementary' 0.9 vs 18.2; figure call-outs 22 vs 62; footnotes in 62% vs 10% of papers.
 - Example: “Details are given in Appendix C, and Section 4 discusses the ablations.” → “Synthesis details are given in the Supplementary Information [AUTHOR: confirm Supplementary Note number], and the control experiments are described below.”
 - Checks: `lint:cross-reference`
 - Review question: Does the text point to numbered sections or appendices where the target journal uses figures and Supplementary Information?
@@ -405,7 +405,7 @@ Conference papers follow a problem-solution pitch with contribution lists, roadm
 - Conference: Bold run-in labels ('**Key insight.**'), bullet lists in the main text, teaser figures captioned 'Overview of our approach'.
 - Journal: Continuous prose under conventional headings; bullets only in fields the journal defines (Highlights, Key points); captions describe what the figure shows.
 - Rule: Remove bold or italic run-in labels and convert main-text bullets to prose; write figure captions that describe what is shown, not 'Overview of our approach'.
-- Evidence: Corpus: paragraphs opening with a bold lead-in 16 vs 0.08 per 100 paragraphs (71% vs 3% of papers); run-in headings in 48% vs 0% of papers; list-item paragraphs 6.8% vs 1.7%.
+- Corpus evidence: paragraphs opening with a bold lead-in 16 vs 0.08 per 100 paragraphs (71% vs 3% of papers); run-in headings in 48% vs 0% of papers; list-item paragraphs 6.8% vs 1.7%.
 - Example: “**Why it works.** Fluorine is key.” → “The improvement is attributed to the fluorine content of the interphase.”
 - Checks: `lint:run-in-heading`, `lint:main-text-bullets`, `lint:teaser-caption`
 - Review question: Does the text use slide-like formatting (run-in bold labels, bullets in main text, 'overview of our approach' captions)?
@@ -452,7 +452,7 @@ Conference papers use a fixed ML architecture (Introduction, Related Work, Metho
 - Journal: The architecture of the target journal: for example Introduction, Results, Discussion, Methods (Nature, Cell Press); Introduction, Experimental, Results and discussion, Conclusions (Elsevier, RSC, ACS); IMRaD with structured abstract (clinical).
 - Rule: Use the section architecture of the target journal profile. Rename or merge conference sections: Method/Our Approach -> Methods or Experimental section (or Theory/Model); Experiments/Evaluation -> Results (and Discussion); Ablations -> control experiments within Results; Related Work -> Introduction and Discussion.
 - Varies by target: CS and engineering journals keep Method, Experiments and Related Work sections.
-- Evidence: Corpus: a top-level Related Work section in 73% of conference papers and 0% of journal articles; Experiments 75% vs 3%; the commonest journal order was Introduction, Results, Discussion, Methods.
+- Corpus evidence: a top-level Related Work section in 73% of conference papers and 0% of journal articles; Experiments 75% vs 3%; the commonest journal order was Introduction, Results, Discussion, Methods.
 - Example: “## 4 Experiments
 ## 5 Ablation Study” → “## Results and discussion”
 - Checks: `lint:conference-section-name`, `lint:related-work-section`
@@ -465,7 +465,7 @@ Conference papers use a fixed ML architecture (Introduction, Related Work, Metho
 - Journal: Conventional main-section names; subsection headings that are descriptive noun phrases ('Synthesis and structural characterization') or, in journals that use them, plain declarative statements of the finding ('The interphase is enriched in LiF').
 - Rule: Use conventional names for main sections and descriptive subsection headings in sentence case, in the form preferred by the target journal (noun phrases, or plain declarative findings where the journal uses them). No questions, puns, colons, exclamations, Title Case or catchy phrases in headings.
 - Varies by target: Cell Press and many life-science journals use full-sentence declarative result headings; Nature limits subheadings to about 40 characters; IEEE and Elsevier number their sections.
-- Evidence: Corpus: Title Case in 69% of conference headings vs 17% of journal headings; question headings in 10% vs 1% of papers; declarative finding headings in 93% of life-science articles but 0% of energy and materials articles.
+- Corpus evidence: Title Case in 69% of conference headings vs 17% of journal headings; question headings in 10% vs 1% of papers; declarative finding headings in 93% of life-science articles but 0% of energy and materials articles.
 - Example: “### Why does fluorination help?” → “### Origin of the improved cycling stability”
 - Example: “### Putting it all together: full cells” → “### Performance of full cells with LiNi0.8Mn0.1Co0.1O2 cathodes”
 - Checks: `lint:heading-question`, `lint:heading-rhetorical`, `lint:heading-title-case`
@@ -492,7 +492,7 @@ Conference and LLM prose relies on rhetorical templates (not X but Y, not only .
 - Conference: find out, figure out, come up with, look into, look at, get, go up, end up, turn out, deal with, speed up.
 - Journal: Single, precise verbs: determine, identify, develop, investigate, examine, obtain, increase, eventually, prove to be, address, accelerate.
 - Rule: Replace informal phrasal verbs with a single precise verb (find out -> determine; come up with -> develop; look into -> investigate; get -> obtain or become; go up -> increase; build on -> extend). Keep the formal multi-word verbs that are standard in journals (carry out, account for, give rise to, take into account, result in, rule out).
-- Evidence: Corpus: idiomatic phrasal verbs are rare in both registers (5.9 vs 2.8 per 10,000 words); 'find out', 'figure out' and 'come up with' never occurred in the journal corpus. Journals favour formal multi-word verbs: carried out 2.2 vs 0.4 (49% vs 10% of papers); determine 7.4 vs 2.6; examine 4.4 vs 1.4.
+- Corpus evidence: idiomatic phrasal verbs are rare in both registers (5.9 vs 2.8 per 10,000 words); 'find out', 'figure out' and 'come up with' never occurred in the journal corpus. Journals favour formal multi-word verbs: carried out 2.2 vs 0.4 (49% vs 10% of papers); determine 7.4 vs 2.6; examine 4.4 vs 1.4.
 - Example: “We wanted to find out why the capacity goes down, so we looked into the interphase.” → “To determine the cause of the capacity decrease, the interphase was examined by XPS.”
 - Checks: `lint:phrasal-verb`
 - Review question: Are informal phrasal verbs used where a single precise verb is standard?
@@ -503,7 +503,7 @@ Conference and LLM prose relies on rhetorical templates (not X but Y, not only .
 - Conference: Antithesis and amplification templates: 'not X, but Y', 'It's not just X — it's Y', 'not only ... but also', 'goes beyond', 'more than just', 'The key idea is', 'This is where X comes in', 'To this end', 'Intuitively'.
 - Journal: The claim is stated directly with its basis; contrast is used only when an alternative is actually under discussion, and then plainly ('rather than', 'whereas').
 - Rule: Do not use contrast or amplification templates for effect. State the positive claim directly with its evidence; use 'whereas' or 'rather than' only for a real comparison, and at most once or twice in a manuscript; prefer 'both X and Y' to 'not only X but also Y'; delete presentation formulae such as 'The key idea is', 'To this end', 'Intuitively'.
-- Evidence: Corpus: 'not X but Y', 'not only ... but also', 'not just' and 'X, not Y' are rare in both human registers (under 2 per 10,000 words, no difference); their accumulation is an LLM habit, so the rule caps frequency instead of banning the construction.
+- Corpus evidence: 'not X but Y', 'not only ... but also', 'not just' and 'X, not Y' are rare in both human registers (under 2 per 10,000 words, no difference); their accumulation is an LLM habit, so the rule caps frequency instead of banning the construction.
 - Example: “The gain is not from the coating, but from the interphase.” → “The improvement was attributed to the interphase rather than to the coating, because cells with the coating alone showed no improvement (Figure S4).”
 - Example: “Our additive not only stabilizes the anode but also improves rate capability.” → “The additive stabilized the anode and improved the rate capability.”
 - Checks: `lint:rhetorical-template`, `lint:contrast-template-density`
@@ -525,7 +525,7 @@ Conference and LLM prose relies on rhetorical templates (not X but Y, not only .
 - Journal: Declarative definitions in Methods ('where k is the rate constant'), and the detail stated directly without an announcing adverb.
 - Rule: Introduce variables and assumptions declaratively ('where x is ...', 'It is assumed that ...') instead of 'Let/Consider/Recall/Suppose'; delete 'Specifically,' and 'Note that' as openers and state the detail directly.
 - Varies by target: Mathematical derivations in physics and theory papers legitimately use 'Consider' and 'Let'.
-- Evidence: Corpus: sentence-initial Let/Consider/Recall/Suppose 7.3 vs 0.1 per 10,000 words (65% vs 4% of papers); 'specifically' 7.1 vs 1.3; 'Note that' 6.3 vs 2.3.
+- Corpus evidence: sentence-initial Let/Consider/Recall/Suppose 7.3 vs 0.1 per 10,000 words (65% vs 4% of papers); 'specifically' 7.1 vs 1.3; 'Note that' 6.3 vs 2.3.
 - Example: “Let c denote the concentration. Specifically, we vary c from 0.1 to 1 M.” → “The concentration, c, was varied from 0.1 to 1 M.”
 - Checks: `lint:expository`
 - Review question: Are lecture-style openers (Let, Consider, Recall, Specifically, Note that) used habitually?
@@ -541,7 +541,7 @@ Conference prose borrows notation from slides and code (~10, 2x, arrows, &, w.r.
 - Journal: Words in running text: approximately 10, twofold, leads to, and, with, with respect to, versus; symbols only in equations, tables and reaction schemes.
 - Rule: In running text write n-fold or 'by a factor of n' for comparisons, and 'leads to', 'and', 'with', 'with respect to' and 'versus' instead of arrows and shorthand. Keep the symbols journals use: en dashes for ranges (20–40 °C), % and SI units, ± for uncertainties, × for dimensions, magnification and scientific notation, and ~ or ca. for approximate values where the target journal accepts them.
 - Varies by target: 'ca.' is common in chemistry journals; reaction arrows are standard in chemical equations.
-- Evidence: Corpus: journals use more symbols than conference papers, not fewer: en-dash ranges 13 vs 0.2, % 37 vs 11, ~ before numbers 5.6 vs 0.2, ± 3.9 vs 0.3 per 10,000 words. What marks conference prose is shorthand (w.r.t. 0.64 vs 0, & 1.4 vs 0.35) and × used for comparisons.
+- Corpus evidence: journals use more symbols than conference papers, not fewer: en-dash ranges 13 vs 0.2, % 37 vs 11, ~ before numbers 5.6 vs 0.2, ± 3.9 vs 0.3 per 10,000 words. What marks conference prose is shorthand (w.r.t. 0.64 vs 0, & 1.4 vs 0.35) and × used for comparisons.
 - Example: “Fluorination gives ~2x higher CE w/ 3 mA cm−2 → stable cycling.” → “Fluorination approximately doubled the Coulombic efficiency at 3 mA cm−2 and resulted in stable cycling.”
 - Checks: `lint:tilde-approx`, `lint:times-x`, `lint:arrow-symbol`, `lint:ampersand`
 - Review question: Are slide or code symbols (~, 2x, arrows, &, w.r.t.) used in running text?
@@ -552,7 +552,7 @@ Conference prose borrows notation from slides and code (~10, 2x, arrows, &, w.r.
 - Conference: e.g., i.e. and etc. used in running sentences to compress explanations.
 - Journal: 'for example', 'that is', 'such as' in running text; e.g. and i.e. acceptable inside parentheses; lists completed instead of 'etc.'.
 - Rule: Use e.g. and i.e. only inside parentheses; in running text write 'for example' or 'that is'; replace 'etc.' with a complete list or 'and others'.
-- Evidence: Corpus: e.g. 9.2 vs 2.3 and i.e. 11.5 vs 3.4 per 10,000 words.
+- Corpus evidence: e.g. 9.2 vs 2.3 and i.e. 11.5 vs 3.4 per 10,000 words.
 - Example: “Several salts, e.g., LiFSI, LiTFSI etc., were tested.” → “Several salts (LiFSI, LiTFSI and LiPF6) were tested.”
 - Checks: `lint:latin-in-prose`
 
@@ -562,7 +562,7 @@ Conference prose borrows notation from slides and code (~10, 2x, arrows, &, w.r.
 - Conference: Bold or italic words for emphasis inside sentences, ALL-CAPS words, sentences that start with a numeral, units without spaces (25°C, 10mA).
 - Journal: No typographic emphasis; italics only for symbols, species, genes and defined terms; sentences do not start with numerals; SI spacing between value and unit.
 - Rule: Remove bold or capitalized emphasis inside sentences; do not start sentences with numerals; put a space between a number and its unit (25 °C, 10 mA cm−2; no space before %).
-- Evidence: Corpus: bold spans in running prose 32 vs 16 per 10,000 words; in journals bold is almost only for compound numbers (ACS, RSC, Wiley) and panel labels.
+- Corpus evidence: bold spans in running prose 32 vs 16 per 10,000 words; in journals bold is almost only for compound numbers (ACS, RSC, Wiley) and panel labels.
 - Example: “This is **critical**. 128 cells were cycled at 25°C.” → “A total of 128 cells were cycled at 25 °C.”
 - Checks: `lint:inline-emphasis`, `lint:numeral-start`, `lint:unit-spacing`
 
@@ -576,7 +576,7 @@ Conference papers report headline numbers; journal articles report quantities wi
 - Conference: 'significantly improves' used as an intensifier.
 - Journal: 'significant' only with a statistical test; otherwise 'substantial', 'marked', or the value.
 - Rule: Use 'significant(ly)' only for statistical significance with the test and P value or confidence interval; otherwise give the magnitude or use substantial, marked or appreciable.
-- Evidence: Corpus: 'significant' attached to a statistical test 2.9 vs 0.3 per 10,000 words; the overall rate of 'significant' does not differ.
+- Corpus evidence: 'significant' attached to a statistical test 2.9 vs 0.3 per 10,000 words; the overall rate of 'significant' does not differ.
 - Example: “The coating significantly improves retention.” → “The coating increased the capacity retention after 500 cycles from 62% to 91%.”
 - Checks: `lint:significant-without-statistics`
 - Review question: Is 'significant' used without a statistical test?
@@ -608,7 +608,7 @@ Conference papers report headline numbers; journal articles report quantities wi
 - Journal: Past tense for the authors' procedures and observations; present tense for established knowledge and for what figures and tables show.
 - Rule: Use the past tense for the authors' procedures and observations ('the films were annealed', 'we found that', 'the capacity decreased to'), and the present tense for established knowledge, for what figures and tables show, and for the conclusions drawn ('these results indicate'). Do not narrate the work as an ongoing present ('we use ... we train ... we find').
 - Varies by target: Wiley Advanced abstracts use the present tense; ACS accepts present or past for results and conclusions.
-- Evidence: Corpus: was/were 6.9 vs 157 per 10,000 words; past tense among verbs after 'we' 6% in conference papers vs 63% in journal articles (AUC 0.02, the most consistent difference measured).
+- Corpus evidence: was/were 6.9 vs 157 per 10,000 words; past tense among verbs after 'we' 6% in conference papers vs 63% in journal articles (AUC 0.02, the most consistent difference measured).
 - Example: “We anneal the films and the conductivity increases.” → “The films were annealed at 400 °C, and the conductivity increased from ... Figure 2 shows ...”
 - Checks: `lint:present-tense-narration`, `metric:we_past_share`
 - Review question: Do tenses follow journal conventions (past for own procedures and observations, present for established facts and figure descriptions)?
@@ -625,7 +625,7 @@ Basic craft in every register: each paragraph follows from the previous one, eac
 - Conference: (any register) Paragraphs that start a new topic without linking to the previous one.
 - Journal: Each paragraph opens with a sentence that links to the preceding point, by topic continuity (given before new) or a logical connective, and develops one point.
 - Rule: Open each paragraph with a sentence that connects it to the previous paragraph (shared topic or explicit logical relation), and put known information before new information within sentences.
-- Evidence: Corpus: journal paragraphs share slightly more content words with their neighbours (Jaccard 0.103 vs 0.088), whereas conference paragraphs more often open with a transition word (18% vs 13%).
+- Corpus evidence: journal paragraphs share slightly more content words with their neighbours (Jaccard 0.103 vs 0.088), whereas conference paragraphs more often open with a transition word (18% vs 13%).
 - Example: “(previous paragraph on SEI composition) Full cells were also tested.” → “To determine whether the LiF-rich interphase also stabilizes full cells, Li||NMC811 cells were assembled ...”
 - Checks: `lint:paragraph-disconnect`, `metric:adjacent_paragraph_overlap`
 - Review question: Does each paragraph clearly follow from the previous one (topic continuity or explicit logical relation)?
