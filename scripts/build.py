@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from conf2journal import compose  # noqa: E402
+from conf2journal.catalog import features_markdown, rules_markdown  # noqa: E402
 from conf2journal.profiles import core_rules, lexicon, mode_instructions, profiles  # noqa: E402
 
 SKILL = ROOT / "skills" / "conf2journal"
@@ -51,7 +52,8 @@ def lexicon_md() -> str:
 def generate() -> dict[Path, str]:
     files: dict[Path, str] = {}
     ref = SKILL / "references"
-    files[ref / "core.md"] = HEADER + core_rules()
+    files[ref / "core.md"] = HEADER + core_rules() + "\n" + rules_markdown("rewrite") + "\n"
+    files[ROOT / "docs" / "features.md"] = HEADER + features_markdown()
     files[ref / "draft.md"] = HEADER + mode_instructions("draft")
     files[ref / "rewrite.md"] = HEADER + mode_instructions("rewrite")
     files[ref / "lexicon.md"] = lexicon_md()
@@ -88,6 +90,7 @@ def knowledge_file() -> str:
         mode_instructions("draft"),
         mode_instructions("rewrite"),
         core_rules(),
+        rules_markdown("rewrite"),
         "# Journal profiles",
         *[compose._profile_block(p, "Journal") for p in profiles("journal").values()],
         "# Field profiles",
@@ -119,6 +122,7 @@ def web_data() -> dict:
         "role": {m: compose._role(m) for m in ("draft", "rewrite")},
         "modes": {m: mode_instructions(m).strip() for m in ("draft", "rewrite")},
         "core": core_rules().strip(),
+        "rules": {m: rules_markdown(m) for m in ("draft", "rewrite")},
         "voice": compose.VOICE_TEXT,
         "spelling": compose.SPELLING_TEXT,
         "journals": {p.id: {"name": p.name, "voice": p.voice, "spelling": p.spelling,

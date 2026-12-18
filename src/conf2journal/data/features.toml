@@ -1,0 +1,966 @@
+# conf2journal feature catalogue
+#
+# The features that distinguish the register of ML conference papers from the
+# register of traditional science journals, organized by dimension. This file is
+# the single source for the rules given to the model, the review rubric, and
+# the mapping from rules to automatic checks.
+#
+# [[dimension]]  id, title, title_ko, summary
+# [[feature]]
+#   id          stable identifier
+#   dimension   dimension id
+#   title       short name; title_ko: Korean name (for documentation)
+#   conference  what conference-register text does
+#   journal     what journal-register text does instead
+#   rule        the instruction given to the model (imperative)
+#   examples    list of [conference, journal] sentence pairs
+#   variation   how the feature varies by journal or field (optional)
+#   checks      how the harness checks the feature:
+#                 "lint:<rule id or lexicon category>"  deterministic linter
+#                 "integrity:<numbers|citations|crossrefs|placeholders>"  source/output comparison
+#                 "metric:<name>"  reported statistic
+#   judge       question for the LLM reviewer (optional); a feature must have
+#               at least one check or a judge question
+#   modes       modes in which the feature applies (default: both)
+
+# ============================================================== dimensions
+
+[[dimension]]
+id = "stance"
+family = "register"
+title = "Rhetorical stance: persuasion versus evidence"
+title_ko = "수사적 태도: 설득 대 증거"
+summary = "Conference papers argue for acceptance in a competitive review and sell the work; journal articles report a study and let evidence and comparison with the literature carry the evaluation."
+
+[[dimension]]
+id = "agency"
+family = "register"
+title = "Agency and perspective"
+title_ko = "행위 주체와 관점"
+summary = "Conference prose centres the authors and their method as actors; journal prose centres the phenomenon, the material or the result, and uses the first person for the authors' actions where the journal's voice convention allows it."
+
+[[dimension]]
+id = "sentence"
+family = "register"
+title = "Sentence architecture"
+title_ko = "문장 구조"
+summary = "Conference prose compresses reasoning into short, punchy sentences and dramatic punctuation; journal prose states causal, conditional and concessive relations explicitly in complete sentences, without becoming stilted."
+
+[[dimension]]
+id = "lexis"
+family = "register"
+title = "Vocabulary"
+title_ko = "어휘"
+summary = "Conference prose uses dynamic business verbs, metaphors, coined names and community jargon; journal prose uses restrained, standard and discipline-specific terms."
+
+[[dimension]]
+id = "discourse"
+family = "register"
+title = "Paragraph and section organization"
+title_ko = "문단과 섹션 구성"
+summary = "Conference papers follow a problem-solution pitch with contribution lists, roadmaps and slide-like formatting; journal articles follow the conventional section logic of the discipline (funnel introduction, results, discussion with limitations)."
+
+[[dimension]]
+id = "headings"
+family = "register"
+title = "Section architecture, titles and headings"
+title_ko = "섹션 구조·제목·소제목 스타일"
+summary = "Conference papers use a fixed ML architecture (Introduction, Related Work, Method, Experiments, Conclusion) and catchy, rhetorical or question headings and titles; journals use the section architecture of the journal and descriptive headings, or, in some journals, plain declarative findings."
+
+[[dimension]]
+id = "phrasing"
+family = "register"
+title = "Phrase templates and verb choice"
+title_ko = "구문 템플릿과 동사 선택"
+summary = "Conference and LLM prose relies on rhetorical templates (not X but Y, not only ... but also, the key idea is) and informal phrasal verbs (find out, come up with, look into); journals state claims directly and prefer single, precise verbs (determine, develop, investigate)."
+
+[[dimension]]
+id = "symbols"
+family = "register"
+title = "Symbols, notation and typography in prose"
+title_ko = "기호·표기·타이포그래피"
+summary = "Conference prose borrows notation from slides and code (~10, 2x, arrows, &, w.r.t., bold emphasis); journal prose writes these out in words and reserves symbols and italics for quantities, units, species and defined terms."
+
+[[dimension]]
+id = "evidence"
+family = "register"
+title = "Evidence and quantitative reporting"
+title_ko = "증거와 정량적 보고"
+summary = "Conference papers report headline numbers; journal articles report quantities with their uncertainty, conditions, statistics and basis of comparison."
+
+[[dimension]]
+id = "cohesion"
+family = "quality"
+title = "Cohesion between sentences, paragraphs and sections"
+title_ko = "문장·문단·섹션 간 연결성"
+summary = "Basic craft in every register: each paragraph follows from the previous one, each section opens by linking to the question it serves, and what the introduction promises the results and conclusions deliver."
+
+[[dimension]]
+id = "redundancy"
+family = "quality"
+title = "Repetition and concision"
+title_ko = "중복과 간결성"
+summary = "Repeated phrases, near-duplicate sentences, monotonous sentence openings, word echoes and wordy expressions make any text read as padded or machine-written."
+
+[[dimension]]
+id = "consistency"
+family = "quality"
+title = "Consistency of terms, abbreviations, spelling and units"
+title_ko = "용어·약어·철자·단위의 일관성"
+summary = "One concept has one name, abbreviations are defined once at first use, one spelling convention and one unit notation are used throughout, and figures are cited in numerical order."
+
+[[dimension]]
+id = "clarity"
+family = "quality"
+title = "Clarity of reference and sentence length"
+title_ko = "지시 대상의 명확성과 문장 길이"
+summary = "Pronouns and demonstratives have clear referents, sentences are short enough to follow, list items are grammatically parallel, and modifiers attach to the right words."
+
+[[dimension]]
+id = "integrity"
+family = "integrity"
+title = "Integrity invariants"
+title_ko = "무결성 불변 조건"
+summary = "Constraints on what may not change. They override every stylistic rule and are checked by comparing the output with the source."
+
+# ================================================================ stance
+
+[[feature]]
+id = "self-evaluation"
+dimension = "stance"
+title = "Self-evaluation of the work"
+title_ko = "자기 평가적 수식어"
+conference = "The authors praise their own work: novel, remarkable, powerful, elegant, simple yet effective, groundbreaking, facile."
+journal = "Merit follows from measured properties and from comparison with cited work; adjectives describe properties, not value."
+rule = "Remove evaluative adjectives and adverbs applied to the authors' own work, and state instead the measured property or the comparison that would justify them."
+examples = [
+  ["We propose a simple yet powerful catalyst that delivers remarkable activity.", "The catalyst, prepared in one step from commercial precursors, gave a turnover frequency of 1.2 s−1, approximately three times that of Pt/C under the same conditions [12]."],
+]
+variation = "Cell Press and ACS prohibit 'new' and 'novel' as priority claims; ACS Energy Letters also lists 'facile' and 'highly efficient'."
+checks = ["lint:promotional-adjective"]
+judge = "Are evaluative adjectives or adverbs (novel, remarkable, powerful, elegant, facile) applied to the authors' own work instead of measured properties or comparisons?"
+
+[[feature]]
+id = "emphatic-signposting"
+dimension = "stance"
+title = "Emphatic signposting"
+title_ko = "강조 부사와 강조 표지"
+conference = "Sentences are opened or loaded with markers that announce importance: Crucially, Remarkably, Notably, Importantly, dramatically, it is worth noting that."
+journal = "Importance is shown by the content and its consequence; transitions use logical connectives (however, in addition, consequently)."
+rule = "Delete emphatic openers and intensity adverbs. Where a transition is needed, use a logical connective; where magnitude matters, give the number."
+examples = [
+  ["Crucially, the interphase dramatically suppresses dendrite growth.", "The LiF-rich interphase suppressed dendrite growth: no dendrites were observed after 200 cycles (Figure 3b)."],
+]
+checks = ["lint:intensifier", "lint:worth-noting"]
+judge = "Does the text rely on emphatic openers or intensity adverbs to signal importance?"
+
+[[feature]]
+id = "priority-claims"
+dimension = "stance"
+title = "Priority and record claims"
+title_ko = "최초·최고 주장"
+conference = "The work is 'the first', 'unprecedented', 'record-breaking', 'for the first time'."
+journal = "Newness is implicit in the comparison with the literature; priority claims are avoided or, where verified and permitted, stated once with their conditions."
+rule = "Remove priority and record claims. If the authors' comparison supports a statement of newness, phrase it as a comparison with cited work and its conditions, or insert [AUTHOR: verify priority claim]."
+examples = [
+  ["For the first time, we achieve an unprecedented efficiency of 26.1%.", "The device reached a power conversion efficiency of 26.1% (stabilized output, 0.05 cm2 active area), compared with 25.7% reported for [21]."],
+]
+variation = "Science asks authors to avoid claims of priority; ICMJE asks authors to avoid claiming priority; Nature Human Behaviour removes them at acceptance."
+checks = ["lint:priority-claim"]
+judge = "Does the text claim priority (first, unprecedented, record) rather than comparing with cited results?"
+
+[[feature]]
+id = "certainty-calibration"
+dimension = "stance"
+title = "Calibration of certainty to evidence"
+title_ko = "증거 강도에 맞춘 확신 수준"
+conference = "Inferences are stated as facts (clearly, obviously, prove, shows that X causes Y) and speculation is presented as finding."
+journal = "Verb strength follows evidence: demonstrate or show for direct evidence, indicate or suggest for inference, may or could for hypotheses; interpretation is separated from observation."
+rule = "Match each verb to the evidence: demonstrate/show only for direct, reproducible evidence; indicate/suggest for inference; may/could/is attributed to for proposed explanations. Remove certainty markers such as clearly and obviously. Never strengthen a claim."
+examples = [
+  ["This clearly proves that fluorine drives the stabilization.", "These results suggest that the fluorine-rich interphase contributes to the improved stability."],
+]
+checks = ["lint:clearly", "lint:prove", "lint:causal-language"]
+judge = "Are any claims stated with more certainty than the described evidence supports (e.g., 'proves', 'clearly', causal verbs for correlations)?"
+
+[[feature]]
+id = "leaderboard-framing"
+dimension = "stance"
+title = "Leaderboard framing of comparisons"
+title_ko = "순위표식 비교"
+conference = "Results are framed as winning: SOTA, outperforms by a large margin, beats all baselines, consistently outperforms."
+journal = "Comparisons are reported as differences between stated quantities under stated conditions, with uncertainty."
+rule = "Replace winning language with the compared quantities, the reference method or material (cited), the conditions and the uncertainty."
+examples = [
+  ["Our model beats all baselines by a large margin, achieving SOTA.", "The model gave a mean absolute error of 0.21 ± 0.01 eV, compared with 0.34 ± 0.02 eV for the best previously reported model [15] on the same test set."],
+]
+variation = "CS journals (cs-ai, IEEE, ACM) accept 'baseline' and 'state of the art' as technical terms but not 'SOTA' or 'beats'."
+checks = ["lint:sota", "lint:state-of-the-art", "lint:outperform"]
+judge = "Are comparisons framed as winning (beats, SOTA, by a large margin) instead of quantified differences with conditions?"
+
+[[feature]]
+id = "deficit-framing"
+dimension = "stance"
+title = "Prior work framed as failure"
+title_ko = "선행 연구를 실패로 규정"
+conference = "Earlier work 'fails', 'struggles', 'suffers from', 'falls short', and the paper 'fixes' it."
+journal = "Earlier work is presented as the basis on which the study builds; limitations are stated specifically and with references."
+rule = "Rewrite deficit framing of prior work as a specific, referenced statement of what remains unresolved and under which conditions."
+examples = [
+  ["Existing additives fail miserably at high current densities.", "Although several additives improve cycling at low current densities, stable cycling above 2 mA cm−2 has not been reported for these systems [8-11]."],
+]
+checks = ["lint:deficit-framing"]
+judge = "Is prior work presented as failing or struggling rather than as a foundation with specific, referenced limitations?"
+
+[[feature]]
+id = "impact-promises"
+dimension = "stance"
+title = "Promises of impact"
+title_ko = "파급효과에 대한 약속"
+conference = "The work 'paves the way', 'opens exciting directions', 'revolutionizes', 'democratizes', 'ushers in a new era', 'for next-generation X'."
+journal = "Implications are stated cautiously, limited to what the results support, and referenced where they concern wider impact."
+rule = "Replace promises of impact with a cautious, specific statement of the implication that the results support (for example 'could facilitate', 'may be applicable to'), or delete them."
+examples = [
+  ["This work paves the way for next-generation batteries and opens exciting new directions.", "The approach may be applicable to other alkali-metal anodes, which have similar interfacial instabilities [5]."],
+]
+variation = "Science asks authors to avoid statements of future work at the end of the paper."
+checks = ["lint:pave-the-way", "lint:revolutionize", "lint:democratize", "lint:paradigm", "lint:push-frontier", "lint:rapidly-evolving", "lint:outlook-hype"]
+judge = "Does the text promise broad future impact that the results do not directly support?"
+
+# ================================================================ agency
+
+[[feature]]
+id = "author-centred-subjects"
+dimension = "agency"
+title = "Author-centred sentence subjects"
+title_ko = "저자 중심 주어"
+conference = "Most sentences begin with 'We' or 'Our method', and observations are reported as the authors' achievements (we achieve, we obtain, we observe a 2x gain)."
+journal = "Phenomena, materials, samples and results are the subjects of observations; 'we' is used for the authors' actions and decisions where the journal's voice allows."
+rule = "Make the phenomenon, material, sample or result the grammatical subject of observations ('The conductivity increased ...', 'Figure 2 shows ...'). Keep 'we' for the authors' actions and decisions if the voice setting allows it."
+examples = [
+  ["We achieve a 2x increase in conductivity, and we observe that annealing is key.", "The conductivity doubled after annealing at 400 °C, which indicates that the annealing step is required for ..."],
+]
+checks = ["lint:we-subject-density", "metric:we_initial_sentence_ratio"]
+judge = "Are observations and results reported with the authors as subject ('we achieve', 'we obtain') where the phenomenon or result could be the subject?"
+
+[[feature]]
+id = "method-as-agent"
+dimension = "agency"
+title = "Method as an agent"
+title_ko = "방법을 행위자로 묘사"
+conference = "The method or model is a protagonist with intentions: it learns to understand, knows, empowers researchers, enables us to."
+journal = "Methods are applied, used or employed; their properties are described, not their intentions."
+rule = "Do not attribute intentions or understanding to methods, models or materials; describe what they do in operational terms."
+examples = [
+  ["Our framework learns to understand the chemistry of each molecule.", "The model was trained to predict formation energies from the molecular graph."],
+]
+checks = ["lint:method-as-agent", "lint:empower"]
+judge = "Are methods or models described as agents with intentions or understanding?"
+
+[[feature]]
+id = "reader-address"
+dimension = "agency"
+title = "Addressing the reader"
+title_ko = "독자에게 말 걸기"
+conference = "The text talks to the reader: Let us, note that, as we will see, you can, we can see that."
+journal = "The text reports; it does not address or guide the reader conversationally."
+rule = "Remove direct address of the reader and conversational guidance; state the point directly."
+examples = [
+  ["Note that, as we will see, you can tune the band gap.", "The band gap can be tuned by changing the Br content (Section 3.2)."],
+]
+checks = ["lint:reader-address"]
+judge = "Does the text address the reader conversationally (let us, note that, you, as we will see)?"
+
+[[feature]]
+id = "voice-convention"
+dimension = "agency"
+title = "Voice convention of the target journal"
+title_ko = "목표 저널의 태(voice) 관례"
+conference = "Active first person throughout, regardless of section or venue."
+journal = "Voice follows the journal: active with 'we' (Nature Portfolio, ACS, IEEE, ACM), balanced (passive in Methods), or impersonal (Wiley Advanced abstracts). The passive is not a goal in itself."
+rule = "Apply the voice setting given in the Target section. In every setting, prefer the active voice when the passive would hide who or what caused an effect."
+examples = [
+  ["(impersonal target) We synthesized the films by spin-coating.", "The films were deposited by spin-coating."],
+]
+checks = ["lint:we-subject-density"]
+judge = "Does the voice match the target setting (active, balanced or impersonal) without gratuitous or agent-hiding passives?"
+
+# ============================================================== sentence
+
+[[feature]]
+id = "fragmentation"
+dimension = "sentence"
+title = "Fragmented, punchy sentences"
+title_ko = "짧게 끊어 치는 문장"
+conference = "Reasoning is compressed into runs of very short sentences or fragments: 'Dendrites form. Cells fail. We fix this.'"
+journal = "Related statements are combined in complete sentences that state the relation between them."
+rule = "Combine runs of short sentences into complete sentences that state how the statements are related."
+examples = [
+  ["Dendrites form. Cells short. Cells fail.", "Dendrites that form during plating can penetrate the separator and short-circuit the cell, which leads to failure."],
+]
+checks = ["lint:fragmented-sentences", "metric:mean_sentence_length"]
+judge = "Are there runs of short, punchy sentences or fragments where the logical relation is left implicit?"
+
+[[feature]]
+id = "explicit-logic"
+dimension = "sentence"
+title = "Explicit causal and conditional relations"
+title_ko = "인과·조건 관계의 명시"
+conference = "Relations are implied by juxtaposition, colons or dashes."
+journal = "Relations are stated with connectives: because, since, owing to, which, whereas, although, provided that, unless, so that, consequently, therefore."
+rule = "State causal, conditional and concessive relations explicitly with connectives and subordinate clauses, so that each conclusion is visibly linked to its basis and conditions."
+examples = [
+  ["Higher loading — lower rate capability.", "Because ion transport through thicker electrodes is slower, the rate capability decreased as the areal loading increased."],
+]
+checks = ["metric:connectives_per_sentence"]
+judge = "Are causal, conditional and concessive relations stated explicitly, or are they left to juxtaposition, colons or dashes?"
+
+[[feature]]
+id = "dramatic-punctuation"
+dimension = "sentence"
+title = "Dramatic punctuation and rhetorical devices"
+title_ko = "극적 구두점과 수사 장치"
+conference = "Colon reveals ('The answer: ...'), em-dash asides, rhetorical questions, exclamation marks, 'there's a catch'."
+journal = "Punctuation serves syntax; research questions are stated declaratively; asides are rare and use parentheses or clauses."
+rule = "Replace colon reveals, rhetorical questions and suspense phrases with declarative sentences; replace em-dash asides with commas, parentheses or a subordinate clause; remove exclamation marks."
+examples = [
+  ["Why does this work? The answer: fluorine.", "The improvement is attributed to the fluorine-rich interphase, as discussed below."],
+]
+checks = ["lint:colon-reveal", "lint:em-dash", "lint:em-dash-density", "lint:rhetorical-question", "lint:exclamation", "lint:catch"]
+judge = "Does the text use colon reveals, rhetorical questions, em-dash asides or exclamation for effect?"
+
+[[feature]]
+id = "paragraph-unity"
+dimension = "sentence"
+title = "Paragraph development"
+title_ko = "문단 전개"
+conference = "One-sentence paragraphs used as punchlines; paragraphs that read as a list of slogans."
+journal = "Paragraphs develop one point from a topic sentence through evidence to its interpretation."
+rule = "Build each paragraph around one point, from a topic sentence through the evidence to its interpretation; merge one-sentence paragraphs into the paragraph they belong to."
+examples = [
+  ["The results are striking.\n\nPerformance doubles.", "Doubling of the specific capacity (from 150 to 310 mAh g−1, Figure 2a) was accompanied by ..."],
+]
+checks = ["lint:one-sentence-paragraph"]
+judge = "Are there one-sentence punchline paragraphs or paragraphs that read as lists of slogans?"
+
+[[feature]]
+id = "over-correction"
+dimension = "sentence"
+title = "Over-correction into stilted prose"
+title_ko = "과잉 교정(딱딱한 문체)"
+conference = "(Risk created by rewriting, not by conference style.) Stacked nominalizations, 'It was found that' chains, agentless passives and needless length."
+journal = "Good journal prose is direct: verbs carry the action, sentences are as long as the reasoning requires, and the passive is used where the agent is irrelevant."
+rule = "Do not over-correct: avoid stacked nominalizations ('the optimization of the improvement of'), repeated 'It was found/observed that', and passives that hide relevant agents. Prefer a strong verb to a noun phrase."
+examples = [
+  ["(over-corrected) It was found that an improvement of the stabilization of the interphase was obtained.", "The interphase became more stable."],
+]
+checks = ["lint:nominal-chain", "lint:it-was-found"]
+judge = "Has the text become stilted (stacked nominalizations, repeated 'it was found that', agent-hiding passives)?"
+
+# ================================================================= lexis
+
+[[feature]]
+id = "promotional-verbs"
+dimension = "lexis"
+title = "Dynamic and business verbs"
+title_ko = "역동적·비즈니스 동사"
+conference = "leverage, unlock, harness, empower, boost, bridge the gap, tackle, showcase, spearhead."
+journal = "Plain verbs: use, employ, enable, increase, address, show."
+rule = "Replace dynamic or business verbs with plain verbs that state what was done (use, employ, enable, increase, address, show)."
+examples = [
+  ["We leverage in situ fluorination to unlock stable cycling.", "In situ fluorination was used to obtain stable cycling."],
+]
+variation = "'Harness' or 'harvest' solar or thermal energy is accepted in energy science."
+checks = ["lint:promotional-verb"]
+judge = "Are dynamic or business verbs (leverage, unlock, boost, empower, tackle) used instead of plain verbs?"
+
+[[feature]]
+id = "metaphor"
+dimension = "lexis"
+title = "Metaphors and idioms"
+title_ko = "은유와 관용구"
+conference = "landscape, frontier, recipe, lens, sweet spot, holy grail, missing piece, testbed, toy example."
+journal = "Literal statements; metaphor only when it is the established technical term (energy landscape, optical lens)."
+rule = "Replace metaphors and idioms with the literal statement, unless the word is the established technical term in the field."
+examples = [
+  ["Interfacial chemistry is the missing piece of the puzzle and the holy grail of the field.", "The composition of the interphase has not been controlled in previous studies [4, 7]."],
+]
+variation = "In physics and chemistry 'energy landscape', 'lens' (optics) and 'scaling law' are technical terms."
+checks = ["lint:metaphor"]
+judge = "Does the text use metaphors or idioms where a literal statement is possible?"
+
+[[feature]]
+id = "coined-names"
+dimension = "lexis"
+title = "Coined names and branding"
+title_ko = "신조어와 이름 붙이기"
+conference = "Methods get catchy names or acronyms ('which we dub FluoroShield', 'X-former'), used as brand names throughout."
+journal = "Methods and materials are described by descriptive terms; a short name is introduced only if it is needed for repeated reference and is defined neutrally."
+rule = "Prefer descriptive names over coined brand names; if the source uses a coined name, keep it (it is a fact of the source) but introduce it neutrally ('referred to here as X') and do not use it as a slogan."
+examples = [
+  ["We dub our method HyperFluor, a game-changing approach.", "The additive (referred to here as HF-1) consists of ..."],
+]
+checks = ["lint:dubbed"]
+judge = "Are coined names or acronyms introduced as brands ('which we dub', 'we coin') or used as slogans?"
+
+[[feature]]
+id = "ml-jargon"
+dimension = "lexis"
+title = "ML-community jargon outside ML"
+title_ko = "ML 커뮤니티 은어"
+conference = "SOTA, ablation study, downstream task, at scale, out-of-the-box, plug-and-play, vanilla, sanity check, in the wild."
+journal = "General scientific terms: control experiment, subsequent application, without modification, standard, under realistic conditions."
+rule = "Outside computing venues, replace ML jargon with the general scientific term (control experiment, sensitivity analysis, standard, without modification), or define it if no equivalent exists."
+examples = [
+  ["Ablation studies show that the vanilla electrolyte fails in the wild.", "Control experiments with the unmodified electrolyte showed capacity fading under practical conditions (Figure S5)."],
+]
+variation = "In cs-ai, IEEE and ACM journals ML terminology is legitimate; define it for a broader journal readership."
+checks = ["lint:ml-jargon"]
+judge = "Is ML-community jargon used where a general scientific term exists (for a non-CS target)?"
+
+[[feature]]
+id = "informal-register"
+dimension = "lexis"
+title = "Informal register"
+title_ko = "구어체"
+conference = "Contractions, 'a lot of', 'huge', 'thanks to', sentence-initial 'But' or 'So'."
+journal = "Formal written register."
+rule = "Use the formal written register: no contractions, colloquial quantities or conversational openers."
+examples = [
+  ["But there's a huge gain thanks to the coating.", "However, the coating increased the capacity retention from 62% to 91%."],
+]
+checks = ["lint:informal"]
+judge = "Is there informal or conversational language?"
+
+[[feature]]
+id = "llm-vocabulary"
+dimension = "lexis"
+title = "Vocabulary over-represented in LLM output"
+title_ko = "LLM 특유 어휘"
+conference = "delve, showcase, underscore, intricate, pivotal, meticulous, realm, tapestry, a testament to, plays a crucial role."
+journal = "Plain, specific vocabulary."
+rule = "Avoid vocabulary that is strongly over-represented in LLM-generated scientific text; use the plain, specific word."
+examples = [
+  ["We delve into the intricate interplay, which underscores the pivotal role of fluorine.", "We examined how the fluorine content affects the interphase composition."],
+]
+checks = ["lint:llm-boilerplate"]
+judge = "Does the text contain vocabulary typical of LLM output (delve, showcase, underscore, intricate, pivotal, realm)?"
+
+[[feature]]
+id = "nomenclature"
+dimension = "lexis"
+title = "Standard nomenclature, units and abbreviations"
+title_ko = "표준 명명법·단위·약어"
+conference = "Ad hoc terms and abbreviations used without definition; units attached without spaces; informal names for techniques."
+journal = "IUPAC and field nomenclature, SI units with a space between value and unit, every abbreviation defined at first use, established names of techniques."
+rule = "Use standard nomenclature and SI units with a space between number and unit (25 °C, 10 mA cm−2; no space before %), define every abbreviation at its first use, and use the established names of techniques."
+examples = [
+  ["Cells were cycled at 25°C using our EIS-based pipeline.", "Cells were cycled at 25 °C, and electrochemical impedance spectroscopy (EIS) was performed after every 50 cycles."],
+]
+checks = ["lint:undefined-abbreviation", "lint:abbreviation-late-definition"]
+judge = "Are units, nomenclature and abbreviations used according to the conventions of the field (abbreviations defined at first use)?"
+
+# ============================================================= discourse
+
+[[feature]]
+id = "introduction-funnel"
+dimension = "discourse"
+title = "Introduction as a funnel, not a pitch"
+title_ko = "깔때기형 서론"
+conference = "The introduction opens with the paper's own claim or a dramatic problem statement, then lists failures of others and the paper's fixes."
+journal = "The introduction moves from the broad, referenced context to the specific problem, what is known, what remains unresolved, and finally the aim and approach of this study."
+rule = "Structure an Introduction as a funnel: broad referenced context, specific problem, what is known, the unresolved question, then the aim, approach and (where the journal expects it) principal finding. Do not open with 'In this paper' or the authors' claim."
+examples = [
+  ["In this paper, we propose a new additive that solves the dendrite problem.", "Lithium-metal anodes could substantially increase the energy density of rechargeable batteries [1, 2]. ..."],
+]
+checks = ["lint:pitch-opening"]
+judge = "Does the introduction move from broad referenced context to a specific gap and then to the aim of this study, rather than opening with the paper's own claim?"
+
+[[feature]]
+id = "contribution-lists"
+dimension = "discourse"
+title = "Enumerated contribution lists"
+title_ko = "기여 목록 나열"
+conference = "'Our contributions are as follows:' followed by bullets beginning 'We propose', 'We demonstrate'."
+journal = "The final paragraph of the introduction states the aim, approach and principal finding in continuous prose."
+rule = "Convert contribution lists into one closing paragraph of continuous prose stating the aim, the approach and the principal finding."
+examples = [
+  ["Our contributions are: (1) we propose X; (2) we demonstrate Y.", "Here, we report X and show that it Y under Z conditions."],
+]
+variation = "CS journals (cs-ai, IEEE, ACM) and many engineering journals accept a factual contribution summary."
+checks = ["lint:contribution-list", "lint:contribution-bullets"]
+judge = "Are contributions enumerated as a list rather than stated in prose (where the target does not accept lists)?"
+
+[[feature]]
+id = "roadmap"
+dimension = "discourse"
+title = "Paper roadmap"
+title_ko = "논문 구성 안내 문단"
+conference = "'The rest of this paper is organized as follows. Section 2 ...'"
+journal = "Omitted; the conventional section structure makes it unnecessary."
+rule = "Delete paper-roadmap paragraphs unless the field profile allows them."
+examples = [
+  ["The rest of this paper is organized as follows.", "(deleted)"],
+]
+variation = "Common and acceptable in engineering and CS journals."
+checks = ["lint:roadmap"]
+
+[[feature]]
+id = "slide-formatting"
+dimension = "discourse"
+title = "Slide-like formatting"
+title_ko = "슬라이드식 서식"
+conference = "Bold run-in labels ('**Key insight.**'), bullet lists in the main text, teaser figures captioned 'Overview of our approach'."
+journal = "Continuous prose under conventional headings; bullets only in fields the journal defines (Highlights, Key points); captions describe what the figure shows."
+rule = "Remove bold or italic run-in labels and convert main-text bullets to prose; write figure captions that describe what is shown, not 'Overview of our approach'."
+examples = [
+  ["**Why it works.** Fluorine is key.", "The improvement is attributed to the fluorine content of the interphase."],
+]
+checks = ["lint:run-in-heading", "lint:main-text-bullets", "lint:teaser-caption"]
+judge = "Does the text use slide-like formatting (run-in bold labels, bullets in main text, 'overview of our approach' captions)?"
+
+[[feature]]
+id = "related-work-placement"
+dimension = "headings"
+title = "Separate 'Related Work' section"
+title_ko = "별도 Related Work 섹션"
+conference = "A separate 'Related Work' section surveys competitors after the introduction."
+journal = "In the natural and life sciences, prior work is integrated into the Introduction and Discussion; there is no Related Work section."
+rule = "In natural- and life-science targets, integrate prior work into the Introduction (as the basis of the study) and the Discussion (as comparison), instead of a separate Related Work section."
+examples = [
+  ["## Related Work", "(prior work integrated into the Introduction and Discussion)"],
+]
+variation = "CS and engineering journals use a Related Work section."
+checks = ["lint:related-work-section"]
+
+[[feature]]
+id = "results-discussion-logic"
+dimension = "discourse"
+title = "Observation, interpretation and comparison"
+title_ko = "관찰·해석·비교의 순서"
+conference = "Results are announced as wins with interpretation merged into observation; little comparison with other studies; no limitations."
+journal = "Results report observations with their figure or table, then interpretation with calibrated verbs; the Discussion compares with prior studies (agreement and disagreement), discusses mechanism and states limitations."
+rule = "In Results, report the observation and its source (figure, table) before the interpretation. In a Discussion, compare with cited studies, discuss mechanism and alternatives, and state the limitations of the study."
+examples = [
+  ["Our additive wins because fluorine is great.", "Cells with the additive retained 91% of their capacity after 800 cycles (Figure 2c). This retention is consistent with the lower interfacial resistance (Figure 4a), which suggests ..."],
+]
+variation = "Cell Press requires a 'Limitations of the study' subsection."
+judge = "Are observations separated from interpretation, compared with prior studies, and accompanied by limitations where the section calls for them?"
+
+[[feature]]
+id = "ending"
+dimension = "discourse"
+title = "Ending with outlook and future work"
+title_ko = "전망·향후 연구로 끝맺기"
+conference = "The paper ends with 'exciting future directions', 'we believe this work will inspire', and a list of future work."
+journal = "The paper ends with the interpretation or a measured conclusion; future work is mentioned briefly and specifically, if at all."
+rule = "End with the measured conclusion. Remove statements of belief and inspiration; reduce future work to a brief, specific statement or omit it where the journal asks."
+examples = [
+  ["We believe this work will inspire exciting future research.", "(deleted, or) Whether the interphase is stable above 45 °C remains to be determined."],
+]
+variation = "Science asks authors to avoid statements of future work and repetition of conclusions at the end."
+checks = ["lint:outlook-hype"]
+judge = "Does the text end with hype about future directions or beliefs about its influence?"
+
+# ============================================================== evidence
+
+[[feature]]
+id = "statistical-language"
+dimension = "evidence"
+title = "'Significant' without statistics"
+title_ko = "통계 없는 'significant'"
+conference = "'significantly improves' used as an intensifier."
+journal = "'significant' only with a statistical test; otherwise 'substantial', 'marked', or the value."
+rule = "Use 'significant(ly)' only for statistical significance with the test and P value or confidence interval; otherwise give the magnitude or use substantial, marked or appreciable."
+examples = [
+  ["The coating significantly improves retention.", "The coating increased the capacity retention after 500 cycles from 62% to 91%."],
+]
+checks = ["lint:significant-without-statistics"]
+judge = "Is 'significant' used without a statistical test?"
+
+[[feature]]
+id = "quantities-with-conditions"
+dimension = "evidence"
+title = "Quantities with uncertainty and conditions"
+title_ko = "불확도와 조건을 갖춘 수치"
+conference = "Headline numbers without uncertainty, sample size or test conditions (the best run, the champion device)."
+journal = "Values are reported with uncertainty (± s.d., CI), the number of replicates, and the conditions; field-specific metrics carry their full test conditions."
+rule = "Report each quantitative result with its uncertainty, number of replicates and measurement conditions if the source provides them; if it does not, keep the value and add [AUTHOR: give uncertainty / n / conditions] rather than inventing them."
+examples = [
+  ["The cell retains 91% capacity.", "The cells retained 91 ± 2% of their initial capacity after 800 cycles at 3 mA cm−2 (n = 3) [AUTHOR: confirm n and temperature]."],
+]
+variation = "Energy: capacity basis, loading, rate, voltage window, temperature; PV: protocol and area. Biology and medicine: n, test, effect size, CI."
+checks = ["metric:uncertainty_ratio"]
+judge = "Are quantitative results reported with uncertainty, replicates and conditions, or flagged with placeholders where the source lacks them?"
+
+[[feature]]
+id = "comparison-basis"
+dimension = "evidence"
+title = "Basis of comparison"
+title_ko = "비교의 근거"
+conference = "'X times better than prior work' without naming the work, the value or the conditions."
+journal = "Comparisons name the reference (cited), give both values and state whether conditions are comparable."
+rule = "In every comparison, name the reference work or material (with citation), give both values, and state whether the conditions are comparable; insert [CITATION NEEDED] where the source gives none."
+examples = [
+  ["Our catalyst is 3x better than prior work.", "The mass activity (1.2 A mg−1 at 0.9 V) was about three times that reported for Pt/C under similar conditions [CITATION NEEDED]."],
+]
+judge = "Do comparisons name the reference, give both values and state the conditions?"
+
+[[feature]]
+id = "tense"
+dimension = "evidence"
+title = "Tense conventions"
+title_ko = "시제 관례"
+conference = "Present tense for everything ('we train', 'the model achieves'), as in a talk."
+journal = "Past tense for the authors' procedures and observations; present tense for established knowledge and for what figures and tables show."
+rule = "Use the past tense for the authors' procedures and observations and the present tense for established facts and for describing figures and tables."
+examples = [
+  ["We anneal the films and the conductivity increases.", "The films were annealed at 400 °C, and the conductivity increased from ... Figure 2 shows ..."],
+]
+variation = "Wiley Advanced abstracts use the present tense; ACS accepts present or past for results and conclusions."
+judge = "Do tenses follow journal conventions (past for own procedures and observations, present for established facts and figure descriptions)?"
+
+# ============================================================= integrity
+
+[[feature]]
+id = "preserve-numbers"
+dimension = "integrity"
+title = "Numbers and units unchanged"
+title_ko = "숫자·단위 보존"
+conference = "-"
+journal = "-"
+rule = "Do not add, remove or change any number, unit, sample size, statistical result, experimental condition, equation or chemical formula."
+modes = ["rewrite"]
+checks = ["integrity:numbers"]
+
+[[feature]]
+id = "preserve-citations"
+dimension = "integrity"
+title = "Citations unchanged, none invented"
+title_ko = "인용 보존, 인용 생성 금지"
+conference = "-"
+journal = "-"
+rule = "Keep every citation marker or key exactly; never add a reference that the source does not contain; insert [CITATION NEEDED] where a reference is required but missing."
+checks = ["integrity:citations"]
+
+[[feature]]
+id = "preserve-crossrefs"
+dimension = "integrity"
+title = "Cross-references unchanged"
+title_ko = "그림·표·식 참조 보존"
+conference = "-"
+journal = "-"
+rule = "Keep every cross-reference (Figure 2, Table S1, Eq. 3) and LaTeX label, ref and cite command intact."
+modes = ["rewrite"]
+checks = ["integrity:crossrefs"]
+
+[[feature]]
+id = "no-strengthening"
+dimension = "integrity"
+title = "No strengthened or invented claims"
+title_ko = "주장 강화·창작 금지"
+conference = "-"
+journal = "-"
+rule = "Never strengthen a claim or add results, mechanisms, limitations or interpretations that the source does not contain; weakening an overclaim to match the evidence is permitted."
+judge = "Does the output contain any claim stronger than in the source, or any result, mechanism, limitation or reference not present in the source?"
+
+[[feature]]
+id = "placeholders"
+dimension = "integrity"
+title = "Placeholders for missing information"
+title_ko = "누락 정보 자리표시자"
+conference = "-"
+journal = "-"
+rule = "Where the journal register requires information that the source does not provide, insert a placeholder ([CITATION NEEDED], [AUTHOR: ...], [VALUE]) and list every placeholder after the text."
+checks = ["integrity:placeholders"]
+
+# ============================================================== headings
+
+[[feature]]
+id = "section-architecture"
+dimension = "headings"
+title = "Section architecture"
+title_ko = "섹션 구성"
+conference = "Introduction / Related Work / Preliminaries / Method (Our Approach) / Experiments / Ablations / Conclusion / Broader Impact."
+journal = "The architecture of the target journal: for example Introduction, Results, Discussion, Methods (Nature, Cell Press); Introduction, Experimental, Results and discussion, Conclusions (Elsevier, RSC, ACS); IMRaD with structured abstract (clinical)."
+rule = "Use the section architecture of the target journal profile. Rename or merge conference sections: Method/Our Approach -> Methods or Experimental section (or Theory/Model); Experiments/Evaluation -> Results (and Discussion); Ablations -> control experiments within Results; Related Work -> Introduction and Discussion."
+examples = [
+  ["## 4 Experiments\n## 5 Ablation Study", "## Results and discussion"],
+]
+variation = "CS and engineering journals keep Method, Experiments and Related Work sections."
+checks = ["lint:conference-section-name", "lint:related-work-section"]
+judge = "Does the section architecture follow the target journal rather than the ML-conference template?"
+
+[[feature]]
+id = "heading-style"
+dimension = "headings"
+title = "Heading style"
+title_ko = "소제목 스타일(수사적 vs 격식)"
+conference = "Rhetorical, catchy or question headings: 'Why does it work?', 'Putting it all together', 'Scaling up', 'X strikes back', 'A closer look at Y', 'Beyond Z'."
+journal = "Conventional main-section names; subsection headings that are descriptive noun phrases ('Synthesis and structural characterization') or, in journals that use them, plain declarative statements of the finding ('The interphase is enriched in LiF')."
+rule = "Use conventional names for main sections and descriptive subsection headings in the form preferred by the target journal (noun phrases, or plain declarative findings where the journal uses them). No questions, puns, colons, exclamations or catchy phrases in headings."
+examples = [
+  ["### Why does fluorination help?", "### Origin of the improved cycling stability"],
+  ["### Putting it all together: full cells", "### Performance of full cells with LiNi0.8Mn0.1Co0.1O2 cathodes"],
+]
+variation = "Cell Press and many life-science journals use full-sentence declarative result headings; Nature limits subheadings to about 40 characters; IEEE and Elsevier number their sections."
+checks = ["lint:heading-question", "lint:heading-rhetorical"]
+judge = "Are headings conventional or descriptive (or plain declarative findings), rather than rhetorical, catchy or questions?"
+
+[[feature]]
+id = "title-style"
+dimension = "headings"
+title = "Title style"
+title_ko = "논문 제목 스타일"
+conference = "Brand acronym before a colon, puns and slogans: 'FluoroShield: Unlocking Stable Lithium Metal Anodes', 'X Is All You Need'."
+journal = "A descriptive title that names the system and the finding, without coined acronyms, questions or slogans."
+rule = "Write titles that describe the system and the principal finding; avoid acronyms, brand names before colons, questions, puns and promotional verbs."
+examples = [
+  ["FluoroShield: Unlocking Stable Lithium-Metal Anodes", "In situ fluorination forms a LiF-rich interphase that stabilizes lithium-metal anodes"],
+]
+variation = "Nature: at most 75 characters without acronyms; Science: at most 96 characters; ACS and IEEE: no 'first', 'new' or 'novel'."
+checks = ["lint:title-style"]
+judge = "Is the title descriptive (system and finding), without brand acronyms, slogans or questions?"
+
+# ============================================================== phrasing
+
+[[feature]]
+id = "phrasal-verbs"
+dimension = "phrasing"
+title = "Phrasal verbs"
+title_ko = "구동사(이어동사)"
+conference = "find out, figure out, come up with, look into, look at, get, go up, end up, turn out, deal with, speed up."
+journal = "Single, precise verbs: determine, identify, develop, investigate, examine, obtain, increase, eventually, prove to be, address, accelerate."
+rule = "Replace informal phrasal verbs with a single precise verb (find out -> determine; come up with -> develop; look into -> investigate; get -> obtain or become; go up -> increase). Keep established technical phrasal verbs that are standard in journals (carry out, rule out, account for, give rise to)."
+examples = [
+  ["We wanted to find out why the capacity goes down, so we looked into the interphase.", "To determine the cause of the capacity decrease, the interphase was examined by XPS."],
+]
+checks = ["lint:phrasal-verb"]
+judge = "Are informal phrasal verbs used where a single precise verb is standard?"
+
+[[feature]]
+id = "rhetorical-templates"
+dimension = "phrasing"
+title = "Rhetorical phrase templates"
+title_ko = "수사적 구문 템플릿 (not A but B 등)"
+conference = "Antithesis and amplification templates: 'not X, but Y', 'It's not just X — it's Y', 'not only ... but also', 'goes beyond', 'more than just', 'The key idea is', 'This is where X comes in', 'To this end', 'Intuitively'."
+journal = "The claim is stated directly with its basis; contrast is used only when an alternative is actually under discussion, and then plainly ('rather than', 'whereas')."
+rule = "Do not use contrast or amplification templates for effect. State the positive claim directly with its evidence; use 'whereas' or 'rather than' only for a real comparison; prefer 'both X and Y' to 'not only X but also Y'; delete presentation formulae such as 'The key idea is', 'To this end', 'Intuitively'."
+examples = [
+  ["The gain is not from the coating, but from the interphase.", "The improvement was attributed to the interphase rather than to the coating, because cells with the coating alone showed no improvement (Figure S4)."],
+  ["Our additive not only stabilizes the anode but also improves rate capability.", "The additive stabilized the anode and improved the rate capability."],
+]
+checks = ["lint:rhetorical-template"]
+judge = "Are rhetorical templates (not X but Y, not just, not only ... but also, the key idea is, to this end) used for effect rather than for a real comparison?"
+
+[[feature]]
+id = "experiment-self-description"
+dimension = "phrasing"
+title = "Self-description of the experiments"
+title_ko = "실험에 대한 자기 수식"
+conference = "'Extensive experiments', 'comprehensive evaluation', 'rigorous analysis' as self-praise."
+journal = "What was done: number of samples, conditions, comparisons."
+rule = "Replace self-descriptions of the experiments (extensive, comprehensive, rigorous) with what was done."
+examples = [
+  ["Extensive experiments demonstrate the effectiveness of our approach.", "Cells with five additive concentrations were cycled at three current densities (n = 3 each)."],
+]
+checks = ["lint:hype-qualifiers"]
+
+# =============================================================== symbols
+
+[[feature]]
+id = "informal-symbols"
+dimension = "symbols"
+title = "Notation from slides and code"
+title_ko = "슬라이드·코드식 기호"
+conference = "~10 for approximately, 2x faster, arrows (→, ↑), &, w/, w.r.t., vs, and/or shorthand in running text."
+journal = "Words in running text: approximately 10, twofold, leads to, and, with, with respect to, versus; symbols only in equations, tables and reaction schemes."
+rule = "In running text write out approximately (or ca.), n-fold or 'by a factor of n', 'leads to', 'and', 'with', 'with respect to' and 'versus'; keep symbols for equations, units, tables and chemical reaction arrows."
+examples = [
+  ["Fluorination gives ~2x higher CE w/ 3 mA cm−2 → stable cycling.", "Fluorination approximately doubled the Coulombic efficiency at 3 mA cm−2 and resulted in stable cycling."],
+]
+variation = "'ca.' is common in chemistry journals; reaction arrows are standard in chemical equations."
+checks = ["lint:tilde-approx", "lint:times-x", "lint:arrow-symbol", "lint:ampersand"]
+judge = "Are slide or code symbols (~, 2x, arrows, &, w.r.t.) used in running text?"
+
+[[feature]]
+id = "latin-abbreviations"
+dimension = "symbols"
+title = "Latin abbreviations and 'etc.'"
+title_ko = "라틴 약어(e.g., i.e., etc.)"
+conference = "e.g., i.e. and etc. used in running sentences to compress explanations."
+journal = "'for example', 'that is', 'such as' in running text; e.g. and i.e. acceptable inside parentheses; lists completed instead of 'etc.'."
+rule = "Use e.g. and i.e. only inside parentheses; in running text write 'for example' or 'that is'; replace 'etc.' with a complete list or 'and others'."
+examples = [
+  ["Several salts, e.g., LiFSI, LiTFSI etc., were tested.", "Several salts (LiFSI, LiTFSI and LiPF6) were tested."],
+]
+checks = ["lint:latin-in-prose"]
+
+[[feature]]
+id = "typographic-emphasis"
+dimension = "symbols"
+title = "Typographic emphasis and numerals"
+title_ko = "강조 서체와 숫자 표기"
+conference = "Bold or italic words for emphasis inside sentences, ALL-CAPS words, sentences that start with a numeral, units without spaces (25°C, 10mA)."
+journal = "No typographic emphasis; italics only for symbols, species, genes and defined terms; sentences do not start with numerals; SI spacing between value and unit."
+rule = "Remove bold or capitalized emphasis inside sentences; do not start sentences with numerals; put a space between a number and its unit (25 °C, 10 mA cm−2; no space before %)."
+examples = [
+  ["This is **critical**. 128 cells were cycled at 25°C.", "A total of 128 cells were cycled at 25 °C."],
+]
+checks = ["lint:inline-emphasis", "lint:numeral-start", "lint:unit-spacing"]
+
+# ============================================================== cohesion
+
+[[feature]]
+id = "paragraph-cohesion"
+dimension = "cohesion"
+title = "Connection between paragraphs"
+title_ko = "문단 간 연결"
+conference = "(any register) Paragraphs that start a new topic without linking to the previous one."
+journal = "Each paragraph opens with a sentence that links to the preceding point, by topic continuity (given before new) or a logical connective, and develops one point."
+rule = "Open each paragraph with a sentence that connects it to the previous paragraph (shared topic or explicit logical relation), and put known information before new information within sentences."
+examples = [
+  ["(previous paragraph on SEI composition) Full cells were also tested.", "To determine whether the LiF-rich interphase also stabilizes full cells, Li||NMC811 cells were assembled ..."],
+]
+checks = ["lint:paragraph-disconnect", "metric:adjacent_paragraph_overlap"]
+judge = "Does each paragraph clearly follow from the previous one (topic continuity or explicit logical relation)?"
+
+[[feature]]
+id = "section-cohesion"
+dimension = "cohesion"
+title = "Connection between sections and with the aim"
+title_ko = "섹션 간 연결과 연구 목적의 일관성"
+conference = "(any register) Sections that read as independent blocks; conclusions that do not answer the stated aim; results that do not appear in the abstract, or abstract claims that the results do not support."
+journal = "Each section opens by stating its purpose in relation to the aim or to the previous section; the aim stated in the Introduction, the results reported, and the conclusions drawn correspond one to one."
+rule = "Make each section open with its purpose in relation to the study aim or the previous section; make sure every aim stated in the Introduction is answered in Results and Conclusions, and that the Abstract and Conclusions claim nothing that the Results do not show."
+examples = [
+  ["## Results\nWe trained the model.", "## Results\nTo test whether the additive changes the interphase composition, the anodes were analysed by XPS after 10 cycles."],
+]
+checks = ["lint:section-disconnect"]
+judge = "Do the sections connect to each other and to the stated aim, and do the abstract and conclusions claim only what the results show?"
+
+# ============================================================ redundancy
+
+[[feature]]
+id = "repetition"
+dimension = "redundancy"
+title = "Repeated phrases and sentences"
+title_ko = "중복 구문·문장"
+conference = "(any register; frequent in LLM output) The same phrase repeated across paragraphs, the same claim restated in several places, near-duplicate sentences."
+journal = "Each statement is made once, in its place; later references are brief."
+rule = "State each point once; remove near-duplicate sentences and repeated phrasing; when a point must be recalled, refer back briefly instead of restating it."
+examples = [
+  ["The LiF-rich interphase improves stability. ... As shown above, the LiF-rich interphase improves stability.", "The LiF-rich interphase improves stability. ... This stability (Section 2.2) ..."],
+]
+checks = ["lint:repeated-phrase", "lint:near-duplicate-sentence", "metric:repeated_4grams_per_1000_words"]
+judge = "Are claims, phrases or sentences repeated unnecessarily?"
+
+[[feature]]
+id = "monotony"
+dimension = "redundancy"
+title = "Monotonous openings and word echoes"
+title_ko = "단조로운 문장 시작과 단어 반복"
+conference = "(any register) Runs of sentences beginning with the same word; the same word several times in adjacent sentences."
+journal = "Varied sentence openings driven by the information flow; consistent technical terms but no unnecessary echoes."
+rule = "Vary sentence openings according to the information flow and avoid repeating the same non-technical word in adjacent sentences; keep technical terms consistent."
+examples = [
+  ["We measured X. We then measured Y. We found Z.", "X was measured first, and Y subsequently; the comparison showed Z."],
+]
+checks = ["lint:repeated-opener", "lint:word-echo"]
+
+[[feature]]
+id = "concision"
+dimension = "redundancy"
+title = "Concision"
+title_ko = "간결성"
+conference = "(any register) Wordy phrases and redundant pairs: in order to, due to the fact that, a large number of, completely eliminate, future prospects."
+journal = "The shortest accurate expression."
+rule = "Replace wordy phrases and redundant pairs with the concise form (in order to -> to; due to the fact that -> because; a large number of -> many)."
+examples = [
+  ["In order to completely eliminate dendrites, a large number of additives were tested.", "To eliminate dendrites, many additives were tested."],
+]
+checks = ["lint:wordiness"]
+
+# ============================================================ consistency
+
+[[feature]]
+id = "term-consistency"
+dimension = "consistency"
+title = "One concept, one term"
+title_ko = "용어 일관성"
+conference = "(any register) Synonym cycling for one concept (interphase / interface layer / protective film), variant spellings and hyphenations, mixed US and UK spelling."
+journal = "One term per concept, one spelling convention, one hyphenation, one form of figure citation."
+rule = "Use one term for each concept throughout (do not vary technical terms for elegance), one spelling convention (the target's), one hyphenation of each compound and one form of figure citation."
+examples = [
+  ["The SEI ... the interface layer ... the protective film ... the passivation skin", "The SEI ... the SEI ... the SEI"],
+]
+checks = ["lint:mixed-spelling", "lint:spelling-target", "lint:variant-forms"]
+judge = "Is each concept referred to by one consistent term throughout?"
+
+[[feature]]
+id = "abbreviation-discipline"
+dimension = "consistency"
+title = "Abbreviation discipline"
+title_ko = "약어 관리"
+conference = "(any register) Abbreviations used before definition, defined twice, or defined and never used."
+journal = "Each abbreviation defined once at first use (abstract and main text separately if the journal requires), used consistently afterwards, and only introduced if it is used repeatedly."
+rule = "Define each abbreviation once at first use and use it consistently afterwards; do not define abbreviations that are not used again."
+examples = [
+  ["The SEI forms ... solid electrolyte interphase (SEI) ...", "The solid electrolyte interphase (SEI) forms ... the SEI ..."],
+]
+checks = ["lint:abbreviation-redefined", "lint:abbreviation-unused", "lint:abbreviation-late-definition"]
+
+[[feature]]
+id = "units-and-numbering"
+dimension = "consistency"
+title = "Unit notation and figure order"
+title_ko = "단위 표기와 그림 번호 순서"
+conference = "(any register) Mixed unit notation (mAh/g and mAh g−1), figures cited out of numerical order."
+journal = "One unit notation as the journal specifies; figures and tables numbered in the order of first citation."
+rule = "Use one unit notation throughout (as the journal specifies) and cite figures and tables in numerical order."
+examples = [
+  ["150 mAh/g ... 148 mAh g−1", "150 mAh g−1 ... 148 mAh g−1"],
+]
+checks = ["lint:unit-format-mixed", "lint:figure-order"]
+
+# =============================================================== clarity
+
+[[feature]]
+id = "clear-reference"
+dimension = "clarity"
+title = "Clear reference"
+title_ko = "지시어의 명확성"
+conference = "(any register) Bare 'This shows', 'This is because', ambiguous 'it' and 'they'."
+journal = "Demonstratives followed by a noun ('This increase', 'These results'); pronouns with a single possible antecedent."
+rule = "Follow 'this', 'these', 'that' and 'those' with a noun when they refer to a previous statement, and make sure every pronoun has one clear antecedent."
+examples = [
+  ["This shows that it is stable.", "This increase in Coulombic efficiency shows that the interphase is stable."],
+]
+checks = ["lint:bare-demonstrative"]
+judge = "Are there demonstratives or pronouns with unclear referents?"
+
+[[feature]]
+id = "sentence-length"
+dimension = "clarity"
+title = "Readable sentence length"
+title_ko = "읽기 쉬운 문장 길이"
+conference = "(risk after conversion) Over-long sentences that chain several clauses to sound formal."
+journal = "Sentences as long as the reasoning requires, rarely above 40 words; one main idea per sentence."
+rule = "Keep sentences readable: one main idea per sentence, rarely more than 40 words; split long sentences at clause boundaries while keeping the logical connective."
+examples = [
+  ["(62-word sentence chaining four clauses)", "(two sentences of 25 and 30 words linked by 'Consequently')"],
+]
+checks = ["lint:long-sentence", "metric:sentence_length_sd"]
+
+[[feature]]
+id = "parallelism"
+dimension = "clarity"
+title = "Parallelism and modifiers"
+title_ko = "병렬 구조와 수식어 위치"
+conference = "(any register) List items in different grammatical forms; dangling modifiers ('Using XPS, the interphase was found ...')."
+journal = "Parallel grammatical forms in lists and comparisons; modifiers attached to the right subject."
+rule = "Keep items in lists and comparisons grammatically parallel, and attach every introductory modifier to the subject that performs it."
+examples = [
+  ["Using XPS, the interphase was found to contain LiF.", "XPS showed that the interphase contained LiF."],
+]
+judge = "Are lists and comparisons grammatically parallel, and are there dangling modifiers?"

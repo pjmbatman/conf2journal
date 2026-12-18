@@ -25,7 +25,9 @@ INSTRUCTIONS = (
     "journals (Elsevier, Nature, Science, Cell Press, ACS, RSC, Wiley, IEEE, ACM ...) instead of the "
     "register of ML conference papers. Before drafting or rewriting manuscript text, call get_style_guide "
     "with the target journal and field (call list_targets if unsure of the ids). After writing, call "
-    "lint_manuscript on your output and revise any error or warning that is not a legitimate technical use. "
+    "check_manuscript on your output, passing the source text (rewrite) or research material (draft) as source, "
+    "and revise every error or warning that is not a legitimate technical use; repeat until none remain. For "
+    "features that need judgement, call get_review_rubric and score your own text honestly. "
     "Never change data, numbers, citations or the scope of claims; use placeholders such as "
     "[CITATION NEEDED] for missing information."
 )
@@ -82,6 +84,47 @@ def lint_manuscript(
     Returns findings with line, severity, message and suggested alternatives, plus summary statistics.
     Severities are adjusted to the journal and field profile."""
     return lint_text(text, journal, field, voice, min_severity).to_dict()
+
+
+@server.tool()
+def check_manuscript(
+    text: str,
+    source: str | None = None,
+    mode: str = "rewrite",
+    journal: str = "generic",
+    field: str = "generic",
+    voice: str | None = None,
+    spelling: str | None = None,
+    min_severity: str = "info",
+) -> dict:
+    """Full harness check of a draft: register (conference vs journal style), writing quality (paragraph and
+    section cohesion, repetition, consistency of terms, abbreviations, spelling and units, clarity) and, if a
+    source is given, integrity (numbers, citations and cross-references unchanged; nothing invented). Returns
+    findings mapped to catalogue features, a per-feature scorecard (pass / fail / note / review / n/a) and metrics."""
+    from .harness import check
+
+    return check(text, source, mode, journal, field, voice, spelling, min_severity).to_dict()
+
+
+@server.tool()
+def get_review_rubric(text: str, source: str | None = None, mode: str = "rewrite", journal: str = "generic",
+                      field: str = "generic") -> str:
+    """Rubric for the features that cannot be checked automatically (introduction funnel, observation versus
+    interpretation, calibration of claims, cohesion, tense, parallelism ...). Score the text against it and fix
+    every feature that scores below 2."""
+    from .catalog import review_prompt
+    from .compose import target_line
+
+    return review_prompt(text, source, mode, target_line(journal, field))
+
+
+@server.tool()
+def list_features() -> str:
+    """The feature catalogue: every feature that distinguishes conference from journal register, every basic
+    writing-quality feature, and the integrity invariants, with rules, examples and how each is checked."""
+    from .catalog import features_markdown
+
+    return features_markdown()
 
 
 @server.resource("conf2journal://core-rules", name="core-rules", mime_type="text/markdown")

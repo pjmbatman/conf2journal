@@ -22,7 +22,7 @@ Determine from the request (ask only if it cannot be inferred):
 Read, in this order:
 
 1. `references/rewrite.md` or `references/draft.md` (the task procedure)
-2. `references/core.md` (the rules shared by all targets, including the integrity constraints)
+2. `references/core.md` (the feature catalogue: register, writing-quality and integrity rules with examples)
 3. `references/journals/<journal>.md` and `references/fields/<field>.md`
 4. `references/lexicon.md` (conference-register wording and alternatives)
 
@@ -40,17 +40,25 @@ Apply the procedure. The essentials:
 
 Integrity constraints override everything: do not add, remove or change data, numbers, units, statistics, conditions, equations, formulas or citations; do not invent references or results; insert `[CITATION NEEDED]` or `[AUTHOR: ...]` placeholders where information is missing; never strengthen a claim; keep LaTeX commands and citation keys intact.
 
-## 4. Check
+## 4. Check and revise (harness loop)
 
-Save the draft to a temporary file and run the linter with the same target:
+Save the source and your draft to temporary files and run the full check with the same target:
 
 ```bash
-python scripts/c2j.py lint --journal <id> --field <id> --fail-on never draft.md
+python scripts/c2j.py check draft.md --source source.md --mode rewrite --journal <id> --field <id> --fail-on never
 ```
 
-Revise every `error` and every `warning` unless the flagged word is a legitimate technical term in context (for example "ablation" in surgery, "significant" next to a P value, "landscape" in "energy landscape"). `info` findings are prompts to reconsider, not mandatory changes. The linter needs only the Python standard library (Python 3.11 or later). If Python is unavailable, check the text manually against `references/lexicon.md`.
+It reports three families of findings, each mapped to a feature of the catalogue (`references/core.md`):
 
-Also verify by comparison with the input that every number, unit, citation marker and cross-reference is unchanged.
+- **register**: conference habits that remain (promotional wording, phrase templates, phrasal verbs, symbols, headings, section architecture, contribution lists ...);
+- **quality**: basic writing craft independent of style (paragraph and section cohesion, repeated phrases and near-duplicate sentences, monotonous openings, wordiness, abbreviation discipline, mixed spelling or unit notation, figure order, bare "This", over-long sentences);
+- **integrity** (with `--source`): numbers, citations and cross-references lost or added.
+
+Revise every `error` and `warning` and run the check again, up to three rounds. Keep a flagged word only if it is a legitimate technical term in context (for example "ablation" in surgery, "significant" next to a P value, "energy landscape" in physics) and say so in the notes. `info` findings are prompts to reconsider. Integrity findings are never acceptable.
+
+Then review the features that cannot be checked automatically: run `python scripts/c2j.py review-prompt draft.md --source source.md --journal <id> --field <id>`, score your draft honestly against the rubric (introduction funnel, observation versus interpretation, claim calibration, cohesion, tense, parallelism ...) and fix every feature scored below 2.
+
+The scripts need only the Python standard library (Python 3.11 or later). If Python is unavailable, check the text manually against `references/core.md` and `references/lexicon.md`.
 
 ## 5. Respond
 

@@ -1,10 +1,9 @@
-"""Deterministic detection of conference-register features.
+"""Deterministic checks for conference-register features (the "register" family).
 
-The linter does not rewrite anything. It finds wording and structural habits
-that the style guide asks a writer (or a model) to remove, so that a rewrite
-can be checked before and after. It is deliberately conservative: matches are
-reported with a severity, and profiles can relax or ignore rules for fields in
-which a term is legitimate (for example "end-to-end" in computing journals).
+Lexicon matches come from ``data/lexicon.toml``; structural rules are
+implemented here. Writing-quality checks independent of register live in
+``quality.py`` and source/output comparisons in ``integrity.py``. All of them
+produce ``Finding`` objects and use the same profile-based severity adjustment.
 """
 
 from __future__ import annotations
@@ -12,25 +11,32 @@ from __future__ import annotations
 import re
 from dataclasses import asdict, dataclass
 
+from .doc import Document, excerpt, line_col, parse
 from .profiles import SEVERITIES, Profile, Term, get_profile, lexicon, resolve_settings
 
-# Structural rules implemented in code; ids can be relaxed/ignored by profiles
-# exactly like lexicon term ids.
+# Structural rules implemented in code: id -> (default severity, category).
 STRUCTURAL_RULES: dict[str, tuple[str, str]] = {
     "contribution-list": ("error", "structure"),
     "contribution-bullets": ("error", "structure"),
     "roadmap": ("warning", "structure"),
-    "run-in-heading": ("warning", "structure"),
-    "main-text-bullets": ("info", "structure"),
-    "colon-reveal": ("warning", "structure"),
-    "rhetorical-question": ("info", "structure"),
-    "exclamation": ("warning", "informal"),
+    "run-in-heading": ("warning", "slide-formatting"),
+    "main-text-bullets": ("info", "slide-formatting"),
+    "colon-reveal": ("warning", "punctuation"),
+    "rhetorical-question": ("info", "punctuation"),
+    "exclamation": ("warning", "punctuation"),
     "em-dash": ("info", "punctuation"),
     "em-dash-density": ("warning", "punctuation"),
     "fragmented-sentences": ("info", "sentence"),
+    "one-sentence-paragraph": ("info", "sentence"),
     "significant-without-statistics": ("warning", "claim"),
     "we-subject-density": ("info", "voice"),
     "method-as-agent": ("info", "voice"),
+    "pitch-opening": ("warning", "structure"),
+    "related-work-section": ("info", "headings"),
+    "conference-section-name": ("warning", "headings"),
+    "heading-question": ("warning", "headings"),
+    "heading-rhetorical": ("warning", "headings"),
+    "title-style": ("warning", "headings"),
 }
 
 
@@ -44,6 +50,7 @@ class Finding:
     excerpt: str
     message: str
     suggestions: list[str]
+    family: str = "register"
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -74,76 +81,48 @@ class Report:
         }
 
 
-# ------------------------------------------------------------------ masking
+class Adjuster:
+    """Severity adjustment from journal and field profiles."""
 
-_MASK_PATTERNS = [
-    re.compile(r"(?s)```.*?```"),                       # fenced code
-    re.compile(r"`[^`\n]*`"),                            # inline code
-    re.compile(r"(?s)\$\$.*?\$\$"),                      # display math
-    re.compile(r"(?<!\\)\$[^$\n]*(?<!\\)\$"),            # inline math
-    re.compile(r"\\(cite[a-zA-Z]*|ref|eqref|label|url|href|includegraphics|input|bibliography[a-z]*)\*?(\[[^\]]*\])*\{[^}]*\}"),
-    re.compile(r"https?://\S+"),
-    re.compile(r"(?s)<!--.*?-->"),                       # HTML comments
-]
-_LATEX_COMMENT = re.compile(r"(?m)(?<!\\)%.*$")
-_LATEX_HINT = re.compile(r"\\(documentclass|begin\{|section\*?\{|subsection|cite|ref\{|label\{|textbf|emph)")
+    def __init__(self, journal: Profile, field: Profile, min_severity: str = "info") -> None:
+        self.relax = set(journal.relax) | set(field.relax)
+        self.ignore = set(journal.ignore) | set(field.ignore)
+        self.strict = set(journal.strict) | set(field.strict)
+        self.min_severity = min_severity
 
-
-def _mask(text: str) -> str:
-    """Blank out code, math, citations, URLs and comments, preserving offsets."""
-
-    def blank(m: re.Match) -> str:
-        return "".join("\n" if ch == "\n" else " " for ch in m.group(0))
-
-    pats = list(_MASK_PATTERNS)
-    if _LATEX_HINT.search(text):
-        pats.append(_LATEX_COMMENT)
-    for pat in pats:
-        text = pat.sub(blank, text)
-    return text
+    def severity(self, rule: str, category: str, base: str) -> str | None:
+        if rule in self.ignore or category in self.ignore:
+            return None
+        idx = SEVERITIES.index(base)
+        if rule in self.relax or category in self.relax:
+            idx -= 1
+        if rule in self.strict or category in self.strict:
+            idx += 1
+        if idx < 0:
+            return None
+        sev = SEVERITIES[min(idx, len(SEVERITIES) - 1)]
+        if SEVERITIES.index(sev) < SEVERITIES.index(self.min_severity):
+            return None
+        return sev
 
 
-# --------------------------------------------------------------- sentences
+class Collector:
+    def __init__(self, text: str, adjuster: Adjuster, family: str) -> None:
+        self.text = text
+        self.adj = adjuster
+        self.family = family
+        self.findings: list[Finding] = []
 
-_ABBREVIATIONS = (
-    "e.g", "i.e", "et al", "Fig", "Figs", "Eq", "Eqs", "Ref", "Refs", "ca", "vs",
-    "cf", "approx", "Dr", "Prof", "No", "Vol", "Sect", "Sec", "Tab", "resp", "Suppl",
-    "etc", "Mr", "Ms", "St", "wt", "vol", "min", "max", "Ch", "pp",
-)
-_SENT_END = re.compile(r"[.!?](?=[\"')\]]*\s+[\"'(\[]?[A-Z0-9\\])|[.!?]\s*$|\n\s*\n")
-
-
-@dataclass
-class Sentence:
-    start: int
-    end: int
-    text: str
-
-
-def split_sentences(text: str) -> list[Sentence]:
-    sentences: list[Sentence] = []
-    start = 0
-    for m in _SENT_END.finditer(text):
-        end = m.end()
-        candidate = text[start:end]
-        stripped = candidate.rstrip()
-        if stripped.endswith("."):
-            last = re.search(r"([A-Za-z]+)\.$", stripped)
-            if last and last.group(1) in {a.split(".")[-1] for a in _ABBREVIATIONS}:
-                continue
-            if re.search(r"\b[A-Z]\.$", stripped):  # initials such as "J."
-                continue
-        if candidate.strip():
-            lead = len(candidate) - len(candidate.lstrip())
-            sentences.append(Sentence(start + lead, end, candidate.strip()))
-        start = end
-    if text[start:].strip():
-        lead = len(text[start:]) - len(text[start:].lstrip())
-        sentences.append(Sentence(start + lead, len(text), text[start:].strip()))
-    return sentences
+    def add(self, rule, category, base, start, end, message, suggestions=()):
+        sev = self.adj.severity(rule, category, base)
+        if sev is None:
+            return
+        line, col = line_col(self.text, start)
+        self.findings.append(Finding(rule, category, sev, line, col, excerpt(self.text, start, end), message,
+                                     list(suggestions), self.family))
 
 
-def _dedupe(findings: list["Finding"]) -> list["Finding"]:
+def _dedupe(findings: list[Finding]) -> list[Finding]:
     """Keep one lexicon finding per position (the most severe)."""
     best: dict[tuple[int, int], Finding] = {}
     for f in findings:
@@ -154,130 +133,81 @@ def _dedupe(findings: list["Finding"]) -> list["Finding"]:
     return list(best.values())
 
 
-def _line_col(text: str, offset: int) -> tuple[int, int]:
-    line = text.count("\n", 0, offset) + 1
-    col = offset - (text.rfind("\n", 0, offset) + 1) + 1
-    return line, col
-
-
-def _excerpt(text: str, start: int, end: int, width: int = 40) -> str:
-    a = max(0, start - width)
-    b = min(len(text), end + width)
-    s = text[a:b].replace("\n", " ")
-    return ("..." if a > 0 else "") + s.strip() + ("..." if b < len(text) else "")
-
-
-# ------------------------------------------------------------------ linter
+ALLOWED_LIST_SECTION = re.compile(
+    r"highlights?|key points|key findings|graphical abstract|keywords|index terms|in brief|etoc|toc|"
+    r"bigger picture|context ?& ?scale|reporting summary|references|bibliography|acknowledg|author contributions|"
+    r"data availability|materials|reagents|key resources|supplementary|checklist|revision notes|author checklist|"
+    r"declaration|funding|abbreviations|nomenclature",
+    re.I,
+)
+CONFERENCE_SECTIONS = re.compile(
+    r"^\s*(?:\d+(?:\.\d+)*\.?\s+)?(experiments|experimental results|experimental setup|evaluation|our (approach|method)|"
+    r"proposed (method|approach|framework)|the proposed \w+|method|approach|preliminaries|problem (formulation|setup|statement|setting)|"
+    r"broader impacts?( statement)?|ethics statement|reproducibility statement|impact statement|limitations and future work|"
+    r"ablations?( studies| study)?|analysis|main results|setup|implementation details)\s*$",
+    re.I,
+)
+RELATED_WORK = re.compile(r"^\s*(?:\d+(?:\.\d+)*\.?\s+)?(related work|prior work|background and related work|related literature)\s*$", re.I)
+RHETORICAL_HEADING = re.compile(
+    r"\b(all you need|is all|meets?|strikes back|revisited|the good, the bad|unleash|unlock|demystif|"
+    r"made (easy|simple)|in the wild|for free|done right|matters?|the devil|secret|recipe|magic|"
+    r"putting it (all )?together|a closer look|deep dive|lessons learned|what('s| is) next|beyond|towards?|"
+    r"why (does|do|is|it)|how (does|do|to|far|well)|when (does|do))\b",
+    re.I,
+)
 
 
 class Linter:
-    def __init__(
-        self,
-        journal: str | None = None,
-        field: str | None = None,
-        voice: str | None = None,
-        min_severity: str = "info",
-    ) -> None:
+    def __init__(self, journal: str | None = None, field: str | None = None, voice: str | None = None,
+                 min_severity: str = "info") -> None:
         self.journal: Profile = get_profile("journal", journal)
         self.field: Profile = get_profile("field", field)
         self.voice, _ = resolve_settings(self.journal, self.field, voice, None)
-        self.min_severity = min_severity
-        self.relax = set(self.journal.relax) | set(self.field.relax)
-        self.ignore = set(self.journal.ignore) | set(self.field.ignore)
-        self.strict = set(self.journal.strict) | set(self.field.strict)
+        self.adj = Adjuster(self.journal, self.field, min_severity)
         self._compiled: list[tuple[Term, list[re.Pattern]]] = []
         for term in lexicon():
             flags = 0 if term.case_sensitive else re.IGNORECASE
             self._compiled.append((term, [re.compile(p, flags) for p in term.patterns]))
 
-    # -- severity adjustment -------------------------------------------------
+    def lint(self, text: str, doc: Document | None = None) -> Report:
+        doc = doc or parse(text)
+        col = Collector(text, self.adj, "register")
+        self._lexicon(doc, col)
+        col.findings = _dedupe(col.findings)
+        self._structure(doc, col)
+        self._headings(doc, col)
+        findings = sorted(col.findings, key=lambda f: (f.line, f.column, f.rule))
+        return Report(findings, register_stats(doc), self.journal.id, self.field.id, self.voice)
 
-    def _severity(self, rule: str, category: str, base: str) -> str | None:
-        if rule in self.ignore or category in self.ignore:
-            return None
-        idx = SEVERITIES.index(base)
-        if rule in self.relax or category in self.relax:
-            idx -= 1
-        if rule in self.strict or category in self.strict:
-            idx += 1
-        if idx < 0:
-            return None
-        idx = min(idx, len(SEVERITIES) - 1)
-        sev = SEVERITIES[idx]
-        if SEVERITIES.index(sev) < SEVERITIES.index(self.min_severity):
-            return None
-        return sev
+    # ---------------------------------------------------------------- lexicon
 
-    def _add(self, out, text, rule, category, base, start, end, message, suggestions=()):
-        sev = self._severity(rule, category, base)
-        if sev is None:
-            return
-        line, col = _line_col(text, start)
-        out.append(
-            Finding(rule, category, sev, line, col, _excerpt(text, start, end), message, list(suggestions))
-        )
-
-    # -- main entry ------------------------------------------------------------
-
-    def lint(self, text: str) -> Report:
-        masked = _mask(text)
-        sentences = split_sentences(masked)
-        out: list[Finding] = []
-        self._lexicon(text, masked, sentences, out)
-        out = _dedupe(out)
-        self._structure(text, masked, sentences, out)
-        out.sort(key=lambda f: (f.line, f.column, f.rule))
-        words = len(re.findall(r"[A-Za-z][A-Za-z'-]*", masked))
-        we_sent = sum(1 for s in sentences if re.match(r"(?:[\"'(\[]\s*)?We\b", s.text))
-        stats = {
-            "words": words,
-            "sentences": len(sentences),
-            "mean_sentence_length": round(words / len(sentences), 1) if sentences else 0.0,
-            "we_initial_sentence_ratio": round(we_sent / len(sentences), 2) if sentences else 0.0,
-            "findings_per_100_words": round(100 * len(out) / words, 2) if words else 0.0,
-        }
-        return Report(out, stats, self.journal.id, self.field.id, self.voice)
-
-    def _lexicon(self, text, masked, sentences, out):
-        starts = {s.start for s in sentences}
+    def _lexicon(self, doc: Document, col: Collector) -> None:
+        sents = doc.sentences
+        starts = {s.start for s in sents}
+        # Lexicon terms apply to prose: paragraphs and list items, not headings.
+        spans = [(b.start, b.end) for b in doc.blocks if b.kind in ("paragraph", "item")]
         for term, pats in self._compiled:
-            for pat in pats:
-                for m in pat.finditer(masked):
-                    if term.sentence_initial:
-                        # Allow leading quotes/brackets/markup before the word.
-                        pre = masked[: m.start()]
-                        k = len(pre.rstrip(" \t*_\"'([")) if pre else 0
-                        if m.start() not in starts and k not in starts and not any(
-                            s.start <= m.start() <= s.start + 3 for s in sentences
-                        ):
+            for start, end in spans:
+                region = doc.masked[start:end]
+                for pat in pats:
+                    for m in pat.finditer(region):
+                        pos = start + m.start()
+                        if term.sentence_initial:
+                            pre = doc.masked[:pos]
+                            k = len(pre.rstrip(" \t*_\"'([")) if pre else 0
+                            if pos not in starts and k not in starts and not any(
+                                s.start <= pos <= s.start + 3 for s in sents
+                            ):
+                                continue
+                        if term.id == "soft-opener" and m.group(0).lower().startswith("significantly"):
                             continue
-                    if term.id == "soft-opener" and m.group(0).lower().startswith("significantly"):
-                        continue  # handled by the statistics rule
-                    self._add(
-                        out, text, term.id, term.category, term.severity, m.start(), m.end(),
-                        f"'{m.group(0).strip()}': {term.note}", term.alternatives,
-                    )
+                        col.add(term.id, term.category, term.severity, pos, start + m.end(),
+                                f"'{m.group(0).strip()}': {term.note}", term.alternatives)
 
-    # -- structural rules ----------------------------------------------------
+    # -------------------------------------------------------------- structure
 
-    def _structure(self, text, masked, sentences, out):
-        lines = masked.split("\n")
-        offsets = []
-        pos = 0
-        for ln in lines:
-            offsets.append(pos)
-            pos += len(ln) + 1
-
-        # Section context: bullets are fine under Highlights / Key points etc.
-        allowed_list_section = re.compile(
-            r"highlights?|key points|key findings|graphical abstract|keywords|index terms|"
-            r"in brief|etoc|toc|bigger picture|context ?& ?scale|reporting summary|references|"
-            r"bibliography|acknowledg|author contributions|data availability|materials|reagents|"
-            r"supplementary|checklist|revision notes|author checklist",
-            re.I,
-        )
-        heading = re.compile(r"^\s*(#{1,6}\s+(.*)|\\(?:sub)*section\*?\{([^}]*)\}|([A-Z][A-Za-z &]{2,40}):?\s*$)")
-        bullet = re.compile(r"^\s*(?:[-*\u2022\u25aa\u2023]|\d+[.)]|\([a-z0-9]+\)|\\item)\s+")
+    def _structure(self, doc: Document, col: Collector) -> None:
+        text, masked = doc.text, doc.masked
         contrib_intro = re.compile(
             r"\b(our|the) (main |key |primary |principal |major )?contributions? (of this (paper|work) )?(are|is|include)"
             r"|\bwe (make|offer|provide) the following (\w+ )?contributions"
@@ -288,151 +218,204 @@ class Linter:
         )
         contrib_item = re.compile(
             r"^\s*(?:[-*\u2022]|\d+[.)]|\\item)\s+(\*\*[^*]+\*\*\s*[:.]?\s*)?"
-            r"(We (propose|introduce|present|show|demonstrate|develop|design|release|provide|establish|achieve)"
+            r"(We (propose|introduce|present|show|demonstrate|develop|design|release|provide|establish|achieve|conduct)"
             r"|A (novel|new) |Our )",
             re.I,
         )
+        run_in = re.compile(r"^\s*(\*\*[^*\n]{2,80}?\*\*|__[^_\n]{2,80}?__|\\textbf\{[^}]{2,80}\}|\\paragraph\{[^}]{2,80}\}|\*[^*\n]{2,60}?\*)\s*[.:]?\s+\S")
 
-        section = ""
-        prev_blank = True
-        for i, ln in enumerate(lines):
-            raw_line = text.split("\n")[i] if i < len(text.split("\n")) else ln
-            h = heading.match(raw_line)
-            if h and (h.group(2) or h.group(3) or (h.group(4) and prev_blank)):
-                section = (h.group(2) or h.group(3) or h.group(4) or "").strip()
-            in_allowed = bool(allowed_list_section.search(section))
-            off = offsets[i]
-
-            if bullet.match(raw_line) and not in_allowed:
-                if contrib_item.match(raw_line):
-                    self._add(out, text, "contribution-bullets", "structure", "error", off, off + len(ln),
-                              "Bulleted contribution statement. Journals expect the aim and principal findings "
-                              "in continuous prose at the end of the Introduction.",
-                              ["Merge the items into one closing paragraph: aim, approach, principal finding."])
+        for b in doc.blocks:
+            if b.kind == "item" and not ALLOWED_LIST_SECTION.search(b.section):
+                if contrib_item.match(b.text):
+                    col.add("contribution-bullets", "structure", "error", b.start, b.end,
+                            "Bulleted contribution statement. Journals expect the aim and principal findings in "
+                            "continuous prose at the end of the Introduction.",
+                            ["Merge the items into one closing paragraph: aim, approach, principal finding."])
                 else:
-                    self._add(out, text, "main-text-bullets", "structure", "info", off, off + len(ln),
-                              "Bullet list in the main text. Most journals expect continuous prose outside "
-                              "Highlights, Key points or Methods lists.",
-                              ["Convert to prose unless the journal or section explicitly uses lists."])
-
-            m = re.match(r"^\s*(\*\*[^*\n]{2,80}?\*\*|__[^_\n]{2,80}?__|\\textbf\{[^}]{2,80}\}|\\paragraph\{[^}]{2,80}\}|\*[^*\n]{2,60}?\*)\s*[.:]?\s+\S", raw_line)
-            if m and prev_blank and not bullet.match(raw_line):
-                self._add(out, text, "run-in-heading", "structure", "warning", off, off + m.end(1),
-                          "Bold or italic run-in label used as a paragraph headline (conference style).",
-                          ["Remove the label and open the paragraph with a topic sentence."])
-            prev_blank = not raw_line.strip()
+                    col.add("main-text-bullets", "slide-formatting", "info", b.start, b.end,
+                            "Bullet list in the main text. Most journals expect continuous prose outside Highlights, "
+                            "Key points or Methods lists.", ["Convert to prose unless the section explicitly uses lists."])
+            if b.kind == "paragraph":
+                m = run_in.match(b.text)
+                if m:
+                    col.add("run-in-heading", "slide-formatting", "warning", b.start, b.start + m.end(1),
+                            "Bold or italic run-in label used as a paragraph headline (conference style).",
+                            ["Remove the label and open the paragraph with a topic sentence."])
+                if (len(b.sentences) == 1 and len(re.findall(r"\w+", b.sentences[0].text)) >= 4
+                        and not ALLOWED_LIST_SECTION.search(b.section) and not b.text.lstrip().startswith(("\\", "|", "!", "<"))):
+                    col.add("one-sentence-paragraph", "sentence", "info", b.start, b.end,
+                            "One-sentence paragraph. Journal paragraphs develop one point from a topic sentence "
+                            "through evidence to interpretation.", ["Merge it with the paragraph it belongs to."])
 
         for m in contrib_intro.finditer(masked):
-            self._add(out, text, "contribution-list", "structure", "error", m.start(), m.end(),
-                      "Explicit contribution list. Journals in most fields state the aim and findings in prose "
-                      "without enumerating 'contributions'.",
-                      ["Here we ...", "In this study, the effect of X on Y was examined ...",
-                       "This work examines ..."])
+            col.add("contribution-list", "structure", "error", m.start(), m.end(),
+                    "Explicit contribution list. Journals in most fields state the aim and findings in prose "
+                    "without enumerating 'contributions'.",
+                    ["Here we ...", "In this study, the effect of X on Y was examined ...", "This work examines ..."])
 
         for m in re.finditer(
             r"\b(the )?(rest|remainder) of (this|the) (paper|article|manuscript|work) is (organi[sz]ed|structured|arranged)"
             r"|\bthis (paper|article) is (organi[sz]ed|structured) as follows",
             masked, re.I,
         ):
-            self._add(out, text, "roadmap", "structure", "warning", m.start(), m.end(),
-                      "Paper roadmap paragraph; uncommon in science journals outside computing and engineering.",
-                      ["(delete)"])
+            col.add("roadmap", "structure", "warning", m.start(), m.end(),
+                    "Paper roadmap paragraph; uncommon in science journals outside computing and engineering.",
+                    ["(delete)"])
 
         for m in re.finditer(
             r"\b(the (answer|key|catch|idea|insight|trick|takeaway|upshot|punchline|result)|our (answer|insight|key idea|solution)"
             r"|in short|bottom line|tl;?dr|the short answer)\s*(is)?\s*:",
             masked, re.I,
         ):
-            self._add(out, text, "colon-reveal", "structure", "warning", m.start(), m.end(),
-                      "Colon reveal used for dramatic effect.",
-                      ["State the finding in a full sentence with its basis."])
+            col.add("colon-reveal", "punctuation", "warning", m.start(), m.end(),
+                    "Colon reveal used for dramatic effect.", ["State the finding in a full sentence with its basis."])
+
+        # Introduction opening
+        intro_pars = [b for b in doc.paragraphs if re.search(r"introduction", b.top_section or b.section, re.I)]
+        if intro_pars and intro_pars[0].sentences:
+            first = intro_pars[0].sentences[0]
+            if re.match(r"(In this (paper|work|study|article)|We |Our |This (paper|work) )", first.text):
+                col.add("pitch-opening", "structure", "warning", first.start, first.end,
+                        "The Introduction opens with the paper's own claim. Journal introductions open with the "
+                        "broad, referenced context and narrow to the gap.",
+                        ["Start with the general context of the problem, with references."])
 
         # Sentence-level rules
-        short_run: list[Sentence] = []
-        for s in sentences:
-            body = s.text
-            if body.endswith("?") and not body.lstrip().startswith(("#", "\\")):
-                self._add(out, text, "rhetorical-question", "structure", "info", s.start, s.end,
-                          "Question in the main text; journals usually state the research question declaratively.",
-                          ["The question addressed here is whether ...", "It remains unclear whether ..."])
-            nwords = len(re.findall(r"\w+", body))
-            if 0 < nwords <= 8 and not re.match(r"\s*(#|\\|\*\*)", body):
-                short_run.append(s)
-            else:
+        for b in doc.blocks:
+            if b.kind not in ("paragraph", "item"):
+                continue
+            short_run: list = []
+            for s in b.sentences + [None]:
+                if s is not None:
+                    body = s.text
+                    if body.endswith("?"):
+                        col.add("rhetorical-question", "punctuation", "info", s.start, s.end,
+                                "Question in the main text; journals usually state the research question declaratively.",
+                                ["The question addressed here is whether ...", "It remains unclear whether ..."])
+                    if re.search(r"\bsignifican(t|tly|ce)\b", body, re.I) and not re.search(
+                        r"\b[pP]\s*[<>=≤≥]|\b[pP][- ]?values?\b|statistic|confidence interval|\bCI\b|ANOVA|t-test|\bt\s*=|"
+                        r"χ2|chi-squared|Wilcoxon|Mann|Kruskal|Fisher|Bonferroni|FDR|q\s*<|\bn\s*=|two-sided|one-sided|"
+                        r"test(ed)?\b|\u00b1|s\.d\.|s\.e\.m\.|SEM\b|SD\b|significance level|alpha|α|not significant",
+                        body,
+                    ):
+                        m = re.search(r"\bsignifican(t|tly|ce)\b", body, re.I)
+                        st = s.start + m.start()
+                        col.add("significant-without-statistics", "claim", "warning", st, st + len(m.group(0)),
+                                "'significant' without a statistical test in the sentence. Journals reserve it for "
+                                "statistical significance.",
+                                ["substantial", "marked", "appreciable", "(give the value)", "(report the test and P value)"])
+                    if re.match(r"\s*(Our|The proposed|This) (method|model|approach|framework|system|algorithm|pipeline)\b"
+                                r".{0,40}\b(learns?|understands?|knows?|thinks?|discovers?|empowers?|enables? (users|researchers|us))\b",
+                                body, re.I):
+                        col.add("method-as-agent", "voice", "info", s.start, s.end,
+                                "Method described as an agent with intentions.",
+                                ["(make the result or measured quantity the subject)"])
+                    nwords = len(re.findall(r"\w+", body))
+                    if 0 < nwords <= 8:
+                        short_run.append(s)
+                        continue
                 if len(short_run) >= 3:
-                    self._add(out, text, "fragmented-sentences", "sentence", "info",
-                              short_run[0].start, short_run[-1].end,
-                              f"{len(short_run)} consecutive very short sentences; conference prose often uses "
-                              "punchy fragments where journals state the causal link.",
-                              ["Combine them with because, whereas, which, so that, although."])
+                    col.add("fragmented-sentences", "sentence", "info", short_run[0].start, short_run[-1].end,
+                            f"{len(short_run)} consecutive very short sentences; conference prose often uses punchy "
+                            "fragments where journals state the causal link.",
+                            ["Combine them with because, whereas, which, so that, although."])
                 short_run = []
 
-            if re.search(r"\bsignifican(t|tly|ce)\b", body, re.I) and not re.search(
-                r"\b[pP]\s*[<>=≤≥]|\b[pP][- ]?values?\b|statistic|confidence interval|\bCI\b|ANOVA|t-test|\bt\s*=|"
-                r"χ2|chi-squared|Wilcoxon|Mann|Kruskal|Fisher|Bonferroni|FDR|q\s*<|\bn\s*=|two-sided|one-sided|"
-                r"test(ed)?\b|\u00b1|s\.d\.|s\.e\.m\.|SEM\b|SD\b|significance level|alpha|α|not significant",
-                body,
-            ):
-                m = re.search(r"\bsignifican(t|tly|ce)\b", body, re.I)
-                st = s.start + m.start()
-                self._add(out, text, "significant-without-statistics", "claim", "warning", st, st + len(m.group(0)),
-                          "'significant' without a statistical test in the sentence. Journals reserve it for "
-                          "statistical significance.",
-                          ["substantial", "marked", "appreciable", "(give the value)",
-                           "(report the test and P value)"])
-
-            if re.match(r"\s*(Our|The proposed|This) (method|model|approach|framework|system|algorithm|pipeline)\b"
-                        r".{0,40}\b(learns?|understands?|knows?|thinks?|discovers?|empowers?|enables? (users|researchers|us))\b",
-                        body, re.I):
-                self._add(out, text, "method-as-agent", "voice", "info", s.start, s.end,
-                          "Method described as an agent with intentions.",
-                          ["(make the result or measured quantity the subject)"])
-        if len(short_run) >= 3:
-            self._add(out, text, "fragmented-sentences", "sentence", "info", short_run[0].start, short_run[-1].end,
-                      f"{len(short_run)} consecutive very short sentences.",
-                      ["Combine them with explicit causal or conditional links."])
-
         for m in re.finditer(r"!(?!\[)(?=\s|$)", masked):
-            self._add(out, text, "exclamation", "informal", "warning", m.start(), m.end(),
-                      "Exclamation mark in scientific prose.", ["."])
+            if any(b.start <= m.start() < b.end for b in doc.blocks if b.kind != "heading"):
+                col.add("exclamation", "punctuation", "warning", m.start(), m.end(),
+                        "Exclamation mark in scientific prose.", ["."])
 
-        dashes = list(re.finditer(r"\u2014|(?<!-)---(?!-)|(?<=\s)--(?=\s)", masked))
+        dashes = [d for d in re.finditer(r"\u2014|(?<!-)---(?!-)|(?<=\s)--(?=\s)", masked)
+                  if any(b.start <= d.start() < b.end for b in doc.blocks if b.kind != "heading")]
         for d in dashes:
-            self._add(out, text, "em-dash", "punctuation", "info", d.start(), d.end(),
-                      "Em dash. Frequent em-dash asides are characteristic of conference and LLM prose.",
-                      ["( ... )", ", which ...", "(split into two sentences)"])
+            col.add("em-dash", "punctuation", "info", d.start(), d.end(),
+                    "Em dash. Frequent em-dash asides are characteristic of conference and LLM prose.",
+                    ["( ... )", ", which ...", "(split into two sentences)"])
         words = len(re.findall(r"\w+", masked)) or 1
         if dashes and len(dashes) / words * 1000 > 6:
-            self._add(out, text, "em-dash-density", "punctuation", "warning", dashes[0].start(), dashes[0].end(),
-                      f"{len(dashes)} em dashes in {words} words ({len(dashes) / words * 1000:.1f} per 1000 words).",
-                      ["Keep em dashes for ranges or rare asides; use commas, parentheses or subordinate clauses."])
+            col.add("em-dash-density", "punctuation", "warning", dashes[0].start(), dashes[0].end(),
+                    f"{len(dashes)} em dashes in {words} words ({len(dashes) / words * 1000:.1f} per 1000 words).",
+                    ["Keep em dashes for rare asides; use commas, parentheses or subordinate clauses."])
 
-        if sentences:
-            ratio = sum(1 for s in sentences if re.match(r"(?:[\"'(\[]\s*)?We\b", s.text)) / len(sentences)
+        sents = doc.sentences
+        if len(sents) >= 5:
+            ratio = sum(1 for s in sents if re.match(r"(?:[\"'(\[]\s*)?We\b", s.text)) / len(sents)
             limit = {"active": 0.45, "balanced": 0.3, "passive": 0.12}[self.voice]
-            if ratio > limit and len(sentences) >= 5:
+            if ratio > limit:
                 base = "warning" if self.voice == "passive" else "info"
-                self._add(out, text, "we-subject-density", "voice", base, sentences[0].start, sentences[0].end,
-                          f"{ratio:.0%} of sentences begin with 'We' (target voice: {self.voice}, guideline "
-                          f"<= {limit:.0%}). Make results and phenomena the subject where natural.",
-                          ["The yield increased ...", "Figure 2 shows ...", "X was attributed to ..."])
+                col.add("we-subject-density", "voice", base, sents[0].start, sents[0].end,
+                        f"{ratio:.0%} of sentences begin with 'We' (target voice: {self.voice}, guideline <= {limit:.0%}). "
+                        "Make results and phenomena the subject where natural.",
+                        ["The yield increased ...", "Figure 2 shows ...", "X was attributed to ..."])
+
+    # --------------------------------------------------------------- headings
+
+    def _headings(self, doc: Document, col: Collector) -> None:
+        heads = doc.headings
+        if not heads:
+            return
+        title_levels = [h for h in heads if h.level <= 1]
+        title = heads[0] if heads[0].level == 0 or (title_levels and heads[0] is title_levels[0] and
+                                                     not re.match(r"(\d+\.?\s*)?(abstract|introduction)", heads[0].text, re.I)
+                                                     and heads[0].level == min(h.level for h in heads)
+                                                     and sum(1 for h in heads if h.level == heads[0].level) == 1) else None
+        for h in heads:
+            t = re.sub(r"[*_`]", "", h.text).strip()
+            if h is title:
+                if re.match(r"^[A-Z][A-Za-z0-9-]*[A-Z][A-Za-z0-9-]*\s*:", t) or RHETORICAL_HEADING.search(t) or t.endswith(("?", "!")):
+                    col.add("title-style", "headings", "warning", h.start, h.end,
+                            "Conference-style title (acronym or brand name before a colon, or a catchy or rhetorical "
+                            "phrase). Journal titles describe the subject or the finding.",
+                            ["Describe the system and the finding, e.g. 'In situ formation of a LiF-rich interphase "
+                             "stabilizes lithium-metal anodes'."])
+                continue
+            if RELATED_WORK.match(t):
+                col.add("related-work-section", "headings", "info", h.start, h.end,
+                        "Separate Related Work section. In natural- and life-science journals prior work is integrated "
+                        "into the Introduction and Discussion.", ["Move the material into the Introduction and Discussion."])
+            elif CONFERENCE_SECTIONS.match(t):
+                col.add("conference-section-name", "headings", "warning", h.start, h.end,
+                        f"Section name typical of conference papers ('{t}'). Use the section structure of the target journal.",
+                        ["Results and discussion", "Results", "Methods", "Experimental section", "Materials and methods"])
+            if t.endswith("?"):
+                col.add("heading-question", "headings", "warning", h.start, h.end,
+                        "Question as a heading. Journal headings are descriptive or state the finding.",
+                        ["(descriptive noun phrase, e.g. 'Origin of the improved stability')"])
+            elif RHETORICAL_HEADING.search(t) or re.search(r"[!:]\s*$", t):
+                col.add("heading-rhetorical", "headings", "warning", h.start, h.end,
+                        f"Rhetorical or catchy heading ('{t}'). Journal headings are descriptive or state the finding "
+                        "plainly.", ["(descriptive noun phrase or plain declarative finding)"])
 
 
-def lint_text(
-    text: str,
-    journal: str | None = None,
-    field: str | None = None,
-    voice: str | None = None,
-    min_severity: str = "info",
-) -> Report:
+def register_stats(doc: Document) -> dict:
+    sents = doc.sentences
+    words = len(re.findall(r"[A-Za-z][A-Za-z'-]*", " ".join(s.text for s in sents)))
+    we = sum(1 for s in sents if re.match(r"(?:[\"'(\[]\s*)?We\b", s.text))
+    return {
+        "words": words,
+        "sentences": len(sents),
+        "paragraphs": len(doc.paragraphs),
+        "mean_sentence_length": round(words / len(sents), 1) if sents else 0.0,
+        "we_initial_sentence_ratio": round(we / len(sents), 2) if sents else 0.0,
+    }
+
+
+def lint_text(text: str, journal: str | None = None, field: str | None = None, voice: str | None = None,
+              min_severity: str = "info") -> Report:
     return Linter(journal, field, voice, min_severity).lint(text)
 
 
-def format_report(report: Report, path: str = "<text>") -> str:
+def format_findings(findings: list[Finding], path: str = "<text>") -> list[str]:
     lines = []
-    for f in report.findings:
+    for f in findings:
         sug = f" -> {', '.join(f.suggestions[:3])}" if f.suggestions else ""
         lines.append(f"{path}:{f.line}:{f.column}: {f.severity} [{f.rule}] {f.message}{sug}\n    | {f.excerpt}")
+    return lines
+
+
+def format_report(report: Report, path: str = "<text>") -> str:
+    lines = format_findings(report.findings, path)
     c = report.counts()
     st = report.stats
     lines.append(
@@ -442,3 +425,7 @@ def format_report(report: Report, path: str = "<text>") -> str:
         f"| profile: journal={report.journal}, field={report.field}, voice={report.voice}"
     )
     return "\n".join(lines)
+
+
+# Backwards-compatible re-exports
+from .doc import split_sentences  # noqa: E402,F401

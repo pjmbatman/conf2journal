@@ -34,7 +34,7 @@ def test_custom_instructions_fit_custom_gpt_limit():
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
-def test_web_builder_matches_python():
+def test_web_builder_matches_python(tmp_path):
     html = (ROOT / "dist" / "web" / "index.html").read_text()
     script = re.search(r"<script>(.*)</script>", html, re.S).group(1)
     cases = [
@@ -46,7 +46,9 @@ def test_web_builder_matches_python():
     for jid in profiles("journal"):
         cases.append(("rewrite", jid, "chemistry", "", "", True))
     js = script + "\nconsole.log(JSON.stringify(" + json.dumps(cases) + ".map(c => buildPrompt(...c))));"
-    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout
+    script_file = tmp_path / "builder.js"
+    script_file.write_text(js)
+    out = subprocess.run(["node", str(script_file)], capture_output=True, text=True, check=True).stdout
     got = json.loads(out)
     for (mode, j, f, v, s, lex), text in zip(cases, got):
         assert text == build_prompt(mode, j, f, v or None, s or None, include_lexicon=lex), (mode, j, f)

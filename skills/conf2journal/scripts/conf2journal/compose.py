@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from .catalog import rules_markdown
 from .profiles import Profile, get_profile, lexicon, mode_instructions, core_rules, resolve_settings
 
 CATEGORY_TITLES = {
@@ -15,6 +16,14 @@ CATEGORY_TITLES = {
     "ml-jargon": "ML-community jargon",
     "llm-boilerplate": "Vocabulary over-represented in LLM output",
     "informal": "Informal language",
+    "stance": "Stance toward prior work and outlook",
+    "reader-address": "Addressing the reader",
+    "rhetorical-template": "Rhetorical phrase templates",
+    "phrasal-verb": "Phrasal verbs",
+    "symbols": "Symbols and typography in prose",
+    "slide-formatting": "Slide-like formatting",
+    "over-correction": "Over-correction (stilted prose)",
+    "wordiness": "Wordiness",
 }
 
 VOICE_TEXT = {
@@ -137,6 +146,7 @@ def build_prompt(
         target,
         mode_instructions(mode).strip(),
         core_rules().strip(),
+        rules_markdown(mode),
         "# Target-specific conventions",
         _profile_block(jp, "Journal"),
         _profile_block(fp, "Field"),
@@ -157,9 +167,17 @@ def style_guide(journal: str | None = None, field: str | None = None, voice: str
             f"# conf2journal style guide\n\n- Journal: {jp.name}\n- Field: {fp.name}\n- Voice: {VOICE_TEXT[v]}\n"
             f"- Spelling: {SPELLING_TEXT[s]}",
             core_rules().strip(),
+            rules_markdown("rewrite"),
             "# Target-specific conventions",
             _profile_block(jp, "Journal"),
             _profile_block(fp, "Field"),
             lexicon_block(fp, jp),
         ]
     ) + "\n"
+
+
+def target_line(journal: str | None = None, field: str | None = None, voice: str | None = None) -> str:
+    jp = get_profile("journal", journal)
+    fp = get_profile("field", field)
+    v, _ = resolve_settings(jp, fp, voice, None)
+    return f"Target journal: {jp.name}. Field: {fp.name}. Voice: {v}."

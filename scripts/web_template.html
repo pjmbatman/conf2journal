@@ -79,7 +79,7 @@ function buildPrompt(mode, journal, field, voice, spelling, includeLexicon) {
     `- Spelling: ${DATA.spelling[s]}`,
     "- Where the journal profile and the field profile differ, follow the journal profile; where the user's instructions differ from both, follow the user, except for the integrity constraints, which always apply.",
   ].join("\n");
-  const blocks = [DATA.role[mode], target, DATA.modes[mode], DATA.core, "# Target-specific conventions", j.block, f.block];
+  const blocks = [DATA.role[mode], target, DATA.modes[mode], DATA.core, DATA.rules[mode], "# Target-specific conventions", j.block, f.block];
   if (includeLexicon) blocks.push(lexiconBlock(f, j));
   return blocks.filter(Boolean).join("\n\n") + "\n";
 }

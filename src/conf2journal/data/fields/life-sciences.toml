@@ -16,3 +16,4 @@ guidance = """
 
 [lint]
 relax = []
+strict = ["causal-language"]

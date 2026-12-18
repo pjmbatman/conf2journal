@@ -522,3 +522,318 @@ severity = "warning"
 patterns = ["\\bthere(\\'s| is) a catch\\b", "\\bhere(\\'s| is) the (thing|twist|kicker)\\b", "\\bthe (good|bad) news is\\b", "\\bturns out\\b"]
 alternatives = ["However,", "A limitation is that", "It was found that"]
 note = "Conversational, suspense-building phrasing."
+
+# ============================================================ stance (added)
+
+[[term]]
+id = "deficit-framing"
+display = "existing methods fail / struggle / suffer from / fall short"
+category = "stance"
+severity = "info"
+patterns = ['\b(existing|prior|previous|current|conventional|traditional) (methods?|approaches|works?|models?|techniques|strategies|systems|additives|materials) (often |typically |usually |still |largely )?(fail|struggle|suffer|fall short|break down|cannot|are unable)\b', '\b(fail|fails|struggle|struggles) (miserably|badly|dramatically)\b']
+alternatives = ["has not been reported for", "is limited to", "(state the specific, referenced limitation)"]
+note = "Frames prior work as failure; journals state specific, referenced limitations and build on prior work."
+
+[[term]]
+id = "outlook-hype"
+display = "exciting future directions, we believe this work will inspire, opens up new possibilities"
+category = "stance"
+severity = "warning"
+patterns = ['\bexciting (new |future )?(directions?|avenues|opportunities|possibilities|research)\b', '\bwe (believe|hope|envision|anticipate) (that )?(this|our) (work|study|approach|method|framework)\b', '\b(will|could|can) (inspire|spark|catalyze|catalyse|fuel) (further|future|new)\b', '\bopens? up (new|many|exciting) (possibilities|opportunities|directions)\b', '\bholds? (great|tremendous|immense|enormous) (promise|potential)\b']
+alternatives = ["(delete)", "may be applicable to", "remains to be determined"]
+note = "Outlook hype; journals end with the measured conclusion."
+
+# ============================================================ agency (added)
+
+[[term]]
+id = "reader-address"
+display = "Let us, note that, as we will see, you, we can see that"
+category = "reader-address"
+severity = "warning"
+patterns = ['\blet us\b', '\bas we will see\b', '\bwe can see that\b', '\bas (you|one) can see\b', '\byou\b(?! et al)', '\byour\b', '\brecall that\b', '\bimagine\b']
+alternatives = ["(state the point directly)", "(refer to the section or figure)"]
+note = "Conversational address of the reader."
+
+[[term]]
+id = "note-that"
+display = "Note that (sentence-initial)"
+category = "reader-address"
+severity = "info"
+sentence_initial = true
+patterns = ['(Note|Notice|Observe) that\b']
+alternatives = ["(delete)", "(state the point)"]
+note = "Imperative to the reader; common in ML papers, rare in journal prose."
+
+# ============================================================ sentence (added)
+
+[[term]]
+id = "nominal-chain"
+display = "the X-tion of the Y-tion of (stacked nominalizations)"
+category = "over-correction"
+severity = "info"
+patterns = ['\b(the|an?) \w+(tion|ment|ance|ence|ity|ness)s? of (the )?\w+(tion|ment|ance|ence|ity|ness)s? of\b']
+alternatives = ["(use a verb)"]
+note = "Stacked nominalizations make prose stilted; a frequent result of over-correcting conference style."
+
+[[term]]
+id = "it-was-found"
+display = "It was found / observed / shown that"
+category = "over-correction"
+severity = "info"
+patterns = ['\bit (was|has been|is) (found|observed|shown|noted|seen|demonstrated|determined) that\b']
+alternatives = ["(make the finding the subject: 'The yield increased ...')"]
+note = "Empty impersonal frame; use sparingly."
+
+# ======================================================== discourse (added)
+
+[[term]]
+id = "teaser-caption"
+display = "Figure 1: Overview of our approach / framework"
+category = "slide-formatting"
+severity = "warning"
+patterns = ['\b(overview|illustration|schematic|pipeline) of (our|the proposed) (approach|method|framework|pipeline|system|model)\b']
+alternatives = ["(describe what the figure shows)"]
+note = "Teaser-figure caption typical of conference papers."
+
+# ============================================================ phrasal verbs
+
+[[term]]
+id = "pv-find-out"
+display = "find out, figure out"
+category = "phrasal-verb"
+severity = "warning"
+patterns = ['\b(find|finds|found|finding|figure|figures|figured|figuring) out\b']
+alternatives = ["determine", "establish", "identify", "ascertain"]
+note = "Informal phrasal verb; journals use single Latinate verbs."
+
+[[term]]
+id = "pv-come-up-with"
+display = "come up with"
+category = "phrasal-verb"
+severity = "warning"
+patterns = ['\b(come|comes|came|coming) up with\b']
+alternatives = ["develop", "propose", "devise", "design"]
+note = "Informal phrasal verb."
+
+[[term]]
+id = "pv-look-into"
+display = "look into, look at, look for"
+category = "phrasal-verb"
+severity = "warning"
+patterns = ['\b(look|looks|looked|looking) (into|at|for)\b']
+alternatives = ["investigate", "examine", "search for", "consider"]
+note = "Informal phrasal verb."
+
+[[term]]
+id = "pv-point-out"
+display = "point out"
+category = "phrasal-verb"
+severity = "info"
+patterns = ['\b(point|points|pointed|pointing) out\b']
+alternatives = ["note", "indicate", "observe"]
+note = "Acceptable in moderation; a single verb is usually more precise."
+
+[[term]]
+id = "pv-get"
+display = "get, got, gets (obtain, become)"
+category = "phrasal-verb"
+severity = "warning"
+patterns = ['\b(get|gets|got|getting|gotten)\b(?! rid)', '\bget(s|ting)? rid of\b']
+alternatives = ["obtain", "become", "reach", "remove"]
+note = "'Get' is informal in scientific prose."
+
+[[term]]
+id = "pv-go-up"
+display = "go up / go down, shoot up, drop off"
+category = "phrasal-verb"
+severity = "warning"
+patterns = ['\b(go|goes|went|going|gone) (up|down)\b', '\bshoot(s)? up\b', '\bshot up\b', '\bdrop(s|ped)? off\b']
+alternatives = ["increase", "decrease", "rise", "decline"]
+note = "Informal phrasal verb for a change in quantity."
+
+[[term]]
+id = "pv-end-up"
+display = "end up, turn out (to be)"
+category = "phrasal-verb"
+severity = "warning"
+patterns = ['\b(end|ends|ended|ending) up\b', '\b(turn|turns|turned) out( to be| that)?\b']
+alternatives = ["eventually", "result in", "proved to be", "was found to be"]
+note = "Narrative phrasal verb."
+
+[[term]]
+id = "pv-misc"
+display = "boil down to, deal with, bring about, keep up, speed up, cut down, show up, set out to, try out, think about, talk about, build up"
+category = "phrasal-verb"
+severity = "info"
+patterns = ['\b(boil|boils|boiled) down to\b', '\b(deal|deals|dealt|dealing) with\b', '\b(bring|brings|brought) about\b', '\b(keep|keeps|kept) up\b', '\b(speed|speeds|sped) up\b', '\b(cut|cuts) down\b', '\b(show|shows|showed) up\b', '\b(set|sets) out to\b', '\b(try|tries|tried) out\b', '\b(think|thinks|thought) about\b', '\b(talk|talks|talked) about\b', '\bbuil(d|ds|t) up\b(?! (layer|of))']
+alternatives = ["reduce to", "address", "cause", "maintain", "accelerate", "reduce", "appear", "aim to", "test", "consider", "discuss", "accumulate"]
+note = "Phrasal verb with a precise single-verb equivalent in academic register. 'Carry out', 'rule out' and 'account for' are standard in journals and are not flagged."
+
+# ======================================================= rhetorical templates
+
+[[term]]
+id = "not-x-but-y"
+display = "not X, but Y / It is not X; it is Y (antithesis reveal)"
+category = "rhetorical-template"
+severity = "warning"
+patterns = ['\b(is|are|was|were|lies|lie) not (just |merely |simply |only )?(in |about |a |an |the )?\w+( \w+){0,3}, but (rather )?(in |about |a |an |the )?\w+', '\bit(\x27s| is) not (just |merely |simply |only )?(about )?\w+( \w+){0,4}[;,\u2014-]+ it(\x27s| is)\b', '\bnot because \w+( \w+){0,5}, but because\b']
+alternatives = ["(state the positive claim directly, with its evidence)", "rather than (only when an alternative is actually discussed)"]
+note = "Antithesis used for rhetorical effect, very frequent in LLM and conference prose; journals state the claim directly."
+
+[[term]]
+id = "not-just"
+display = "not just / not merely / more than just / goes beyond"
+category = "rhetorical-template"
+severity = "warning"
+patterns = ['\bnot (just|merely|simply) (a|an|the|about|for|to|in)\b', '\bmore than (just|merely|simply)\b', '\bgo(es)? (well )?beyond (merely |simply |just )?\w+ing\b', '\bgoes? far beyond\b']
+alternatives = ["also", "in addition to", "(state what it does)"]
+note = "Amplifying contrast template; state what the work does."
+
+[[term]]
+id = "not-only-but-also"
+display = "not only ... but also"
+category = "rhetorical-template"
+severity = "info"
+patterns = ['\bnot only\b[^.;]{1,120}\bbut (also|even|rather)\b']
+alternatives = ["both X and Y", "X and also Y", "(two sentences)"]
+note = "Acceptable in journals but overused in LLM prose; prefer 'both ... and' or two plain statements."
+
+[[term]]
+id = "rhetorical-formula"
+display = "The key idea is, The secret is, Here's why, What makes X work, The trick is, This is where X comes in"
+category = "rhetorical-template"
+severity = "warning"
+patterns = ['\bthe (key|core|central|main|big) (idea|insight|intuition|observation|trick|secret|ingredient)( here| behind \w+)? is\b', '\bwhat makes \w+( \w+)? (work|special|different|unique)\b', '\bthis is where \w+( \w+)? comes? in\b', '\bhere(\x27s| is) (why|how|what)\b', '\bthe (devil|magic) (is|lies)\b']
+alternatives = ["(state the mechanism or principle directly)", "The approach is based on"]
+note = "Presentation formula from talks and blog-style ML writing."
+
+[[term]]
+id = "conference-formula"
+display = "To this end, Intuitively, At a high level, Concretely, In a nutshell, Simply put, Put differently, Long story short"
+category = "rhetorical-template"
+severity = "info"
+sentence_initial = true
+patterns = ['(To this end|Intuitively|At a high level|Concretely|In a nutshell|Simply put|Put simply|Put differently|Long story short|In plain terms|Somewhat surprisingly|Perhaps surprisingly|Unsurprisingly)\b,?']
+alternatives = ["(delete)", "For this purpose,", "Specifically,", "In other words, (sparingly)"]
+note = "Connective formulae characteristic of ML conference prose."
+
+[[term]]
+id = "hype-qualifiers"
+display = "a wide/broad range of, wide variety of, extensive experiments, comprehensive experiments, rigorous evaluation"
+category = "rhetorical-template"
+severity = "info"
+patterns = ['\b(extensive|comprehensive|thorough|rigorous|exhaustive|careful) (experiments|evaluations?|analys[ie]s|studies|benchmarking|empirical)\b']
+alternatives = ["(state what was done: number of samples, conditions, comparisons)"]
+note = "Self-description of the quality of the authors' own experiments; describe them instead."
+
+# =============================================================== symbols
+
+[[term]]
+id = "tilde-approx"
+display = "~10 (tilde for approximately)"
+category = "symbols"
+severity = "warning"
+case_sensitive = true
+patterns = ['(?<![\w~])~\s?\d']
+alternatives = ["approximately 10", "about 10", "ca. 10 (chemistry)"]
+note = "A tilde for 'approximately' is informal in running text."
+
+[[term]]
+id = "times-x"
+display = "2x faster, 10× (multiplier written with x/×)"
+category = "symbols"
+severity = "warning"
+case_sensitive = true
+patterns = ['\b\d+(\.\d+)?[x×](?=[\s,.;:)\-]|$)', '\b\d+(\.\d+)?\s?[x×]\s(faster|slower|more|fewer|less|larger|smaller|higher|lower|improvement|reduction|speed-?up|increase|decrease|better|worse|gain)']
+alternatives = ["twofold", "two times", "by a factor of 10", "an order of magnitude"]
+note = "Multipliers written as 2x are informal; scientific notation such as 3 × 10^5 is not affected."
+
+[[term]]
+id = "arrow-symbol"
+display = "→, ⇒, ↑, ↓ in running text"
+category = "symbols"
+severity = "info"
+case_sensitive = true
+patterns = ['[\u2192\u21d2\u2191\u2193\u21e8]', '(?<=\s)(->|=>)(?=\s)']
+alternatives = ["leads to", "increases", "decreases", "to"]
+note = "Arrows replace verbs in slides and tables; in prose use words (reaction arrows in chemical equations are fine)."
+
+[[term]]
+id = "ampersand"
+display = "& and w/, w/o, w.r.t., a.k.a., b/c in prose"
+category = "symbols"
+severity = "warning"
+case_sensitive = true
+patterns = ['(?<=[a-z]) & (?=[a-z])', '\bw/o?\b', '\bw\.r\.t\.?', '\ba\.k\.a\.?', '\bb/c\b', '\bvs\b(?!\.)']
+alternatives = ["and", "with", "without", "with respect to", "also known as", "because", "versus"]
+note = "Symbols and shorthand from notes and slides."
+
+[[term]]
+id = "latin-in-prose"
+display = "e.g., / i.e., / etc. / cf. in running text (outside parentheses)"
+category = "symbols"
+severity = "info"
+case_sensitive = true
+patterns = ['(?<!\()(?<!\(\w)(?<=[,;] )(e\.g\.|i\.e\.)', '\betc\.']
+alternatives = ["for example", "such as", "that is", "and others (or list them)"]
+note = "Latin abbreviations are acceptable in parentheses; in running text most journals prefer the English words. 'etc.' hides an incomplete list."
+
+[[term]]
+id = "numeral-start"
+display = "Sentence beginning with a numeral"
+category = "symbols"
+severity = "info"
+sentence_initial = true
+case_sensitive = true
+patterns = ['\d[\d.,]*\s+[a-z]']
+alternatives = ["Ten samples were ...", "A total of 128 samples were ..."]
+note = "Most style guides do not start a sentence with a numeral."
+
+[[term]]
+id = "unit-spacing"
+display = "25°C, 10mA, 5nm (no space between value and unit)"
+category = "symbols"
+severity = "warning"
+case_sensitive = true
+patterns = ['\b\d+(\.\d+)?(°C|°F|K|nm|μm|µm|mm|cm|km|mg|kg|mL|μL|µL|mA|mV|kV|V|W|kW|MW|Hz|kHz|MHz|GHz|eV|meV|keV|mol|mmol|mM|μM|µM|nM|Pa|kPa|MPa|GPa|bar|mAh|Wh|kWh|h|min|ms|μs|ns|ps|fs)\b(?!-)', '\b\d+ °\s?C\b']
+alternatives = ["25 °C", "10 mA", "5 nm"]
+note = "SI style puts a space between a number and its unit (exceptions: %, °, ′, ″ for angles)."
+
+[[term]]
+id = "inline-emphasis"
+display = "**bold** or *italic* emphasis inside a sentence; ALL-CAPS emphasis"
+category = "symbols"
+severity = "info"
+case_sensitive = true
+patterns = ['(?<=[a-z,] )\*\*[^*\n]{2,60}\*\*', '(?<=[a-z,] )\\textbf\{[^}]{2,60}\}', '(?<=[a-z,] )\b(NOT|ONLY|ALWAYS|NEVER|VERY|MUCH|ALL)\b(?= [a-z])']
+alternatives = ["(remove the emphasis)", "(italics only for defined terms, symbols, genes and species)"]
+note = "Typographic emphasis inside sentences is a slide and blog habit; journals reserve italics for symbols, species, genes and terms being defined."
+
+# ========================================================== wordiness (quality)
+
+[[term]]
+id = "wordy-phrase"
+display = "in order to, due to the fact that, a large number of, in the case of, it is important to note, has the ability to, at this point in time, for the purpose of"
+category = "wordiness"
+severity = "info"
+patterns = ['\bin order to\b', '\bdue to the fact that\b', '\bowing to the fact that\b', '\ba (large|great|significant|substantial) (number|amount) of\b', '\bin the case of\b', '\bhas the (ability|capability|capacity) to\b', '\bat this point in time\b', '\bfor the purpose of\b', '\bin spite of the fact that\b', '\bwith (regard|respect) to the\b', '\bin terms of\b', '\bis able to\b', '\bin the event that\b', '\bprior to\b', '\bsubsequent to\b', '\bthe fact that\b']
+alternatives = ["to", "because", "many/much", "for", "can", "now", "although", "for", "before", "after"]
+note = "Wordy phrase; concise prose is a basic quality requirement in every register."
+
+[[term]]
+id = "redundant-pair"
+display = "completely eliminate, future prospects, past history, basic fundamentals, end result, close proximity, each and every, first and foremost, combine together, repeat again"
+category = "wordiness"
+severity = "info"
+patterns = ['\bcompletely (eliminate|eliminated|remove|removed|destroy|destroyed)\b', '\bfuture (prospects|plans)\b', '\bpast history\b', '\bbasic fundamentals?\b', '\bend result\b', '\bclose proximity\b', '\beach and every\b', '\bfirst and foremost\b', '\bcombined? together\b', '\brepeat(ed)? again\b', '\bexact same\b', '\bfinal outcome\b', '\badvance planning\b', '\bunexpected surprise\b', '\bcurrently ongoing\b']
+alternatives = ["eliminate", "prospects", "history", "fundamentals", "result", "proximity", "every", "first", "combine", "repeat"]
+note = "Redundant pair; one word carries the meaning."
+
+[[term]]
+id = "causal-claim"
+display = "protects against, prevents, causes, drives, is responsible for (causal verbs for associations)"
+category = "causal-language"
+severity = "info"
+patterns = ['\b(protects?|protected) against\b', '\b(prevents?|prevented)\b', '\b(causes|caused)\b(?! by)', '\b(drives?|drove)\b', '\bis (the )?(master regulator|driver|cause) of\b', '\bis responsible for\b']
+alternatives = ["is associated with", "was associated with a lower risk of", "is required for (with intervention evidence)"]
+note = "Causal verb; justified only by interventional evidence (randomized trial, knockout, rescue). For observational data use 'is associated with'."
