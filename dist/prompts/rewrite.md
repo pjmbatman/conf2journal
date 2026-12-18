@@ -161,7 +161,7 @@ Conference papers follow a problem-solution pitch with contribution lists, roadm
 
 - **Enumerated contribution lists** [contribution-lists]: Convert contribution lists into one closing paragraph of continuous prose stating the aim, the approach and the principal finding.
   Avoid: 'Our contributions are as follows:' followed by bullets beginning 'We propose', 'We demonstrate'.
-  Varies: IEEE keeps the contribution list (profile override: the list is kept and only its wording is made factual). CS journals (cs-ai, ACM) and many engineering journals accept a factual contribution summary.
+  Varies: IEEE, ACM and the cs-ai field keep the contribution list (profile override: the list stays and only its wording is made factual). Many engineering journals also accept a factual contribution summary.
   Example: "Our contributions are: (1) we propose X; (2) we demonstrate Y." -> "Here, we report X and show that it Y under Z conditions."
 
 - **Paper roadmap** [roadmap]: Delete paper-roadmap paragraphs unless the field profile allows them.

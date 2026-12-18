@@ -104,7 +104,7 @@ conf2journal은 어떤 LLM과도 함께 쓸 수 있는 **하네스(harness)**예
 | `rsc` (EES, Chem. Sci., JMCA…) | balanced | Broader context, 영국식과 미국식 철자 중 하나로 일관되게 |
 | `wiley` (Adv. Mater., Angew.…) | passive | 비인칭 초록, 3인칭 ToC 문구 |
 | `pnas` | balanced | 비전공자를 위한 Significance Statement |
-| `ieee`, `acm` | active | CS 저널 관례. IEEE는 contribution 목록을 목록 형태 그대로 유지하고 표현만 사실 위주로 다듬음 |
+| `ieee`, `acm` | active | CS 저널 관례. contribution 목록을 목록 형태 그대로 유지하고 표현만 사실 위주로 다듬음 (cs-ai 분야도 동일) |
 | `generic` | balanced | 공통 관례 |
 
 분야 프로필은 `chemistry`, `materials`, `energy`, `life-sciences`, `biomedical`, `physics`, `environmental`, `engineering`, `cs-ai`, `generic`이에요. 분야마다 이런 관례를 담고 있어요.

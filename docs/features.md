@@ -370,7 +370,7 @@ Conference papers follow a problem-solution pitch with contribution lists, roadm
 - Conference: 'Our contributions are as follows:' followed by bullets beginning 'We propose', 'We demonstrate'.
 - Journal: The final paragraph of the introduction states the aim, approach and principal finding in continuous prose.
 - Rule: Convert contribution lists into one closing paragraph of continuous prose stating the aim, the approach and the principal finding.
-- Varies by target: IEEE keeps the contribution list (profile override: the list is kept and only its wording is made factual). CS journals (cs-ai, ACM) and many engineering journals accept a factual contribution summary.
+- Varies by target: IEEE, ACM and the cs-ai field keep the contribution list (profile override: the list stays and only its wording is made factual). Many engineering journals also accept a factual contribution summary.
 - Corpus evidence: an introduction with a contribution statement and a list in 35% of conference papers and none of the journal articles.
 - Example: “Our contributions are: (1) we propose X; (2) we demonstrate Y.” → “Here, we report X and show that it Y under Z conditions.”
 - Checks: `lint:contribution-list`, `lint:contribution-bullets`

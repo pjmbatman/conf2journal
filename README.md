@@ -67,10 +67,10 @@ A target is a **journal profile** plus a **field profile**. Run `conf2journal li
 | `wiley` (Advanced Materials, Angewandte, ...) | passive | impersonal abstract, third-person ToC text |
 | `pnas` | balanced | Significance Statement for non-specialists |
 | `ieee` | active | 150–250-word abstract without abbreviations, Index Terms, contribution list kept as a list (wording made factual) |
-| `acm` | active | CCS concepts, contribution lists allowed, extended-version requirements |
+| `acm` | active | CCS concepts, contribution list kept as a list (wording made factual), extended-version requirements |
 | `generic` | balanced | shared conventions |
 
-Field profiles: `chemistry`, `materials`, `energy`, `life-sciences`, `biomedical`, `physics`, `environmental`, `engineering`, `cs-ai`, `generic`. They encode disciplinary conventions, for example reporting conditions for battery and photovoltaic metrics, causal language by study design in biology and medicine, IUPAC nomenclature, and IPCC likelihood language. They also say which listed words are legitimate technical terms in the field: *ablation* in surgery, *harness* solar energy, *energy landscape*, and ML jargon in CS journals.
+Field profiles: `chemistry`, `materials`, `energy`, `life-sciences`, `biomedical`, `physics`, `environmental`, `engineering`, `cs-ai`, `generic`. They encode disciplinary conventions, for example reporting conditions for battery and photovoltaic metrics, causal language by study design in biology and medicine, IUPAC nomenclature, and IPCC likelihood language. They also say which listed words are legitimate technical terms in the field: *ablation* in surgery, *harness* solar energy, *energy landscape*, and ML jargon in CS journals. The `cs-ai` field, like the `ieee` and `acm` journals, keeps the contribution list.
 
 Each profile lists its sources. See [`docs/conventions.md`](docs/conventions.md) for the evidence and its verification status.
 

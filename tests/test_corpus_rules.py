@@ -156,3 +156,16 @@ def test_ieee_keeps_contribution_lists():
     # hype inside the kept list is still flagged
     assert "novel" in {f.rule for f in check(IEEE_INTRO.replace("a token-level", "a novel token-level"),
                                                 journal="ieee").findings}
+
+
+@pytest.mark.parametrize("journal, field", [("acm", None), (None, "cs-ai"), ("elsevier", "cs-ai")])
+def test_acm_and_cs_ai_keep_contribution_lists(journal, field):
+    res = check(IEEE_INTRO, journal=journal, field=field)
+    assert not {f.rule for f in res.findings} & {"contribution-list", "contribution-bullets", "main-text-bullets"}
+    assert {r["id"]: r["status"] for r in res.scorecard}["contribution-lists"] == "kept"
+
+
+def test_science_journals_still_merge_contribution_lists():
+    for journal, field in [("nature", "energy"), ("acs", "chemistry"), ("elsevier", None)]:
+        rules_found = {f.rule for f in check(IEEE_INTRO, journal=journal, field=field).findings}
+        assert "contribution-list" in rules_found, (journal, field)

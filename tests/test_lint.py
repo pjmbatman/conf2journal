@@ -63,7 +63,7 @@ def test_field_relaxation_for_cs_ai():
     sev = {f.rule: f.severity for f in generic.findings}
     sev_cs = {f.rule: f.severity for f in cs.findings}
     assert sev["contribution-list"] == "error"
-    assert sev_cs["contribution-list"] == "warning"
+    assert "contribution-list" not in sev_cs  # cs-ai keeps contribution lists
     assert sev["ablation"] == "warning"
     assert sev_cs.get("ablation") in ("info", None)
 

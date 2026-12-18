@@ -53,9 +53,9 @@ The prompts and the checks therefore cannot drift apart.
 
 A target is the combination of a journal profile and a field profile. The journal profile supplies house conventions (voice preference, spelling, abstract and front-matter elements, section structure, policies on novelty claims); the field profile supplies disciplinary conventions (reporting of conditions and statistics, causal language, nomenclature, technical terms that must not be "corrected"). Where they conflict, the journal profile wins, and the user's explicit instructions win over both, except for the integrity constraints.
 
-Profiles also adjust the linter: `relax` lowers the severity of a rule or category by one level, `ignore` removes it, `strict` raises it. For example the cs-ai field relaxes ML jargon and contribution lists, which are normal in CS journals; the energy field relaxes "harness" (as in harnessing solar energy); the biomedical field makes priority claims stricter.
+Profiles also adjust the linter: `relax` lowers the severity of a rule or category by one level, `ignore` removes it, `strict` raises it. For example the cs-ai field relaxes ML jargon and roadmap paragraphs, which are normal in CS journals; the energy field relaxes "harness" (as in harnessing solar energy); the biomedical field makes priority claims stricter.
 
-A profile can also **keep** a catalogue feature with a `[[keep]]` entry (feature id and an instruction). The general rule is then overridden everywhere: the prompt states the override in the target block, the feature's deterministic checks are switched off, the review rubric does not score it, and the scorecard reports it as `kept`. IEEE keeps the contribution list at the end of the Introduction this way; hype inside the list (*novel*, *first*, *state-of-the-art*) is still flagged.
+A profile can also **keep** a catalogue feature with a `[[keep]]` entry (feature id and an instruction). The general rule is then overridden everywhere: the prompt states the override in the target block, the feature's deterministic checks are switched off, the review rubric does not score it, and the scorecard reports it as `kept`. IEEE, ACM and the cs-ai field keep the contribution list at the end of the Introduction this way; hype inside the list (*novel*, *first*, *state-of-the-art*) is still flagged.
 
 ## The linter
 
