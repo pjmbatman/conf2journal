@@ -25,7 +25,6 @@ A register rule is useful when it fires on many C papers and few J papers (AUC w
 | imperative-opener | expository-openers | 60% | 3% | 5.17 | 0.05 | 0.79 |
 | latin-in-prose | latin-abbreviations | 81% | 34% | 8.60 | 1.79 | 0.79 |
 | state-of-the-art | leaderboard-framing | 60% | 7% | 3.77 | 0.32 | 0.77 |
-| main-text-bullets | slide-formatting | 60% | 8% | 6.00 | 1.10 | 0.76 |
 | note-that | reader-address | 59% | 14% | 3.08 | 0.43 | 0.75 |
 | conference-formula | rhetorical-templates | 54% | 12% | 2.13 | 0.24 | 0.73 |
 | downstream | ml-jargon | 44% | 0% | 8.73 | 0.00 | 0.72 |
@@ -34,10 +33,11 @@ A register rule is useful when it fires on many C papers and few J papers (AUC w
 | contribution-list | contribution-lists | 41% | 0% | 1.20 | 0.00 | 0.71 |
 | rhetorical-question | dramatic-punctuation | 49% | 9% | 3.00 | 0.43 | 0.70 |
 | hype-qualifiers | experiment-self-description | 43% | 4% | 1.56 | 0.10 | 0.70 |
+| main-text-bullets | slide-formatting | 43% | 8% | 4.86 | 1.10 | 0.67 |
 | ablation | ml-jargon | 33% | 0% | 1.60 | 0.00 | 0.67 |
+| contribution-bullets | contribution-lists | 33% | 0% | 2.27 | 0.00 | 0.67 |
 | novel | self-evaluation | 63% | 35% | 5.13 | 1.80 | 0.66 |
 | title-style | title-style | 35% | 3% | 0.77 | 0.07 | 0.66 |
-| contribution-bullets | contribution-lists | 30% | 0% | 1.13 | 0.00 | 0.65 |
 | pv-get | phrasal-verbs | 44% | 15% | 1.75 | 0.93 | 0.64 |
 | evaluative-adjective | self-evaluation | 56% | 28% | 2.29 | 1.31 | 0.63 |
 | vanilla | ml-jargon | 27% | 3% | 1.16 | 0.04 | 0.62 |
@@ -66,6 +66,7 @@ A register rule is useful when it fires on many C papers and few J papers (AUC w
 | build-upon | phrasal-verbs | 10% | 1% | 0.27 | 0.02 | 0.54 |
 | shed-light | metaphor | 16% | 8% | 0.51 | 0.20 | 0.54 |
 | empower | method-as-agent | 8% | 0% | 0.23 | 0.00 | 0.54 |
+| llm-verbs | llm-vocabulary | 16% | 8% | 0.48 | 0.47 | 0.54 |
 | heading-question | heading-style | 8% | 1% | 0.37 | 0.04 | 0.53 |
 | effortless | emphatic-signposting | 8% | 1% | 0.38 | 0.16 | 0.53 |
 | bridge-gap | promotional-verbs | 6% | 0% | 0.13 | 0.00 | 0.53 |
@@ -110,7 +111,6 @@ A register rule is useful when it fires on many C papers and few J papers (AUC w
 | not-just | rhetorical-templates | 2% | 4% | 0.04 | 0.11 | 0.49 |
 | inline-emphasis | typographic-emphasis | 0% | 3% | 0.00 | 0.04 | 0.49 |
 | unprecedented | priority-claims | 5% | 8% | 0.12 | 0.22 | 0.48 |
-| llm-verbs | llm-vocabulary | 19% | 23% | 0.55 | 1.05 | 0.48 |
 | intensifier-adverb | emphatic-signposting | 30% | 38% | 1.29 | 1.18 | 0.48 |
 | pv-look-into | phrasal-verbs | 10% | 15% | 0.22 | 0.31 | 0.48 |
 | not-x-but-y | rhetorical-templates | 2% | 11% | 0.04 | 0.21 | 0.45 |
@@ -132,13 +132,13 @@ A register rule is useful when it fires on many C papers and few J papers (AUC w
 | paragraph-disconnect | paragraph-cohesion | 79% | 51% | 4.12 | 2.18 | 0.68 |
 | abbreviation-redefined | abbreviation-discipline | 76% | 47% | 3.51 | 2.28 | 0.66 |
 | undefined-abbreviation | nomenclature | 100% | 100% | 22.58 | 17.76 | 0.64 |
-| near-duplicate-sentence | repetition | 75% | 65% | 6.71 | 4.53 | 0.57 |
+| near-duplicate-sentence | repetition | 60% | 57% | 4.45 | 2.51 | 0.54 |
 | bare-demonstrative | clear-reference | 90% | 84% | 6.52 | 6.87 | 0.52 |
 | section-disconnect | section-cohesion | 8% | 5% | 0.18 | 0.11 | 0.51 |
 | repeated-opener | monotony | 56% | 50% | 1.80 | 2.59 | 0.49 |
 | abbreviation-late-definition | abbreviation-discipline, nomenclature | 46% | 46% | 1.40 | 2.07 | 0.49 |
+| mixed-spelling | term-consistency | 21% | 31% | 0.47 | 0.63 | 0.45 |
 | repeated-phrase | repetition | 100% | 100% | 19.74 | 21.78 | 0.44 |
-| mixed-spelling | term-consistency | 24% | 36% | 0.58 | 0.82 | 0.44 |
 | variant-forms | term-consistency | 13% | 26% | 0.28 | 0.62 | 0.44 |
 | word-echo | monotony | 100% | 93% | 12.80 | 14.40 | 0.43 |
 | long-sentence | sentence-length | 100% | 99% | 14.33 | 22.20 | 0.33 |

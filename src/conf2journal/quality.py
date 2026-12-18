@@ -86,6 +86,25 @@ def _in_methods(b) -> bool:
     return bool(METHODS_SECTION.search(f"{b.top_section} || {b.section}"))
 
 
+# Summaries that restate the main text by design: repeating a sentence of the
+# abstract (or of a significance statement) in the body is not redundancy.
+SUMMARY_SECTION = re.compile(
+    r"abstract|summary|broader context|significance|highlights|synopsis|in brief|etoc|toc entry", re.I)
+
+# Back matter: grant and programme names are proper nouns and keep their own spelling.
+BACK_MATTER_SECTION = re.compile(
+    r"acknowledg|funding|financial support|author contributions?|contributions|declaration|competing|"
+    r"conflicts? of interest|references|bibliography", re.I)
+
+
+def _numbers(text: str) -> set[str]:
+    return set(re.findall(r"\d+(?:\.\d+)?", text))
+
+
+def _in_summary(b) -> bool:
+    return bool(SUMMARY_SECTION.search(f"{b.top_section} || {b.section}"))
+
+
 COMMON_ACRONYMS = {
     "DNA", "RNA", "mRNA", "PCR", "UV", "IR", "NMR", "pH", "USA", "UK", "EU", "CPU", "GPU", "SI", "AI", "ID", "OK",
     "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "ATP", "ADP", "NADH", "NADPH", "TV", "PDF", "HTML",
@@ -191,8 +210,9 @@ class QualityChecker:
         metrics["repeated_4grams_per_1000_words"] = round(1000 * len(repeated) / words_total, 2)
 
         # near-duplicate sentences
-        methods_sents = {id(s) for b in doc.blocks if b.kind in ("paragraph", "item") and _in_methods(b) for s in b.sentences}
-        sets = [(s, {stem(w) for w in content_words(s.text)}) for s in sents if id(s) not in methods_sents]
+        skip = {id(s) for b in doc.blocks if b.kind in ("paragraph", "item") and (_in_methods(b) or _in_summary(b))
+                for s in b.sentences}
+        sets = [(s, {stem(w) for w in content_words(s.text)}) for s in sents if id(s) not in skip]
         sets = [(s, w) for s, w in sets if len(w) >= 6]
         for i in range(len(sets)):
             for k in range(i + 1, len(sets)):
@@ -200,6 +220,11 @@ class QualityChecker:
                 jac = len(a & b) / len(a | b)
                 contain = len(a & b) / min(len(a), len(b))
                 if jac >= 0.7 or (contain >= 0.85 and min(len(a), len(b)) >= 5):
+                    # Parallel sentences that report different values ("lowers the range from
+                    # 18.7-fold to 3.3-fold" / "from 11.4-fold to 6.9-fold") are not repetitions.
+                    na, nb = _numbers(sets[i][0].text), _numbers(sets[k][0].text)
+                    if na and nb and not (na & nb):
+                        continue
                     col.add("near-duplicate-sentence", "redundancy", "warning", sets[k][0].start, sets[k][0].end,
                             f"Nearly repeats an earlier sentence (overlap {max(jac, contain):.0%}): '{sets[i][0].text[:80]}...'",
                             ["Delete the repetition or refer back to the earlier statement."])
@@ -293,15 +318,35 @@ class QualityChecker:
     def _consistency(self, doc: Document, col: Collector) -> None:
         prose = " ".join(doc.masked[b.start:b.end] for b in doc.blocks if b.kind != "heading")
         lower = prose.lower()
+        # Spelling is checked on ordinary words only: back matter (grant names) and
+        # capitalised words inside a sentence (proper nouns such as 'Development
+        # Program', 'Center for ...') keep the spelling of their owners.
+        spell_blocks = [b for b in doc.blocks if b.kind != "heading"
+                        and not BACK_MATTER_SECTION.search(f"{b.top_section} || {b.section}")]
+
+        def common_uses(word):
+            pat = re.compile(r"\b" + word + r"(s|d)?\b", re.I)
+            out = []
+            for b in spell_blocks:
+                text = doc.masked[b.start:b.end]
+                for m in pat.finditer(text):
+                    before = text[:m.start()].rstrip(" \"'(\u201c\u2018")
+                    if m.group(0)[0].isupper() and before and before[-1] not in ".!?:":
+                        continue  # capitalised mid-sentence: proper noun
+                    out.append(b.start + m.start())
+            return out
 
         def first_pos(word):
+            uses = common_uses(word)
+            if uses:
+                return uses[0]
             m = re.search(r"\b" + re.escape(word) + r"\b", doc.masked, re.I)
             return m.start() if m else 0
 
         us_found, uk_found = [], []
         for us, uk in SPELLING_PAIRS:
-            has_us = re.search(r"\b" + us + r"(s|d)?\b", lower)
-            has_uk = re.search(r"\b" + uk + r"(s|d)?\b", lower)
+            has_us = bool(common_uses(us))
+            has_uk = bool(common_uses(uk))
             if has_us:
                 us_found.append(us)
             if has_uk:

@@ -206,7 +206,7 @@ id = "llm-verbs"
 display = "garner, foster, navigate the complexities, embark on, reimagine, elevate, streamline"
 category = "llm-boilerplate"
 severity = "info"
-patterns = ['\bgarner(s|ed|ing)?\b', '\bfoster(s|ed|ing)?\b', '\bnavigat(e|es|ed|ing) the (complexit(y|ies)|challenges?|landscape)\b', '\bembark(s|ed|ing)? on\b', '\breimagin(e|es|ed|ing)\b', '\belevat(e|es|ed|ing)\b', '\bstreamlin(e|es|ed|ing)\b']
+patterns = ['\bgarner(s|ed|ing)?\b', '\bfoster(s|ed|ing)?\b', '\bnavigat(e|es|ed|ing) the (complexit(y|ies)|challenges?|landscape)\b', '\bembark(s|ed|ing)? on\b', '\breimagin(e|es|ed|ing)\b', '\belevat(e|es|ing)\b(?!\s+(the\s+|its\s+)?(temperatures?|pressures?|levels?|concentrations?|doses?|potentials?|voltages?|rates?|risks?|expression)\b)', '\belevated\s+(the|our|this|these|its|their|a|an)\b(?!\s+(temperatures?|pressures?|levels?|concentrations?|doses?|potentials?|voltages?|rates?|risks?|expression)\b)', '\bstreamlin(e|es|ed|ing)\b']
 alternatives = ["receive", "promote", "address", "begin", "redesign", "increase", "simplify"]
 note = "Vocabulary typical of LLM output; use the plain verb."
 

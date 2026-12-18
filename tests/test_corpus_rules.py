@@ -169,3 +169,46 @@ def test_science_journals_still_merge_contribution_lists():
     for journal, field in [("nature", "energy"), ("acs", "chemistry"), ("elsevier", None)]:
         rules_found = {f.rule for f in check(IEEE_INTRO, journal=journal, field=field).findings}
         assert "contribution-list" in rules_found, (journal, field)
+
+
+# --- false positives found on a real energy manuscript (RSC/EES) ------------------
+
+def test_elevated_temperature_is_not_llm_vocabulary():
+    text = ("# Results\n\nTests at elevated temperature alone leave a wide range. The cells were aged at "
+            "elevated temperatures and elevated pressure. Heating elevates the temperature of the stack.\n")
+    assert not [f for f in lint_text(text).findings if f.rule == "llm-verbs"]
+
+
+def test_elevate_as_promotional_verb_is_still_flagged():
+    text = "# Introduction\n\nThis framework elevates our understanding and has elevated the field.\n"
+    assert len([f for f in lint_text(text).findings if f.rule == "llm-verbs"]) == 2
+
+
+def test_proper_noun_and_back_matter_do_not_count_as_mixed_spelling():
+    text = ("# Results\n\nThe saving for a complete test programme was not evaluated. The Graduate Program "
+            "of the institute provided the cells.\n\n# Acknowledgements\n\nThis work was supported by the "
+            "Innovation Technology Development Program of the Foundation.\n")
+    res = check(text)
+    assert not [f for f in res.findings if f.rule == "mixed-spelling"]
+
+
+def test_mixed_spelling_still_detected_in_ordinary_words():
+    text = "# Results\n\nThe test programme ran for a year. A second program of tests followed.\n"
+    assert [f for f in check(text).findings if f.rule == "mixed-spelling"]
+
+
+def test_abstract_restated_in_body_is_not_near_duplicate():
+    sent = "Inferring lifetime from early cycles is an inverse problem in which some degradation properties are unidentifiable."
+    text = f"# Title\n\n## Abstract\n\n{sent} Here the intervals are calibrated.\n\n## Introduction\n\n{sent} The cells differ.\n"
+    assert not [f for f in check(text).findings if f.rule == "near-duplicate-sentence"]
+    body_twice = f"# Title\n\n## Introduction\n\n{sent} The cells differ.\n\n## Discussion\n\n{sent}\n"
+    assert [f for f in check(body_twice).findings if f.rule == "near-duplicate-sentence"]
+
+
+def test_parallel_sentences_with_different_values_are_not_near_duplicates():
+    text = ("# Results\n\nIn the current change, two bracketing reference cells lower the lifetime range from "
+            "18.7-fold to 3.3-fold. The cells were cycled.\n\nIn the temperature change, two bracketing reference "
+            "cells lower the lifetime range from 11.4-fold to 6.9-fold. The cells aged.\n")
+    assert not [f for f in check(text).findings if f.rule == "near-duplicate-sentence"]
+    same = text.replace("11.4-fold to 6.9-fold", "18.7-fold to 3.3-fold").replace("temperature", "current")
+    assert [f for f in check(same).findings if f.rule == "near-duplicate-sentence"]
