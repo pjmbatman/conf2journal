@@ -1,0 +1,34 @@
+id = "ieee"
+name = "IEEE Transactions and journals"
+aliases = ["ieee-transactions", "tpami", "tnnls", "tsp", "tpwrs", "ieee-access", "ieee-journal"]
+covers = ["IEEE Transactions (e.g. TPAMI, TNNLS, TSP, Power Systems)", "IEEE journals and letters"]
+summary = """
+Engineering and computing. IEEE asks authors to show what is new in the abstract and introduction, but to avoid "new" and "novel" in titles. The Editorial Style Manual gives no voice rule; first-person "we" is common.
+"""
+guidance = """
+- Abstract: a single self-contained paragraph of 150 to 250 words without abbreviations, footnotes, references or equations. It should state what is new in the work, by describing the difference from previous work rather than by the adjective "novel".
+- Index Terms: required, in alphabetical order, formatted as "Index Terms—..."; three to five keywords.
+- Titles avoid "new" and "novel".
+- The introduction should show what is new in the work; a short contribution summary and a paper outline are common, but keep each statement factual and verifiable.
+- Follow the IEEE Editorial Style Manual for units, equations and references.
+"""
+sources = [
+  "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-the-text-of-your-article/structure-your-article/",
+  "https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE-Editorial-Style-Manual-for-Authors.pdf",
+]
+
+[defaults]
+voice = "active"
+spelling = "american"
+
+[lint]
+relax = ["contribution-list", "contribution-bullets", "roadmap", "end-to-end"]
+
+[[front_matter]]
+name = "Abstract"
+limit = "150-250 words, one paragraph"
+notes = "no abbreviations, references, footnotes or equations"
+
+[[front_matter]]
+name = "Index Terms"
+limit = "3-5, alphabetical"

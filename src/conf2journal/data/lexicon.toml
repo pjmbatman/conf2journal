@@ -1,0 +1,524 @@
+# conf2journal lexicon: conference-register vocabulary and journal-register alternatives.
+#
+# Each [[term]] has:
+#   id           stable identifier
+#   display      human-readable form used in prompts, used by profiles to relax or ignore a term
+#   category     intensifier | promotional-verb | promotional-adjective | metaphor |
+#                ml-jargon | priority-claim | llm-boilerplate | informal
+#   severity     error | warning | info  (default severity before profile adjustments)
+#   patterns     Python regular expressions, matched case-insensitively unless
+#                case_sensitive = true; \b word boundaries are recommended
+#   alternatives neutral replacements; the right one depends on context
+#   note         why the term is a problem in journal register
+#   sentence_initial  if true, only matches at the start of a sentence
+#
+# The lexicon is used both by the linter and, in compact form, inside the
+# generated prompts, so keep notes short and alternatives concrete.
+
+# ---------------------------------------------------------------- intensifiers
+
+[[term]]
+id = "emphatic-opener"
+display = "Crucially, / Remarkably, / Strikingly, / Excitingly, / Impressively, / Intriguingly, / Surprisingly, (sentence-initial)"
+category = "intensifier"
+severity = "warning"
+sentence_initial = true
+patterns = ['(Crucially|Remarkably|Strikingly|Excitingly|Impressively|Astonishingly|Intriguingly|Critically|Surprisingly|Fascinatingly)\b,?']
+alternatives = ["(delete)", "However,", "In addition,", "By contrast,", "Consequently,"]
+note = "Emphatic sentence adverbs announce importance instead of demonstrating it; use a logical connective or none."
+
+[[term]]
+id = "soft-opener"
+display = "Notably, / Importantly, / Interestingly, / Significantly, (sentence-initial, when frequent)"
+category = "intensifier"
+severity = "info"
+sentence_initial = true
+patterns = ['(Notably|Importantly|Interestingly|Significantly)\b,']
+alternatives = ["(delete)", "In addition,", "This result indicates that"]
+note = "Acceptable occasionally in journals, but conference-style text uses them in nearly every paragraph."
+
+[[term]]
+id = "intensifier-adverb"
+display = "dramatic(ally), drastically, vastly, massively, tremendously, incredibly, extremely"
+category = "intensifier"
+severity = "warning"
+patterns = ['\bdramatic\b(?! (play|art|arts|irony))', '\b(dramatically|drastically|vastly|massively|tremendously|hugely|immensely|incredibly|extremely)\b']
+alternatives = ["(give the number)", "markedly", "substantially", "by a factor of N"]
+note = "Replace intensity adverbs with the magnitude of the change."
+
+[[term]]
+id = "effortless"
+display = "effortlessly, seamless(ly), painless(ly)"
+category = "intensifier"
+severity = "warning"
+patterns = ['\b(effortless(ly)?|seamless(ly)?|painless(ly)?)\b']
+alternatives = ["readily", "without modification", "directly"]
+note = "Promotional; state what is actually required."
+
+# ----------------------------------------------------------- promotional verbs
+
+[[term]]
+id = "leverage"
+display = "leverage"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bleverag(e|es|ed|ing)\b']
+alternatives = ["use", "exploit", "employ", "take advantage of", "make use of"]
+note = "Business jargon; journals use plain verbs."
+
+[[term]]
+id = "unlock"
+display = "unlock, unleash"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bunlock(s|ed|ing)?\b', '\bunleash(es|ed|ing)?\b']
+alternatives = ["enable", "make possible", "permit", "allow access to"]
+note = "Metaphorical and promotional."
+
+[[term]]
+id = "harness"
+display = "harness"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bharness(es|ed|ing)?\b']
+alternatives = ["use", "exploit", "employ", "convert (energy)"]
+note = "Metaphorical outside the established phrase 'harvest/harness solar energy'."
+
+[[term]]
+id = "empower"
+display = "empower, supercharge, turbocharge"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bempower(s|ed|ing)?\b', '\bsupercharg(e|es|ed|ing)\b', '\bturbocharg(e|es|ed|ing)\b']
+alternatives = ["enable", "allow", "improve"]
+note = "Promotional verb that gives a method agency."
+
+[[term]]
+id = "revolutionize"
+display = "revolutionize, transformative, game-changing"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\brevolutioni[sz](e|es|ed|ing)\b', '\btransformative\b', '\bgame[- ]chang(er|ers|ing)\b']
+alternatives = ["change substantially", "improve", "(state the specific consequence)"]
+note = "Overstates impact; describe the specific consequence."
+
+[[term]]
+id = "bridge-gap"
+display = "bridge the gap, close the gap"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bbridg(e|es|ed|ing) (the|this|a) gap\b', '\bclos(e|es|ed|ing) the gap\b']
+alternatives = ["address the discrepancy between", "connect", "reconcile"]
+note = "Stock metaphor; name the two things being related and how."
+
+[[term]]
+id = "pave-the-way"
+display = "pave the way, open new avenues, open the door"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bpav(e|es|ed|ing) the way\b', '\bopen(s|ed|ing)? (up )?(new )?avenues\b', '\bopen(s|ed|ing)? the door\b']
+alternatives = ["provide a basis for", "make possible", "may facilitate"]
+note = "Stock metaphor that promises future impact."
+
+[[term]]
+id = "push-frontier"
+display = "push the boundaries/frontier/envelope, move the needle, set a new standard, raise the bar"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bpush(es|ed|ing)? the (boundar(y|ies)|frontiers?|envelope|limits?)\b', '\bmov(e|es|ed|ing) the needle\b', '\bset(s|ting)? a new (standard|bar|record)\b', '\braise[sd]? the bar\b']
+alternatives = ["extend", "exceed the previously reported value of", "improve on"]
+note = "Competitive framing typical of leaderboard papers."
+
+[[term]]
+id = "democratize"
+display = "democratize"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bdemocrati[sz](e|es|ed|ing)\b']
+alternatives = ["make accessible", "make available to", "reduce the cost of"]
+note = "Political metaphor."
+
+[[term]]
+id = "tackle"
+display = "tackle"
+category = "promotional-verb"
+severity = "info"
+patterns = ['\btackl(e|es|ed|ing)\b']
+alternatives = ["address", "examine", "solve"]
+note = "Informal; journals prefer address or examine."
+
+[[term]]
+id = "boost"
+display = "boost, skyrocket, soar"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bboost(s|ed|ing)?\b', '\bskyrocket(s|ed|ing)?\b', '\bsoar(s|ed|ing)?\b']
+alternatives = ["increase", "improve", "enhance", "raise"]
+note = "Informal intensity verb; state the increase."
+
+[[term]]
+id = "showcase"
+display = "showcase"
+category = "llm-boilerplate"
+severity = "warning"
+patterns = ['\bshowcas(e|es|ed|ing)\b']
+alternatives = ["show", "demonstrate", "illustrate"]
+note = "Marketing verb; strongly over-represented in LLM-generated text."
+
+[[term]]
+id = "delve"
+display = "delve (into)"
+category = "llm-boilerplate"
+severity = "warning"
+patterns = ['\bdelv(e|es|ed|ing)\b']
+alternatives = ["examine", "investigate", "study", "analyse"]
+note = "Strongly over-represented in LLM-generated text."
+
+[[term]]
+id = "underscore"
+display = "underscore"
+category = "llm-boilerplate"
+severity = "info"
+patterns = ['\bunderscor(e|es|ed|ing)\b']
+alternatives = ["indicate", "show", "emphasize", "confirm"]
+note = "Over-represented in LLM-generated text; often an evaluative filler."
+
+[[term]]
+id = "shed-light"
+display = "shed light on, unveil"
+category = "metaphor"
+severity = "info"
+patterns = ['\bsh(ed|eds|edding) (new )?light on\b', '\bunveil(s|ed|ing)?\b']
+alternatives = ["clarify", "elucidate", "reveal", "provide information on"]
+note = "Stock metaphor; acceptable occasionally, but name what was clarified."
+
+[[term]]
+id = "spearhead"
+display = "spearhead, we pioneer, we champion"
+category = "promotional-verb"
+severity = "warning"
+patterns = ['\bspearhead(s|ed|ing)?\b', '\bwe (pioneer|champion)(ed)?\b']
+alternatives = ["introduce", "lead", "develop"]
+note = "Self-promotional."
+
+[[term]]
+id = "llm-verbs"
+display = "garner, foster, navigate the complexities, embark on, reimagine, elevate, streamline"
+category = "llm-boilerplate"
+severity = "info"
+patterns = ['\bgarner(s|ed|ing)?\b', '\bfoster(s|ed|ing)?\b', '\bnavigat(e|es|ed|ing) the (complexit(y|ies)|challenges?|landscape)\b', '\bembark(s|ed|ing)? on\b', '\breimagin(e|es|ed|ing)\b', '\belevat(e|es|ed|ing)\b', '\bstreamlin(e|es|ed|ing)\b']
+alternatives = ["receive", "promote", "address", "begin", "redesign", "increase", "simplify"]
+note = "Vocabulary typical of LLM output; use the plain verb."
+
+# ------------------------------------------------------ promotional adjectives
+
+[[term]]
+id = "novel"
+display = "novel"
+category = "promotional-adjective"
+severity = "warning"
+patterns = ['\bnovel\b']
+alternatives = ["new", "(delete)", "(describe what is different)"]
+note = "Many journals discourage novelty claims; newness should follow from the comparison with prior work. Keep fixed terms such as 'novel coronavirus'."
+
+[[term]]
+id = "groundbreaking"
+display = "groundbreaking, cutting-edge, breakthrough, revolutionary, first-of-its-kind, world-class, innovative, unparalleled"
+category = "promotional-adjective"
+severity = "error"
+patterns = ['\bground-?breaking\b', '\bcutting-edge\b', '\bbreakthrough\b', '\brevolutionary\b', '\bfirst-of-its-kind\b', '\bone-of-a-kind\b', '\bworld-class\b', '\binnovative\b', '\bunparalleled\b', '\bunrivall?ed\b']
+alternatives = ["(delete)", "new", "recent", "(state the measured improvement)"]
+note = "Self-evaluation that reviewers and editors read as hype."
+
+[[term]]
+id = "facile"
+display = "facile, highly efficient (as self-description)"
+category = "promotional-adjective"
+severity = "info"
+patterns = ['\bfacile\b', '\bhighly (efficient|effective|active|selective) (method|strategy|approach|route|catalyst|synthesis)\b']
+alternatives = ["simple (state why)", "one-step", "(give yield, selectivity or activity)"]
+note = "ACS Energy Letters asks authors to avoid 'facile' and 'highly efficient'; state the property quantitatively."
+
+[[term]]
+id = "unprecedented"
+display = "unprecedented, record-high/record-breaking"
+category = "priority-claim"
+severity = "warning"
+patterns = ['\bunprecedented\b', '\brecord[- ](high|low|breaking|setting)\b']
+alternatives = ["the highest reported (cite and state conditions)", "(give the value and the previous best)"]
+note = "Priority claim; state the value, the conditions and the reference value instead."
+
+[[term]]
+id = "evaluative-adjective"
+display = "remarkable, striking, impressive, astonishing, exciting, amazing, stunning, compelling"
+category = "promotional-adjective"
+severity = "warning"
+patterns = ['\bremarkabl[ey]\b', '\bstriking(ly)?\b', '\bimpressive(ly)?\b', '\bastonishing(ly)?\b', '\bexciting\b', '\bamazing\b', '\bstunning\b', '\bspectacular\b', '\bcompelling\b']
+alternatives = ["(delete)", "substantial", "marked", "(give the value)"]
+note = "Evaluative; let the data carry the evaluation."
+
+[[term]]
+id = "powerful"
+display = "powerful, elegant, simple yet effective, principled, holistic"
+category = "promotional-adjective"
+severity = "warning"
+patterns = ['\bpowerful\b', '\belegant(ly)?\b', '\bsimple (yet|but) (effective|powerful)\b', '\bprincipled\b', '\bholistic\b']
+alternatives = ["effective", "simple", "systematic", "comprehensive", "(describe the property)"]
+note = "Conference-register praise of one's own method."
+
+[[term]]
+id = "llm-adjectives"
+display = "intricate, pivotal, paramount, meticulous, commendable, multifaceted, burgeoning, noteworthy, bolster, ever-evolving"
+category = "llm-boilerplate"
+severity = "info"
+patterns = ['\bintricate\b', '\bpivotal\b', '\bparamount\b', '\bmeticulous(ly)?\b', '\bcommendable\b', '\bmultifaceted\b', '\bburgeoning\b', '\bnoteworthy\b', '\bbolster(s|ed|ing)?\b', '\bever-(evolving|growing|increasing|changing)\b']
+alternatives = ["complex", "important", "central", "careful", "growing", "support", "increasing"]
+note = "Vocabulary typical of LLM output."
+
+[[term]]
+id = "llm-nouns"
+display = "tapestry, in the realm of, a testament to, plethora, myriad"
+category = "llm-boilerplate"
+severity = "warning"
+patterns = ['\b(rich )?tapestry\b', '\b(in|within) the realm of\b', '\ba testament to\b', '\bplethora\b', '\bmyriad\b']
+alternatives = ["(delete)", "in", "evidence of", "many", "a range of"]
+note = "Ornamental vocabulary typical of LLM output."
+
+# ---------------------------------------------------------------- metaphors
+
+[[term]]
+id = "landscape"
+display = "landscape (non-technical)"
+category = "metaphor"
+severity = "info"
+patterns = ['\blandscape\b']
+alternatives = ["field", "body of work", "range of methods"]
+note = "Metaphorical except in its technical sense (energy landscape, fitness landscape)."
+
+[[term]]
+id = "frontier"
+display = "frontier, north star, holy grail, silver bullet, secret sauce, free lunch, sweet spot, low-hanging fruit, Achilles' heel, moonshot"
+category = "metaphor"
+severity = "warning"
+patterns = ['\bfrontier(s)?\b', '\bnorth star\b', '\bholy grail\b', '\bsilver bullet\b', '\bsecret sauce\b', '\bfree lunch\b', '\bsweet spot\b', '\blow-hanging fruit\b', "\\bAchilles'? heel\\b", '\belephant in the room\b', '\bmoonshot\b', '\b(the )?missing piece\b', '\bpuzzle\b(?! (piece|game))']
+alternatives = ["current limit", "long-standing goal", "optimum", "weakness", "(state the literal meaning)"]
+note = "Idiom or metaphor; use the literal statement."
+
+[[term]]
+id = "paradigm"
+display = "paradigm shift, new paradigm, a new era, next-generation"
+category = "metaphor"
+severity = "warning"
+patterns = ['\bparadigm shift\b', '\bnew paradigm\b', '\ba new era\b', '\bthe era of\b', '\bnext[- ]generation\b']
+alternatives = ["(describe the change)", "new approach", "recent"]
+note = "Inflated framing of incremental change."
+
+[[term]]
+id = "lens"
+display = "through the lens of, playbook, recipe, knobs"
+category = "metaphor"
+severity = "info"
+patterns = ['\bthrough the lens of\b', '\b(a|the) lens\b(?! (system|array|material|element|surface))', '\bplaybook\b', '\brecipe(s)?\b', '\bknobs?\b']
+alternatives = ["from the perspective of", "procedure", "protocol", "parameter"]
+note = "Metaphor common in ML papers; keep 'lens' only for optics."
+
+[[term]]
+id = "testbed"
+display = "testbed, first-class citizen, bells and whistles, data-hungry, model zoo, toy example"
+category = "metaphor"
+severity = "info"
+patterns = ['\btestbed\b', '\bfirst-class citizen\b', '\bbells and whistles\b', '\bdata-hungry\b', '\bmodel zoo\b', '\btoy (example|problem|model|dataset|setting)\b']
+alternatives = ["model system", "test system", "simple model system", "requiring large amounts of data"]
+note = "Informal ML idiom."
+
+# -------------------------------------------------------------- ML jargon
+
+[[term]]
+id = "sota"
+display = "SOTA"
+category = "ml-jargon"
+severity = "error"
+patterns = ['\bSOTA\b']
+case_sensitive = true
+alternatives = ["the best previously reported", "current best", "(name the method and cite it)"]
+note = "Leaderboard jargon; not used outside ML venues."
+
+[[term]]
+id = "state-of-the-art"
+display = "state-of-the-art (as a slogan)"
+category = "ml-jargon"
+severity = "info"
+patterns = ['\bstate-of-the-art\b']
+alternatives = ["current", "best reported", "(name the reference method)"]
+note = "Acceptable but overused; name the reference method and value."
+
+[[term]]
+id = "ablation"
+display = "ablation study, we ablate"
+category = "ml-jargon"
+severity = "warning"
+patterns = ['\bablation (stud(y|ies)|experiments?|analys[ie]s|results?)\b', '\bwe ablate\b', '\bablating (the|each|our)\b']
+alternatives = ["control experiment", "comparison in which X was omitted", "sensitivity analysis"]
+note = "ML term; in chemistry, materials and medicine 'ablation' means physical removal of material or tissue."
+
+[[term]]
+id = "plug-and-play"
+display = "plug-and-play, out-of-the-box, off-the-shelf, drop-in replacement, turnkey"
+category = "ml-jargon"
+severity = "warning"
+patterns = ['\bplug-and-play\b', '\bout-of-the-box\b', '\boff-the-shelf\b', '\bdrop-in (replacement|substitute)\b', '\bturnkey\b']
+alternatives = ["without modification", "commercially available", "standard", "direct substitute"]
+note = "Informal engineering idiom; say what was used and whether it was modified."
+
+[[term]]
+id = "at-scale"
+display = "at scale, scaling laws, emergent abilities"
+category = "ml-jargon"
+severity = "warning"
+patterns = ['\bat scale\b', '\bscaling laws?\b', '\bemergent (abilit(y|ies)|capabilit(y|ies)|behaviou?rs?)\b']
+alternatives = ["at large scale (give the scale)", "for N samples", "empirical size dependence"]
+note = "ML-specific framing; give the actual scale."
+
+[[term]]
+id = "end-to-end"
+display = "end-to-end"
+category = "ml-jargon"
+severity = "info"
+patterns = ['\bend-to-end\b']
+alternatives = ["complete", "integrated", "from X to Y"]
+note = "Acceptable in engineering and computing; elsewhere name the input and output."
+
+[[term]]
+id = "downstream"
+display = "downstream task, inductive bias, zero-shot, few-shot (outside ML papers)"
+category = "ml-jargon"
+severity = "warning"
+patterns = ['\bdownstream tasks?\b', '\bupstream tasks?\b', '\binductive bias(es)?\b', '\bzero-shot\b', '\bfew-shot\b']
+alternatives = ["subsequent application", "prior assumption", "without task-specific training"]
+note = "ML jargon; define it or use the general term."
+
+[[term]]
+id = "outperform"
+display = "consistently outperforms, by a large margin, beats"
+category = "ml-jargon"
+severity = "info"
+patterns = ['\b(consistently |significantly |substantially )?outperform(s|ed|ing)? .{0,60}\bby a (large|wide|significant|substantial) margin\b', '\bconsistently outperform(s|ed|ing)?\b', '\bbeat(s)? (all|the previous|previous|existing|prior|the baseline|baselines)\b']
+alternatives = ["exceeds X by N", "yields a higher Y than"]
+note = "Leaderboard framing; report the difference with uncertainty."
+
+[[term]]
+id = "vanilla"
+display = "vanilla, sanity check, in the wild, head-to-head, more compute"
+category = "ml-jargon"
+severity = "warning"
+patterns = ['\bvanilla\b(?! (extract|bean|flavou?r|planifolia))', '\bsanity[- ]check(s|ed)?\b', '\bin the wild\b', '\bhead-to-head\b', '\bmore compute\b', '\bcompute budget\b']
+alternatives = ["standard", "unmodified", "control experiment", "under realistic conditions", "direct comparison", "computational resources"]
+note = "Informal ML jargon."
+
+[[term]]
+id = "prove"
+display = "prove (for empirical results)"
+category = "ml-jargon"
+severity = "info"
+patterns = ['\bprov(e|es|ed|en|ing)\b(?! (to be|useful|effective|difficult|challenging))']
+alternatives = ["show", "demonstrate", "establish"]
+note = "Reserve 'prove' for mathematical proof; empirical work demonstrates or shows."
+
+# --------------------------------------------------------- priority claims
+
+[[term]]
+id = "first-time"
+display = "for the first time, first-ever, the first to, never before"
+category = "priority-claim"
+severity = "warning"
+patterns = ['\bfor the (very )?first time\b', '\bfirst-ever\b', '\b(are|is|were|was) the first to\b', '\bnever before\b', '\bthe first (\w+[ -]){1,2}(that|to|which|capable|able)\b(?! be )']
+alternatives = ["(delete and let the comparison with cited work show newness)", "to our knowledge, no previous study has (cite search basis)"]
+note = "Priority claims are discouraged by many journals and are hard to verify."
+
+[[term]]
+id = "clearly"
+display = "clearly, obviously, undoubtedly, of course, it is clear that"
+category = "priority-claim"
+severity = "info"
+patterns = ['\b(clearly|obviously|undoubtedly|unquestionably|undeniably|indisputably|certainly)\b', '\bof course\b', '\bit is (clear|evident|obvious) that\b']
+alternatives = ["(delete)", "The data indicate that"]
+note = "Asserts certainty instead of showing evidence."
+
+# ------------------------------------------------------ LLM boilerplate
+
+[[term]]
+id = "worth-noting"
+display = "it is worth noting that, it should be noted that, plays a crucial role, in today's"
+category = "llm-boilerplate"
+severity = "info"
+patterns = ['\bit is (worth|important) (noting|to note|mentioning) that\b', '\bit should be noted that\b', '\bplays? an? (crucial|pivotal|vital|key|critical) role\b', "\\bin today's\\b", '\bin recent years, there has been\b']
+alternatives = ["(delete)", "is essential for", "(state the role)"]
+note = "Filler phrase; state the point directly."
+
+[[term]]
+id = "rapidly-evolving"
+display = "rapidly evolving, fast-paced"
+category = "llm-boilerplate"
+severity = "info"
+patterns = ['\brapidly (evolving|growing|advancing|developing)\b', '\bfast-paced\b']
+alternatives = ["(delete)", "growing (cite evidence)"]
+note = "Generic scene-setting; replace with a specific, referenced fact."
+
+# ---------------------------------------------------------------- informal
+
+[[term]]
+id = "contraction"
+display = "don't, can't, it's, we're, let's (contractions)"
+category = "informal"
+severity = "warning"
+case_sensitive = false
+patterns = ["\\b(don't|doesn't|didn't|can't|couldn't|won't|wouldn't|isn't|aren't|wasn't|weren't|haven't|hasn't|shouldn't|it's|that's|there's|we're|we've|we'll|let's)\\b"]
+alternatives = ["do not", "cannot", "it is", "let us (avoid)"]
+note = "Contractions are not used in journal prose."
+
+[[term]]
+id = "informal-quantity"
+display = "a lot of, lots of, huge, super, pretty good, kind of, basically"
+category = "informal"
+severity = "warning"
+patterns = ['\ba lot of\b', '\blots of\b', '\btons of\b', '\bhuge\b', '\bsuper\b(?![- ]?(conduct|capacit|cell|lattice|critical|saturat|structur|position|natant|oxide|heat|fluid|cooled|cooling|hydrophob|resolution|exchange|symmetr|massive|nova|charg))', '\bpretty (good|much|well)\b', '\bkind of\b', '\bbasically\b']
+alternatives = ["many", "much", "large", "considerable", "(give the number)"]
+note = "Colloquial; journals require precise quantities."
+
+[[term]]
+id = "thanks-to"
+display = "thanks to"
+category = "informal"
+severity = "info"
+patterns = ['\bthanks to\b']
+alternatives = ["owing to", "because of", "as a result of"]
+note = "Colloquial causal phrase."
+
+[[term]]
+id = "dubbed"
+display = "dubbed, which we call, we coin"
+category = "metaphor"
+severity = "warning"
+patterns = ['\bdubbed\b', '\b(which|that) we (call|term|name|coin)\b', '\bwe coin\b', '\bcoined\b']
+alternatives = ["(use a descriptive name)", "referred to here as"]
+note = "Coined names for methods are characteristic of ML papers; prefer a descriptive term."
+
+[[term]]
+id = "conjunction-opener"
+display = "But / And / So (sentence-initial)"
+category = "informal"
+severity = "info"
+sentence_initial = true
+case_sensitive = true
+patterns = ['(But|And|So|Yet)\b(?! far)']
+alternatives = ["However,", "In addition,", "Therefore,", "Nevertheless,"]
+note = "Conversational sentence opener; journals use a full connective."
+
+[[term]]
+id = "catch"
+display = "there's a catch, here's the thing, the good news is"
+category = "informal"
+severity = "warning"
+patterns = ["\\bthere(\\'s| is) a catch\\b", "\\bhere(\\'s| is) the (thing|twist|kicker)\\b", "\\bthe (good|bad) news is\\b", "\\bturns out\\b"]
+alternatives = ["However,", "A limitation is that", "It was found that"]
+note = "Conversational, suspense-building phrasing."

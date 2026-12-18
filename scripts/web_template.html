@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conf2journal prompt builder</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#5f6368; --line:#d9d9de; --bg:#fafafa; --accent:#1f5fa8; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e8e8ea; --muted:#a0a0a8; --line:#3a3a40; --bg:#18181b; --accent:#7fb0ea; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 22px; max-width: 70ch; }
+  form { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--muted); }
+  select { font:inherit; padding:7px 8px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--fg); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+  button { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.secondary { background:transparent; color:var(--accent); }
+  .meta { color:var(--muted); font-size:13px; }
+  textarea { width:100%; min-height: 60vh; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; padding:12px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); }
+  .check { flex-direction:row; align-items:center; gap:6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>conf2journal prompt builder</h1>
+  <p class="lead">Choose the target journal, field and task, then copy the system prompt into ChatGPT, Gemini, Claude or any other LLM (for example as custom instructions, a Gem, or the first message). The prompt makes the model write in the register of traditional science journals instead of ML-conference style. It never changes data or citations.</p>
+  <form id="f">
+    <label>Task<select id="mode"><option value="rewrite">Rewrite existing text</option><option value="draft">Draft new sections</option></select></label>
+    <label>Journal / publisher<select id="journal"></select></label>
+    <label>Field<select id="field"></select></label>
+    <label>Voice<select id="voice"><option value="">Journal default</option><option value="active">Active (we performed)</option><option value="balanced">Balanced</option><option value="passive">Impersonal / passive</option></select></label>
+    <label>Spelling<select id="spelling"><option value="">Journal default</option><option value="american">American</option><option value="british">British</option><option value="either">Either (consistent)</option></select></label>
+    <label class="check"><input type="checkbox" id="lex" checked> Include lexicon</label>
+  </form>
+  <div class="row"><button id="copy" type="button">Copy prompt</button><button id="dl" class="secondary" type="button">Download .md</button><span class="meta" id="meta"></span></div>
+  <textarea id="out" readonly spellcheck="false"></textarea>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+
+function resolve(j, f, voice, spelling) {
+  const v = voice || j.voice || f.voice || "balanced";
+  const s = spelling || j.spelling || f.spelling || "either";
+  return [v, s];
+}
+
+function lexiconBlock(f, j) {
+  const relaxed = new Set([...(f.relax||[]), ...(j.relax||[])]);
+  const ignored = new Set([...(f.ignore||[]), ...(j.ignore||[])]);
+  const groups = {};
+  for (const t of DATA.lexicon) {
+    if (ignored.has(t.id) || ignored.has(t.category)) continue;
+    const alts = t.alternatives.slice(0, 4).join("; ");
+    const flag = (relaxed.has(t.id) || relaxed.has(t.category)) ? " (tolerated in this field when used in its technical sense)" : "";
+    (groups[t.category] = groups[t.category] || []).push(`- ${t.display} -> ${alts}${flag}`);
+  }
+  const out = [
+    "## Lexicon: conference-register wording and alternatives",
+    "Treat these as signals, not as a find-and-replace list: choose the alternative that fits the sentence, and often the best revision deletes the word and lets the data carry the point. Keep a listed word when it is a technical term in context.",
+  ];
+  for (const [cat, title] of Object.entries(DATA.categories)) {
+    if (groups[cat] && groups[cat].length) out.push(`### ${title}\n` + groups[cat].join("\n"));
+  }
+  return out.join("\n\n");
+}
+
+// Mirrors conf2journal.compose.build_prompt; tests/test_web.py checks that both give identical output.
+function buildPrompt(mode, journal, field, voice, spelling, includeLexicon) {
+  const j = DATA.journals[journal], f = DATA.fields[field];
+  const [v, s] = resolve(j, f, voice, spelling);
+  const target = [
+    "# Target",
+    `- Journal: ${j.name}`,
+    `- Field: ${f.name}`,
+    `- Voice: ${DATA.voice[v]}`,
+    `- Spelling: ${DATA.spelling[s]}`,
+    "- Where the journal profile and the field profile differ, follow the journal profile; where the user's instructions differ from both, follow the user, except for the integrity constraints, which always apply.",
+  ].join("\n");
+  const blocks = [DATA.role[mode], target, DATA.modes[mode], DATA.core, "# Target-specific conventions", j.block, f.block];
+  if (includeLexicon) blocks.push(lexiconBlock(f, j));
+  return blocks.filter(Boolean).join("\n\n") + "\n";
+}
+
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id);
+  for (const [kind, sel] of [["journals", $("journal")], ["fields", $("field")]]) {
+    for (const [id, p] of Object.entries(DATA[kind])) {
+      const o = document.createElement("option"); o.value = id; o.textContent = p.name; sel.appendChild(o);
+    }
+    sel.value = "generic";
+  }
+  const update = () => {
+    const text = buildPrompt($("mode").value, $("journal").value, $("field").value, $("voice").value, $("spelling").value, $("lex").checked);
+    $("out").value = text;
+    $("meta").textContent = `${text.length.toLocaleString()} characters, about ${Math.round(text.split(/\s+/).length * 1.35).toLocaleString()} tokens`;
+  };
+  $("f").addEventListener("change", update);
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("out").value); } catch (e) { $("out").select(); document.execCommand("copy"); }
+    $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy prompt", 1500);
+  });
+  $("dl").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([$("out").value], {type: "text/markdown"}));
+    a.download = `conf2journal-${$("mode").value}-${$("journal").value}-${$("field").value}.md`;
+    a.click();
+  });
+  update();
+}
+</script>
+</body>
+</html>

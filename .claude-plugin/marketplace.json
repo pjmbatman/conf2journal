@@ -1,0 +1,11 @@
+{
+  "name": "conf2journal",
+  "owner": { "name": "pjmbatman" },
+  "plugins": [
+    {
+      "name": "conf2journal",
+      "source": "./",
+      "description": "Draft and rewrite manuscripts in traditional science-journal register instead of ML-conference style."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+id = "acm"
+name = "ACM journals and transactions"
+aliases = ["acm-transactions", "jacm", "csur", "tois", "tog", "tkdd", "tist", "cacm"]
+covers = ["ACM Transactions (e.g. TOIS, TOG, TKDD, TIST)", "Journal of the ACM", "ACM Computing Surveys"]
+summary = """
+Computing journals using the acmart template. First person and an explicit summary of contributions are common, but journal articles are expected to be more complete, better positioned in the literature and less promotional than conference papers.
+"""
+guidance = """
+- Front matter: abstract, CCS Concepts (from the ACM Computing Classification System) and keywords are required for articles longer than two pages; most journals use the acmsmall format.
+- A short contributions paragraph or list and a paper outline are acceptable; state each contribution as what was done and shown, without "novel", "first" or evaluative adjectives.
+- Extended versions of conference papers must add substantial new material and state the relationship to the earlier paper.
+- Provide complete related work, experimental details for reproducibility (data, parameters, number of runs, variability) and a discussion of limitations and threats to validity.
+"""
+sources = [
+  "https://www.acm.org/publications/article-templates",
+  "https://dl.acm.org/ccs/ccs.cfm",
+]
+
+[defaults]
+voice = "active"
+spelling = "either"
+
+[lint]
+relax = ["contribution-list", "contribution-bullets", "roadmap"]
+
+[[front_matter]]
+name = "CCS Concepts and Keywords"
+notes = "select CCS concepts from the ACM Computing Classification System"

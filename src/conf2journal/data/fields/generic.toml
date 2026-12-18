@@ -1,0 +1,10 @@
+id = "generic"
+name = "General science"
+aliases = ["default", "general", "none"]
+summary = """
+No field-specific conventions beyond the core rules.
+"""
+guidance = """
+- Use the standard terminology, units and nomenclature of the discipline.
+- Report quantities with their uncertainty, the number of replicates and the conditions of measurement.
+"""

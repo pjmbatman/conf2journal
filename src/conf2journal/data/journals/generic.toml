@@ -1,0 +1,17 @@
+id = "generic"
+name = "Generic traditional science journal"
+aliases = ["default", "journal", "none"]
+covers = ["any journal without a specific profile"]
+summary = """
+Conventions shared by most traditional science journals. Use this profile when the target journal has no profile of its own, and check the journal's Guide for Authors for limits and section names.
+"""
+guidance = """
+- Structure: Title, Abstract, Keywords (if requested), Introduction, Materials and Methods (or Experimental), Results, Discussion (or Results and Discussion), Conclusions, then back matter.
+- Abstract: a single paragraph, normally 150 to 250 words, without references or undefined abbreviations; state the problem, the approach, the principal quantitative results and the main conclusion.
+- Voice: balanced. "We" is acceptable for the authors' decisions; the phenomenon or result is the subject of observations.
+- Claims of novelty or priority are kept to a minimum and must be supported by the comparison with cited work.
+"""
+
+[defaults]
+voice = "balanced"
+spelling = "either"

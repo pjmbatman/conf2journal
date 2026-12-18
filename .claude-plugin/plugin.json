@@ -1,0 +1,9 @@
+{
+  "name": "conf2journal",
+  "version": "0.1.0",
+  "description": "Draft and rewrite manuscripts in traditional science-journal register (Elsevier, Nature, Science, Cell Press, ACS, RSC, Wiley, IEEE, ACM ...) instead of ML-conference style.",
+  "author": { "name": "pjmbatman" },
+  "repository": "https://github.com/pjmbatman/conf2journal",
+  "license": "MIT",
+  "keywords": ["scientific-writing", "journal", "manuscript", "style", "academic-writing"]
+}

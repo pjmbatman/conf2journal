@@ -1,0 +1,7 @@
+## Introduction
+
+Lithium-metal anodes are regarded as a route to substantially higher energy density than graphite-based anodes, because lithium metal has a high theoretical specific capacity and a low electrochemical potential [CITATION NEEDED]. Their practical use, however, is limited by the growth of lithium dendrites during repeated plating and stripping, which can penetrate the separator and cause internal short circuits and cell failure [CITATION NEEDED].
+
+Electrolyte additives have been widely investigated as a means of stabilizing the solid electrolyte interphase (SEI) and suppressing dendrite growth. Although several additives improve cycling stability at low current densities, stable cycling at current densities relevant to practical cells has not been reported for these systems [CITATION NEEDED]. This limitation suggests that the composition of the interphase formed by existing additives does not adequately regulate lithium deposition under these conditions.
+
+Here, we report an electrolyte additive, FluoroShield, that undergoes in situ fluorination to form a LiF-rich interphase on the lithium-metal anode at room temperature. With this additive, the Coulombic efficiency reached 99.6%, and cells were cycled for 800 cycles at 3 mA cm−2 [AUTHOR: specify areal capacity, electrolyte volume, temperature and capacity retention]. Control experiments in which individual components of the additive were omitted were used to examine the contribution of each component to interphase formation and cycling stability.

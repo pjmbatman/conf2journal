@@ -1,0 +1,34 @@
+id = "wiley"
+name = "Wiley journals (Advanced portfolio, Angewandte Chemie, ChemPubSoc Europe)"
+aliases = ["advanced-materials", "adv-mater", "advanced-energy-materials", "advanced-functional-materials", "small", "angewandte", "angew", "chemsuschem", "chemistry-a-european-journal", "advanced-science"]
+covers = ["Advanced Materials", "Advanced Energy Materials", "Advanced Functional Materials", "Advanced Science", "Small", "Angewandte Chemie", "ChemSusChem", "other Wiley journals"]
+summary = """
+Materials, chemistry and energy journals. The Advanced portfolio asks for abstracts in the present tense and impersonal style (avoiding "we") and for table-of-contents text written for a general audience in the third person.
+"""
+guidance = """
+- Abstract (Advanced portfolio): at most 200 words, in the present tense and an impersonal style that avoids "we". Main text may use "we" sparingly for the authors' decisions, but keep the impersonal style dominant.
+- Table-of-contents text (Advanced Materials): about 50 to 60 words describing the main results for a general audience, in the third person. Angewandte Chemie and other Wiley chemistry journals also request short ToC text; check the current limit.
+- Materials papers are expected to connect synthesis, structure and properties with characterization evidence and to compare performance with cited values under comparable conditions.
+- Avoid the words that editors in this area associate with overclaiming: "novel", "first", "record", "unprecedented", "facile" (unless the procedure is demonstrably simple, in which case state why).
+"""
+sources = [
+  "https://advanced.onlinelibrary.wiley.com/hub/journal/15214095/author-guidelines",
+  "https://advanced.onlinelibrary.wiley.com/hub/author-guidelines",
+]
+
+[lint]
+strict = ["facile"]
+
+[defaults]
+voice = "passive"
+spelling = "either"
+
+[[front_matter]]
+name = "Abstract (Advanced portfolio)"
+limit = "<= 200 words"
+notes = "present tense, impersonal (no 'we')"
+
+[[front_matter]]
+name = "Table-of-contents text"
+limit = "about 50-60 words (Advanced Materials)"
+notes = "general audience, third person"
