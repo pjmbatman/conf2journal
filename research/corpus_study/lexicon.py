@@ -168,8 +168,11 @@ HEDGES = {
     "partially": r"\bpartially\b|\bpartly\b", "to_some_extent": r"\bto (?:some|a certain|a large) extent\b",
     "putative": r"\bputative(?:ly)?\b", "consistent_with": r"\bconsistent with\b",
 }
+HEDGE_LABELS = {"potentially": "potential(ly) (includes electrochemical 'potential')", "possibly": "possible / possibly",
+                "probably": "probable / probably", "partially": "partially / partly", "seem": "seem(s/ed)",
+                "suggest": "suggest(s/ed/ing)", "indicate": "indicate(s/d/ing)"}
 for k, v in HEDGES.items():
-    feat("hedge_" + k, "hedge", k, v)
+    feat("hedge_" + k, "hedge", HEDGE_LABELS.get(k, k.replace("_", " ")), v)
 BOOSTERS = {
     "clearly": r"\bclear(?:ly)?\b", "obviously": r"\bobvious(?:ly)?\b", "certainly": r"\bcertainly\b",
     "significantly": r"\bsignificant(?:ly)?\b", "substantially": r"\bsubstantial(?:ly)?\b",
@@ -189,8 +192,19 @@ BOOSTERS = {
     "fundamental": r"\bfundamental(?:ly)?\b", "pivotal": r"\bpivotal\b", "vital": r"\bvital\b",
     "challenging": r"\bchalleng(?:e|es|ing)\b", "simple": r"\bsimpl(?:e|y)\b",
 }
+BOOSTER_LABELS = {
+    "clearly": "clear(ly)", "significantly": "significant(ly), all uses", "substantially": "substantial(ly)",
+    "dramatically": "dramatic(ally)", "drastically": "drastic(ally)", "vastly": "vast(ly)",
+    "strongly": "strong(ly)", "consistently": "consistent(ly) (not 'consistent with')",
+    "effectively": "effective(ly)", "first_to": "the first / for the first time (includes ordinal uses)",
+    "best_of_our_knowledge": "to (the best of) our knowledge", "robust": "robust(ly/ness)",
+    "efficient": "efficient(ly)", "extensive": "extensive(ly)", "comprehensive": "comprehensive(ly)",
+    "key_adj": "key (adjective)", "simple": "simple / simply", "challenging": "challenge(s) / challenging",
+    "critical": "critical(ly)", "essential": "essential(ly)", "fundamental": "fundamental(ly)",
+    "state_of_the_art": "state of the art / SOTA", "outperform": "outperform(s/ed/ing)",
+}
 for k, v in BOOSTERS.items():
-    feat("boost_" + k, "booster / promotional", k, v)
+    feat("boost_" + k, "booster / promotional", BOOSTER_LABELS.get(k, k.replace("_", " ")), v)
 
 # dynamic / promotional verbs and LLM-associated vocabulary
 DYN = ["leverage", "utilize", "unlock", "empower", "harness", "boost", "tackle", "bridge",
@@ -219,6 +233,22 @@ INFORMAL = {
 for k, v in INFORMAL.items():
     feat("inf_" + k, "informal / idiom / metaphor", k.replace("_", " "), v)
 
+# prepositional verbs and complex prepositions (not idiomatic, but register-sensitive)
+for nm, rx in [
+    ("focus_on", r"\bfocus(?:es|ed|ing)? on\b"), ("rely_on", r"\brel(?:y|ies|ied|ying) on\b"),
+    ("depend_on", r"\bdepend(?:s|ed|ing)? on\b"), ("based_on", r"\bbased on\b"),
+    ("lead_to", r"\b(?:lead|leads|led|leading) to\b"), ("result_in", r"\bresult(?:s|ed|ing)? in\b"),
+    ("consist_of", r"\bconsist(?:s|ed|ing)? of\b"), ("refer_to", r"\brefer(?:s|red|ring)? to\b"),
+    ("contribute_to", r"\bcontribut(?:e|es|ed|ing) to\b"), ("compared_with", r"\bcompared (?:with|to)\b"),
+    ("associated_with", r"\bassociated with\b"), ("attributed_to", r"\battributed to\b"),
+    ("due_to", r"\bdue to\b"), ("in_order_to", r"\bin order to\b"), ("such_as", r"\bsuch as\b"),
+    ("as_well_as", r"\bas well as\b"), ("in_terms_of", r"\bin terms of\b"),
+    ("with_respect_to", r"\bwith respect to\b"), ("in_the_presence_of", r"\bin the (?:presence|absence) of\b"),
+    ("as_a_function_of", r"\bas a function of\b"), ("in_response_to", r"\bin response to\b"),
+    ("in_line_with", r"\bin (?:line|agreement|accordance) with\b"),
+]:
+    feat("prep_" + nm, "prepositional verb / complex preposition", nm.replace("_", " "), rx)
+
 # self-mention and self-reference
 feat("self_this_paper", "self-reference", "this/our paper", r"\b(?:this|our|the present) paper\b")
 feat("self_this_work", "self-reference", "this/our work", r"\b(?:this|our|the present) work\b")
@@ -233,20 +263,31 @@ feat("in_this_paper_we", "self-reference", "In this paper/work/study(,) we", r"\
 # cross-references
 feat("xref_appendix", "cross-reference", "Appendix mentions", r"\bappendix\b|\bappendices\b|\bApp\.\s")
 feat("xref_section", "cross-reference", "Section/Sec. N", r"\b(?:section|sec\.|§)\s*\d")
-feat("xref_supplementary", "cross-reference", "Supplementary / SI mentions", r"\bsupplementary\b|\bsupporting information\b|\bESI\b|\bSI\b")
+feat("xref_supplementary", "cross-reference", "Supplementary / SI mentions", r"\bsupplementary\b|\bsupporting information\b|\bESI\b|\bSI\b(?!-)")
 feat("xref_figure", "cross-reference", "Fig./Figure N", r"\b(?:fig\.?|figs\.?|figure|figures)\s*\d")
 feat("xref_table", "cross-reference", "Table N", r"\btables?\s*\d")
 feat("xref_equation", "cross-reference", "Eq./Equation N", r"\b(?:eq\.?|eqs\.?|equation)\s*\(?\d")
 
 # punctuation / symbols (counted per occurrence)
 SYMBOLS = {
-    "em_dash": "—", "spaced_en_dash": r"\s–\s", "en_dash_range": r"\d\s?–\s?\d",
+    "em_dash": r"—(?!\s?(?:figure supplement|source data|video))", "spaced_en_dash": r"\s–\s", "en_dash_range": r"\d\s?–\s?\d",
     "double_hyphen": r"(?<!-)--(?!-)", "colon": r":(?!\d)", "semicolon": ";", "paren_open": r"\(",
     "eg": r"\be\.\s?g\.", "ie": r"\bi\.\s?e\.", "etc": r"\betc\.", "vs": r"\bvs\.?(?=\s)|\bversus\b",
     "wrt": r"\bw\.r\.t\.", "cf": r"\bcf\.", "tilde_approx": r"~\s?\d|∼\s?\d", "approx_sign": "≈",
     "times_multiplier": r"\d(?:\.\d+)?\s?[×x](?![\w\d])", "arrow": r"[→←↑↓⇒⇐↔]", "ampersand": "&",
-    "slash_or": r"\b[a-z]{2,}/[a-z]{2,}\b", "and_or": r"\band/or\b", "percent_sign": "%",
+    "slash_or": r"(?<![./\w])[a-z]{2,}/[a-z]{2,}\b(?![./])", "and_or": r"\band/or\b", "percent_sign": "%",
     "percent_word": r"\bper ?cent\b", "exclamation": r"!(?!\[)", "question_mark": r"\?",
     "quoted_term": r"[“\"‘][^”\"’]{1,40}[”\"’]", "ellipsis": r"\.\.\.|…", "checkmark": "✓",
     "et_al": r"\bet al\.", "pm_sign": "±",
+}
+
+SYMBOL_LABELS = {
+    "em_dash": "em dash —", "spaced_en_dash": "spaced en dash ' – ' (parenthetical)", "en_dash_range": "en dash in numeric range (20–40)",
+    "double_hyphen": "double hyphen --", "colon": "colon (not ratio)", "semicolon": "semicolon", "paren_open": "opening parenthesis",
+    "eg": "e.g.", "ie": "i.e.", "etc": "etc.", "vs": "vs. / versus", "wrt": "w.r.t.", "cf": "cf.",
+    "tilde_approx": "~ before a number (approximately)", "approx_sign": "≈", "times_multiplier": "number + × / x (3×, 10x)",
+    "arrow": "arrows → ← ↑ ↓ ⇒", "ampersand": "&", "slash_or": "word/word slash (and/or sense)", "and_or": "and/or",
+    "percent_sign": "% sign", "percent_word": "per cent / percent", "exclamation": "exclamation mark",
+    "question_mark": "question mark", "quoted_term": "quoted short term (scare quotes)", "ellipsis": "ellipsis",
+    "checkmark": "✓", "et_al": "et al. in running text", "pm_sign": "± sign",
 }

@@ -6,7 +6,17 @@
 
 Ask Claude, Gemini or ChatGPT to write a paper and you usually get the register of NeurIPS or ICML: "We propose ...", short punchy sentences, "Crucially," and "Remarkably,", *leverage*, *unlock* and *bridge*, a bulleted list of contributions at the end of the introduction, metaphors and catchy method names. That register does not suit Elsevier, RSC, ACS, Wiley, Nature, Science or Cell Press journals, so researchers end up rewriting the style by hand.
 
-conf2journal gives any LLM the rules, journal conventions and vocabulary it needs to **draft** in journal register from the start, or to **rewrite** conference-style text into it. It also includes a deterministic **linter** that flags the conference habits that remain.
+conf2journal is a **harness** for writing in journal register with any LLM:
+
+1. **A feature catalogue** ([`docs/features.md`](docs/features.md)): 59 features in 14 dimensions and three families.
+   - **Register**: what separates conference from journal style. It covers stance, agency, sentence architecture, vocabulary, phrase templates such as "not X but Y" and "not only… but also", phrasal verbs such as *find out* vs *determine*, symbols and typography, section architecture, heading and title style, and evidence reporting.
+   - **Writing quality**: basic craft in any register. It covers cohesion between paragraphs and between sections, repetition and near-duplicate sentences, concision, and consistency of terms, abbreviations, spelling and units, plus clarity.
+   - **Integrity**: numbers, citations and cross-references must stay unchanged, and nothing may be invented.
+
+   Each feature records the conference habit, the journal convention, a rule, examples, how it varies by journal or field, and how it is checked.
+2. **Prompts generated from the catalogue**, which tell the model to **draft** in journal register or to **rewrite** into it.
+3. **Checks mapped to the catalogue.** 132 deterministic rules (86 lexicon entries with 294 patterns, plus 46 structural, quality and integrity rules), a source-vs-output integrity comparison, and an LLM review rubric for features that need judgement. Results come back as a per-feature scorecard.
+4. **A loop**: generate → check → feed the findings back → revise, with any LLM (`conf2journal run --llm-cmd "claude -p"`). An evaluation set covers several fields.
 
 | Conference register | Journal register |
 | --- | --- |
@@ -78,7 +88,7 @@ pip install "conf2journal[mcp] @ git+https://github.com/pjmbatman/conf2journal"
 }
 ```
 
-Tools: `list_targets`, `get_style_guide(journal, field, mode, voice, spelling)` and `lint_manuscript(text, journal, field, voice)`. Prompts: `rewrite_to_journal` and `draft_manuscript`. Resource: `conf2journal://core-rules`. The server works with MCP Python SDK 1.x and 2.x.
+Tools: `list_targets`, `get_style_guide(journal, field, mode, voice, spelling)`, `check_manuscript(text, source, mode, journal, field)` (the full harness check with scorecard), `get_review_rubric`, `list_features` and `lint_manuscript`. Prompts: `rewrite_to_journal` and `draft_manuscript`. Resource: `conf2journal://core-rules`. The server works with MCP Python SDK 1.x and 2.x.
 
 ### ChatGPT, Gemini and other LLMs (system prompt)
 
@@ -86,12 +96,23 @@ Tools: `list_targets`, `get_style_guide(journal, field, mode, voice, spelling)` 
 - **Ready-made prompts:** [`dist/prompts/rewrite.md`](dist/prompts/rewrite.md) and [`dist/prompts/draft.md`](dist/prompts/draft.md) are generic prompts. To target a journal or field, append a file from `dist/prompts/journals/` or `dist/prompts/fields/`.
 - **Custom GPT, Gemini Gem or Claude Project:** paste [`custom-instructions.md`](dist/prompts/custom-instructions.md) (under 2,000 characters) as instructions and upload [`knowledge.md`](dist/prompts/knowledge.md) as knowledge.
 
-### Command line
+### Command line and harness
 
 ```bash
 pip install git+https://github.com/pjmbatman/conf2journal
 
-conf2journal lint --journal cell --field energy manuscript.md      # check text (Markdown, LaTeX, plain)
+# full check: register + writing quality (+ integrity against the source), with a feature scorecard
+conf2journal check rewritten.md --source original.md --journal cell --field energy
+
+# the loop with any CLI LLM (prompt on stdin, reply on stdout): claude -p, llm -m gpt-4o, gemini, ollama run ...
+conf2journal run intro.md --mode rewrite --journal acs --field chemistry --llm-cmd "claude -p" --review -o intro.journal.md
+conf2journal run notes.md --mode draft --journal nature --field energy --request "Write the Results section" --llm-cmd "claude -p"
+
+# rubric prompt for features that need judgement; the evaluation set
+conf2journal review-prompt rewritten.md --source original.md
+conf2journal eval --llm-cmd "claude -p" --review
+
+conf2journal lint --journal cell --field energy manuscript.md      # register checks only
 conf2journal lint --format json --fail-on warning intro.tex        # for scripts and CI
 conf2journal prompt --mode rewrite --journal acs --field chemistry > prompt.md
 conf2journal prompt --mode draft --journal nature --field materials --voice active --spelling british
@@ -104,9 +125,10 @@ The linter uses only the Python standard library (Python 3.11 or later). Before 
 
 All style knowledge lives in [`src/conf2journal/data/`](src/conf2journal/data/) as Markdown and TOML:
 
-- `core.md`: rules shared by all targets
+- `features.toml`: the feature catalogue, the hub of the harness
+- `core.md`: the purpose of the rules
 - `modes/draft.md` and `modes/rewrite.md`: task procedures
-- `lexicon.toml`: 50+ conference-register patterns, with alternatives and severities
+- `lexicon.toml`: about 90 patterns (conference-register wording, phrasal verbs, phrase templates, symbols, wordiness), each with alternatives and a severity
 - `journals/*.toml` and `fields/*.toml`: profiles
 
 [`scripts/build.py`](scripts/build.py) generates the Claude Skill references, the prompts, the knowledge file and the web builder from this one source. The tests fail if any generated file is out of date, and they check that the browser builder produces the same prompts as the Python implementation. See [`docs/design.md`](docs/design.md).

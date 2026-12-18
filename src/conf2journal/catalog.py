@@ -83,8 +83,8 @@ class Catalog:
 
 
 INTEGRITY_GROUPS = {
-    "numbers": ("number-missing", "number-added"),
-    "citations": ("citation-missing", "citation-added"),
+    "numbers": ("number-missing", "number-added", "number-repeated"),
+    "citations": ("citation-missing", "citation-added", "citation-repeated"),
     "crossrefs": ("crossref-missing", "crossref-added", "latex-key-changed"),
     "placeholders": ("placeholder",),
 }

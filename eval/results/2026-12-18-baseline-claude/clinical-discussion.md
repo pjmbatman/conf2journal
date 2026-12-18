@@ -1,0 +1,21 @@
+<!-- clinical-discussion: journal=generic field=biomedical mode=rewrite -->
+
+## Discussion
+
+In this cohort of 12,418 adults, daily coffee intake was associated with a lower risk of type 2 diabetes. Compared with non-drinkers, participants who drank three or more cups per day had a 27% lower risk of the disease (HR 0.73, 95% CI 0.64–0.83) [AUTHOR: state whether this estimate is adjusted and list the covariates]. Previous studies of coffee intake and type 2 diabetes [CITATION NEEDED] have not, to our knowledge, examined this association in an Asian population [AUTHOR: verify priority claim and state the basis of the literature search].
+
+The association was stronger in women (HR 0.66, 95% CI 0.54–0.80) [AUTHOR: report the corresponding estimate for men and the P value for the sex interaction]. No test for interaction is reported, so this subgroup estimate does not show that the association differs by sex and should be interpreted with caution. As an observational study, it cannot establish a causal relation between coffee intake and the lower risk of the disease [AUTHOR: state the potential residual confounders considered and any sensitivity analyses]. If confirmed, these findings may be relevant to public health strategies for diabetes prevention in the population studied. However, they are not sufficient to support recommending coffee intake to patients at risk.
+
+The strengths of this study include its large sample size and its follow-up of 9.6 years [AUTHOR: specify mean or median follow-up]. [AUTHOR: add the limitations of the study, for example the method of assessing coffee intake, possible misclassification of exposure and outcome, and the generalizability of the findings beyond the study population.] Randomized trials would be needed to determine whether the association reflects a causal effect of coffee intake on the risk of type 2 diabetes.
+
+---
+
+Revision notes
+
+1. False positive for the number "2": the flagged "2" is part of the disease name "type 2 diabetes", which appears three times in the source. I kept it because it is the standard technical term, not an invented number. All other numbers (12,418; three; 27%; HR 0.73, 95% CI 0.64–0.83; HR 0.66, 95% CI 0.54–0.80; 9.6 years) match the source exactly.
+2. Causal verb: I replaced "the results do not establish that coffee intake causes the lower risk" with "it cannot establish a causal relation between coffee intake and the lower risk of the disease". This keeps the necessary statement that the study design cannot show cause, without the causal verb.
+3. Possible invented claim: the sentence naming specific residual confounders (lifestyle, socioeconomic, dietary) is not in the source, so I deleted it. A placeholder now asks the authors to state the confounders they considered. This also removes "coffee consumption", so "coffee intake" is used throughout.
+4. Repetition: the two consecutive sentences opening with "Because" now open differently ("No test for interaction is reported, so …"; "As an observational study, …"). In places I replaced "type 2 diabetes" with "the disease" or "diabetes prevention".
+5. Weakened claims (unchanged from the previous draft): "protects against" became "was associated with"; I removed the priority claim ("we are the first"); I removed the subgroup claim that coffee is "particularly beneficial for women"; I changed the recommendation that doctors should recommend coffee into a statement that the findings do not support such a recommendation; I deleted "These findings are huge" and the repeated closing claim.
+6. Outlook: "we believe our work will inspire randomized trials" became a specific statement that randomized trials would be needed to establish causality.
+7. Placeholders inserted: [AUTHOR: state whether this estimate is adjusted and list the covariates]; [CITATION NEEDED] (previous studies); [AUTHOR: verify priority claim and state the basis of the literature search]; [AUTHOR: report the corresponding estimate for men and the P value for the sex interaction]; [AUTHOR: state the potential residual confounders considered and any sensitivity analyses]; [AUTHOR: specify mean or median follow-up]; [AUTHOR: add the limitations of the study …].

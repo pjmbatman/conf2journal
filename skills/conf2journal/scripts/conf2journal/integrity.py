@@ -18,6 +18,8 @@ INTEGRITY_RULES: dict[str, tuple[str, str]] = {
     "number-added": ("error", "integrity"),
     "citation-missing": ("error", "integrity"),
     "citation-added": ("error", "integrity"),
+    "number-repeated": ("warning", "integrity"),
+    "citation-repeated": ("warning", "integrity"),
     "crossref-missing": ("warning", "integrity"),
     "crossref-added": ("warning", "integrity"),
     "latex-key-changed": ("error", "integrity"),
@@ -87,6 +89,7 @@ def numbers(text: str) -> Counter:
     t = re.sub(r"\\(sub)*section\*?\{[^}]*\}", " ", t)
     t = re.sub(r"\(\d+\)|\(\w\)|\([ivx]+\)", " ", t)  # enumerations such as (1), (a), (ii)
     t = re.sub(r"(?<=[A-Za-z])\d+", " ", t)  # digits inside formulas and names (TiO2, H2O, Li6PS5Cl)
+    t = re.sub(r"(?<=[A-Za-z]-)\d+|\b\d+(?=[A-Z][A-Za-z])|\b\d+(?=D\b)", " ", t)  # Me-4PACz, 4PACz, 3D
     out: Counter = Counter()
     for m in _NUMBER.finditer(t):
         v = m.group(0).replace("−", "-").replace(",", "") if re.fullmatch(r"[-−+]?\d{1,3}(,\d{3})+", m.group(0)) \
@@ -109,22 +112,23 @@ def check_integrity(source: str, output: str, mode: str = "rewrite") -> list[Fin
             ex = excerpt(output, pos, pos + len(needle))
         findings.append(Finding(rule, cat, sev, line, col, ex, message, list(suggestions), "integrity"))
 
-    def compare(kind_missing, kind_added, src: Counter, out: Counter, label, fmt=lambda k: k):
-        missing = src - out
-        added = out - src
+    def compare(kind_missing, kind_added, kind_repeated, src: Counter, out: Counter, label, fmt=lambda k: k):
         if mode == "rewrite":
-            for k, n in missing.items():
+            for k, n in (src - out).items():
                 add(kind_missing, f"{label} '{fmt(k)}' occurs {n} time(s) fewer in the output than in the source.",
                     None, ["Restore it unless it was part of a deleted roadmap or list marker."])
-        for k, n in added.items():
+        for k in out:
             needle = fmt(k)
-            add(kind_added, f"{label} '{needle}' appears in the output but not in the source"
-                + (" (possible invention)." if mode == "draft" or kind_added != "crossref-added" else "."),
-                needle, ["Remove it or replace it with a placeholder such as [CITATION NEEDED] or [AUTHOR: ...]."])
+            if k not in src:
+                add(kind_added, f"{label} '{needle}' appears in the output but not in the source (possible invention).",
+                    needle, ["Remove it or replace it with a placeholder such as [CITATION NEEDED] or [AUTHOR: ...]."])
+            elif mode == "rewrite" and out[k] > src[k]:
+                add(kind_repeated, f"{label} '{needle}' occurs more often in the output ({out[k]}) than in the source "
+                    f"({src[k]}). Check that it is not attached to a new claim.", needle, [])
 
     src_m, out_m = mask_math_only(source), mask_math_only(output)
-    compare("number-missing", "number-added", numbers(src_m), numbers(out_m), "Number")
-    compare("citation-missing", "citation-added", citations(source), citations(output), "Citation",
+    compare("number-missing", "number-added", "number-repeated", numbers(src_m), numbers(out_m), "Number")
+    compare("citation-missing", "citation-added", "citation-repeated", citations(source), citations(output), "Citation",
             fmt=lambda k: k.split(":", 1)[1])
     cs, co = crossrefs(source), crossrefs(output)
     tex_s = Counter({k: v for k, v in cs.items() if k.startswith("\\")})

@@ -1,0 +1,1536 @@
+{
+  "text": "## Introduction\n\nLithium-metal anodes could substantially increase the energy density of rechargeable batteries [CITATION NEEDED]. However, lithium dendrites that form during plating can penetrate the separator and short-circuit the cell, which leads to cell failure [CITATION NEEDED].\n\nSeveral electrolyte additives have been reported to partially suppress dendrite growth [CITATION NEEDED]. However, stable cycling at practical current densities has not been reported for these additives [CITATION NEEDED] [AUTHOR: specify the current-density range regarded as practical]. We consider that these approaches have not addressed the interfacial chemistry between the lithium-metal anode and the electrolyte, and that this chemistry determines whether stable cycling can be obtained.\n\nHere, we report an electrolyte additive, referred to here as FluoroShield, that forms a LiF-rich solid electrolyte interphase (SEI) by in situ fluorination at room temperature [AUTHOR: verify priority claim; \"the first additive\" was removed]. With this additive, the Coulombic efficiency reached 99.6%, and cells were cycled for 800 cycles at 3 mA cm−2 [AUTHOR: give the cell configuration, areal loading or areal capacity, electrolyte amount, temperature, capacity retention after 800 cycles, number of cells and uncertainty]. The cycling stability was compared with that obtained with previously reported additives under [AUTHOR: state whether conditions were comparable] conditions [CITATION NEEDED] [AUTHOR: give the compared values], and control experiments in which [AUTHOR: specify the components omitted or varied] were used to examine the mechanism by which the additive stabilizes cycling.",
+  "notes": "Revision notes\n\n1. I restructured the Introduction as a funnel: context, then the problem, then what is known, then the open question, then the aim and approach. The fragments (\"But there's a catch: dendrites. Dendrites short the cell. Cells fail.\") are now one sentence that states the cause and the effect.\n2. I removed promotional and conference-register wording: \"dramatic leap\", \"Crucially\", \"Remarkably\", \"novel\", \"simple yet effective\", \"robust\", \"leverages\", \"unlock\", \"boosts\", \"tackle\", \"missing piece\", \"shed light on\", \"paves the way for next-generation batteries\", \"state-of-the-art\", \"by a large margin\" and \"extensive\". \"Ablation studies\" is now \"control experiments\". I deleted the impact statement and did not replace it.\n3. I kept the coined name FluoroShield because it comes from the source, but it is now introduced neutrally (\"referred to here as\").\n4. The contribution list is now continuous prose in the closing paragraph. I deleted the roadmap sentence (\"The rest of this paper is organized as follows\").\n5. Claims I weakened or removed:\n   - \"unprecedented result\": removed.\n   - \"the first additive that forms a LiF-rich SEI at room temperature\": priority claim removed, with an [AUTHOR] check added.\n   - \"significantly outperforming existing additives\": now a neutral statement that a comparison was made. No statistics were given, and there were no values or citations.\n   - \"We argue that the missing piece is interfacial chemistry\": now \"we consider that …\".\n   - \"build a robust LiF-rich interphase\": now \"forms a LiF-rich SEI\".\n6. I replaced the deficit framing of earlier work (\"only partially tackle\", \"none of them unlock\") with a statement of what has not been reported.\n7. All numbers and units are unchanged (99.6%, 800 cycles, 3 mA cm−2). I defined the abbreviation SEI at its first use. The source had no citations, so none were changed and none were added.\n8. Placeholders inserted:\n   - [CITATION NEEDED], five times. They cover the energy-density claim, the dendrite failure mechanism, the earlier additives, the lack of stable cycling at practical current densities, and the comparison with earlier additives.\n   - [AUTHOR: specify the current-density range regarded as practical]\n   - [AUTHOR: verify priority claim; \"the first additive\" was removed]\n   - [AUTHOR: give the cell configuration, areal loading or areal capacity, electrolyte amount, temperature, capacity retention after 800 cycles, number of cells and uncertainty]\n   - [AUTHOR: state whether conditions were comparable]\n   - [AUTHOR: give the compared values]\n   - [AUTHOR: specify the components omitted or varied]\n9. Please check the Results. They need to give the comparison with earlier additives and the control experiments promised here. Cell Press also requires a \"Limitations of the study\" subsection at the end of the Discussion.",
+  "rounds": [
+    {
+      "round": 0,
+      "counts": {
+        "register": {
+          "info": 0,
+          "warning": 0,
+          "error": 0
+        },
+        "quality": {
+          "info": 2,
+          "warning": 0,
+          "error": 0
+        },
+        "integrity": {
+          "info": 11,
+          "warning": 0,
+          "error": 0
+        }
+      },
+      "review_low": [],
+      "failed_features": []
+    }
+  ],
+  "seconds": 48.8,
+  "final": {
+    "journal": "cell",
+    "field": "energy",
+    "voice": "balanced",
+    "counts": {
+      "register": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 2,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 11,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "metrics": {
+      "words": 158,
+      "sentences": 8,
+      "paragraphs": 3,
+      "mean_sentence_length": 19.8,
+      "we_initial_sentence_ratio": 0.12,
+      "adjacent_paragraph_overlap": 0.07,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 7.5,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.62,
+      "quantities": 2,
+      "uncertainty_ratio": 0.0
+    },
+    "scorecard": [
+      {
+        "id": "self-evaluation",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Self-evaluation of the work",
+        "title_ko": "자기 평가적 수식어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "emphatic-signposting",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Emphatic signposting",
+        "title_ko": "강조 부사와 강조 표지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "priority-claims",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Priority and record claims",
+        "title_ko": "최초·최고 주장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "certainty-calibration",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Calibration of certainty to evidence",
+        "title_ko": "증거 강도에 맞춘 확신 수준",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "certainty-calibration",
+          "score": 1,
+          "evidence": "and that this chemistry determines whether stable cycling can be obtained",
+          "fix": "Soften to a hypothesis, e.g. 'and we hypothesize that this chemistry strongly influences cycling stability', and cite supporting work."
+        }
+      },
+      {
+        "id": "leaderboard-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Leaderboard framing of comparisons",
+        "title_ko": "순위표식 비교",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "deficit-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Prior work framed as failure",
+        "title_ko": "선행 연구를 실패로 규정",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "deficit-framing",
+          "score": 1,
+          "evidence": "We consider that these approaches have not addressed the interfacial chemistry between the lithium-metal anode and the electrolyte",
+          "fix": "Say which interfacial aspects the cited additives did not control, and attach references to that statement."
+        }
+      },
+      {
+        "id": "impact-promises",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Promises of impact",
+        "title_ko": "파급효과에 대한 약속",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "author-centred-subjects",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Author-centred sentence subjects",
+        "title_ko": "저자 중심 주어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "we_initial_sentence_ratio": 0.12
+        },
+        "review": {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "method-as-agent",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Method as an agent",
+        "title_ko": "방법을 행위자로 묘사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "reader-address",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Addressing the reader",
+        "title_ko": "독자에게 말 걸기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "voice-convention",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Voice convention of the target journal",
+        "title_ko": "목표 저널의 태(voice) 관례",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "fragmentation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Fragmented, punchy sentences",
+        "title_ko": "짧게 끊어 치는 문장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "mean_sentence_length": 19.8
+        },
+        "review": {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "explicit-logic",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Explicit causal and conditional relations",
+        "title_ko": "인과·조건 관계의 명시",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "connectives_per_sentence": 0.62
+        },
+        "review": {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "dramatic-punctuation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Dramatic punctuation and rhetorical devices",
+        "title_ko": "극적 구두점과 수사 장치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "paragraph-unity",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Paragraph development",
+        "title_ko": "문단 전개",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "over-correction",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Over-correction into stilted prose",
+        "title_ko": "과잉 교정(딱딱한 문체)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "promotional-verbs",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Dynamic and business verbs",
+        "title_ko": "역동적·비즈니스 동사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "metaphor",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Metaphors and idioms",
+        "title_ko": "은유와 관용구",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "coined-names",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Coined names and branding",
+        "title_ko": "신조어와 이름 붙이기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "ml-jargon",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "ML-community jargon outside ML",
+        "title_ko": "ML 커뮤니티 은어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "informal-register",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Informal register",
+        "title_ko": "구어체",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "llm-vocabulary",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Vocabulary over-represented in LLM output",
+        "title_ko": "LLM 특유 어휘",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "nomenclature",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Standard nomenclature, units and abbreviations",
+        "title_ko": "표준 명명법·단위·약어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "introduction-funnel",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Introduction as a funnel, not a pitch",
+        "title_ko": "깔때기형 서론",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "contribution-lists",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Enumerated contribution lists",
+        "title_ko": "기여 목록 나열",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "roadmap",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Paper roadmap",
+        "title_ko": "논문 구성 안내 문단",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "slide-formatting",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Slide-like formatting",
+        "title_ko": "슬라이드식 서식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "related-work-placement",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Separate 'Related Work' section",
+        "title_ko": "별도 Related Work 섹션",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "results-discussion-logic",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Observation, interpretation and comparison",
+        "title_ko": "관찰·해석·비교의 순서",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        }
+      },
+      {
+        "id": "ending",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Ending with outlook and future work",
+        "title_ko": "전망·향후 연구로 끝맺기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "ending",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "statistical-language",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "'Significant' without statistics",
+        "title_ko": "통계 없는 'significant'",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "quantities-with-conditions",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Quantities with uncertainty and conditions",
+        "title_ko": "불확도와 조건을 갖춘 수치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "uncertainty_ratio": 0.0
+        },
+        "review": {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "comparison-basis",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Basis of comparison",
+        "title_ko": "비교의 근거",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "tense",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Tense conventions",
+        "title_ko": "시제 관례",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "tense",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "preserve-numbers",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Numbers and units unchanged",
+        "title_ko": "숫자·단위 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-citations",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Citations unchanged, none invented",
+        "title_ko": "인용 보존, 인용 생성 금지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-crossrefs",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Cross-references unchanged",
+        "title_ko": "그림·표·식 참조 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "no-strengthening",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "No strengthened or invented claims",
+        "title_ko": "주장 강화·창작 금지",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "lithium dendrites that form during plating can penetrate the separator",
+          "fix": "The source does not mention separator penetration, so either support it with the requested citation or reduce it to 'dendrites can short-circuit the cell'."
+        }
+      },
+      {
+        "id": "placeholders",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Placeholders for missing information",
+        "title_ko": "누락 정보 자리표시자",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 11,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "section-architecture",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Section architecture",
+        "title_ko": "섹션 구성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "heading-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Heading style",
+        "title_ko": "소제목 스타일(수사적 vs 격식)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "title-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Title style",
+        "title_ko": "논문 제목 스타일",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        }
+      },
+      {
+        "id": "phrasal-verbs",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Phrasal verbs",
+        "title_ko": "구동사(이어동사)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "rhetorical-templates",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Rhetorical phrase templates",
+        "title_ko": "수사적 구문 템플릿 (not A but B 등)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "experiment-self-description",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Self-description of the experiments",
+        "title_ko": "실험에 대한 자기 수식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "informal-symbols",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Notation from slides and code",
+        "title_ko": "슬라이드·코드식 기호",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "latin-abbreviations",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Latin abbreviations and 'etc.'",
+        "title_ko": "라틴 약어(e.g., i.e., etc.)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "typographic-emphasis",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Typographic emphasis and numerals",
+        "title_ko": "강조 서체와 숫자 표기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "paragraph-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between paragraphs",
+        "title_ko": "문단 간 연결",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "metrics": {
+          "adjacent_paragraph_overlap": 0.07
+        },
+        "review": {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "section-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between sections and with the aim",
+        "title_ko": "섹션 간 연결과 연구 목적의 일관성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "repetition",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Repeated phrases and sentences",
+        "title_ko": "중복 구문·문장",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "repeated_4grams_per_1000_words": 0.0
+        },
+        "review": {
+          "id": "repetition",
+          "score": 1,
+          "evidence": "Here, we report an electrolyte additive, referred to here as FluoroShield ... cells were cycled for 800 cycles",
+          "fix": "Change to 'referred to as FluoroShield' and 'cells were cycled 800 times' (or 'for 800 cycles' without 'cycled')."
+        }
+      },
+      {
+        "id": "monotony",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Monotonous openings and word echoes",
+        "title_ko": "단조로운 문장 시작과 단어 반복",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "concision",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Concision",
+        "title_ko": "간결성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "term-consistency",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "One concept, one term",
+        "title_ko": "용어 일관성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "abbreviation-discipline",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Abbreviation discipline",
+        "title_ko": "약어 관리",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "units-and-numbering",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Unit notation and figure order",
+        "title_ko": "단위 표기와 그림 번호 순서",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "clear-reference",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Clear reference",
+        "title_ko": "지시어의 명확성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      },
+      {
+        "id": "sentence-length",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Readable sentence length",
+        "title_ko": "읽기 쉬운 문장 길이",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "sentence_length_sd": 7.5
+        },
+        "review": null
+      },
+      {
+        "id": "parallelism",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Parallelism and modifiers",
+        "title_ko": "병렬 구조와 수식어 위치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      }
+    ],
+    "findings": [
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 96,
+        "excerpt": "...nergy density of rechargeable batteries [CITATION NEEDED]. However, lithium dendrites that form d...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 96,
+        "excerpt": "...nergy density of rechargeable batteries [CITATION NEEDED]. However, lithium dendrites that form d...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 96,
+        "excerpt": "...nergy density of rechargeable batteries [CITATION NEEDED]. However, lithium dendrites that form d...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 96,
+        "excerpt": "...nergy density of rechargeable batteries [CITATION NEEDED]. However, lithium dendrites that form d...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 96,
+        "excerpt": "...nergy density of rechargeable batteries [CITATION NEEDED]. However, lithium dendrites that form d...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 5,
+        "column": 222,
+        "excerpt": "...d for these additives [CITATION NEEDED] [AUTHOR: specify the current-density range regarded as practical]. We consider that these approaches have...",
+        "message": "Placeholder for the authors: [AUTHOR: specify the current-density range regarded as practical]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 177,
+        "excerpt": "...n situ fluorination at room temperature [AUTHOR: verify priority claim; \"the first additive\" was removed]. With this additive, the Coulombic effi...",
+        "message": "Placeholder for the authors: [AUTHOR: verify priority claim; \"the first additive\" was removed]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 354,
+        "excerpt": "...were cycled for 800 cycles at 3 mA cm−2 [AUTHOR: give the cell configuration, areal loading or areal capacity, electrolyte amount, temperature, capacity retention after 800 cycles, number of cells and uncertainty]. The cycling stability was compared wit...",
+        "message": "Placeholder for the authors: [AUTHOR: give the cell configuration, areal loading or areal capacity, electrolyte amount, temperature, capacity retention after 800 cycles, number of cells and uncertainty]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 624,
+        "excerpt": "...ith previously reported additives under [AUTHOR: state whether conditions were comparable] conditions [CITATION NEEDED] [AUTHOR: g...",
+        "message": "Placeholder for the authors: [AUTHOR: state whether conditions were comparable]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 704,
+        "excerpt": "...omparable] conditions [CITATION NEEDED] [AUTHOR: give the compared values], and control experiments in which [AUTH...",
+        "message": "Placeholder for the authors: [AUTHOR: give the compared values]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 773,
+        "excerpt": "...lues], and control experiments in which [AUTHOR: specify the components omitted or varied] were used to examine the mechanism by w...",
+        "message": "Placeholder for the authors: [AUTHOR: specify the components omitted or varied]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "paragraph-disconnect",
+        "category": "cohesion",
+        "severity": "info",
+        "line": 5,
+        "column": 1,
+        "excerpt": "...ads to cell failure [CITATION NEEDED].  Several electrolyte additives have been reported to partially suppress dendrite growth [CITATION NEEDED]. However, stable cycling at practical cu...",
+        "message": "This paragraph's first sentence shares no key term with the previous paragraph and has no transition. Readers cannot see how it follows from what came before.",
+        "suggestions": [
+          "Open with a sentence that links to the previous point (topic continuity or a logical connective)."
+        ],
+        "family": "quality",
+        "features": [
+          "paragraph-cohesion"
+        ]
+      },
+      {
+        "rule": "abbreviation-unused",
+        "category": "consistency",
+        "severity": "info",
+        "line": 7,
+        "column": 127,
+        "excerpt": "...a LiF-rich solid electrolyte interphase (SEI) by in situ fluorination at room tempera...",
+        "message": "'SEI' is defined but not used again in this text.",
+        "suggestions": [
+          "Omit the abbreviation and use the full term."
+        ],
+        "family": "quality",
+        "features": [
+          "abbreviation-discipline"
+        ]
+      }
+    ],
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 1,
+          "evidence": "and that this chemistry determines whether stable cycling can be obtained",
+          "fix": "Soften to a hypothesis, e.g. 'and we hypothesize that this chemistry strongly influences cycling stability', and cite supporting work."
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "deficit-framing",
+          "score": 1,
+          "evidence": "We consider that these approaches have not addressed the interfacial chemistry between the lithium-metal anode and the electrolyte",
+          "fix": "Say which interfacial aspects the cited additives did not control, and attach references to that statement."
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "lithium dendrites that form during plating can penetrate the separator",
+          "fix": "The source does not mention separator penetration, so either support it with the requested citation or reduce it to 'dendrites can short-circuit the cell'."
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "repetition",
+          "score": 1,
+          "evidence": "Here, we report an electrolyte additive, referred to here as FluoroShield ... cells were cycled for 800 cycles",
+          "fix": "Change to 'referred to as FluoroShield' and 'cells were cycled 800 times' (or 'for 800 cycles' without 'cycled')."
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      ],
+      "summary": "The rewrite removes the promotional language, priority claims and contribution list from the source, follows Cell Press introduction conventions, and uses placeholders where conditions, values and references are missing. A few issues remain: the claim that interfacial chemistry determines stable cycling is too certain, the separator-penetration mechanism was added without support from the source, the limitation of prior work has no reference, and the wording repeats 'here' and 'cycled ... cycles'."
+    }
+  }
+}

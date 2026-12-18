@@ -164,3 +164,13 @@ def test_eval_cases_have_conference_features(path):
     res = check(case["text"], None, case["mode"], case.get("journal"), case.get("field"))
     if case["mode"] == "rewrite":
         assert res.blocking(), f"{case['id']} should contain blocking conference features"
+
+
+def test_integrity_false_positives_from_eval():
+    # citations reused in draft mode, digits inside compound names, correct unit spacing
+    src = "notes: Me-4PACz-F vs Me-4PACz; refs: SAM background [18,19]; 1,000 h at 65 C"
+    out = "SAMs are used as hole-transport layers [18,19]. Me-4PACz-F was compared with Me-4PACz [18,19]."
+    assert [f for f in check_integrity(src, out, "draft") if f.severity != "info"] == []
+    from conf2journal.lint import lint_text
+    assert "unit-spacing" not in {f.rule for f in lint_text("Devices were held at 65 °C for 1,000 h.").findings}
+    assert "unit-spacing" in {f.rule for f in lint_text("Devices were held at 65°C.").findings}

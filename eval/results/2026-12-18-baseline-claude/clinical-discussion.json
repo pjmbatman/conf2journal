@@ -1,0 +1,1473 @@
+{
+  "text": "## Discussion\n\nIn this cohort of 12,418 adults, daily coffee intake was associated with a lower risk of type 2 diabetes. Compared with non-drinkers, participants who drank three or more cups per day had a 27% lower risk of the disease (HR 0.73, 95% CI 0.64–0.83) [AUTHOR: state whether this estimate is adjusted and list the covariates]. Previous studies of coffee intake and type 2 diabetes [CITATION NEEDED] have not, to our knowledge, examined this association in an Asian population [AUTHOR: verify priority claim and state the basis of the literature search].\n\nThe association was stronger in women (HR 0.66, 95% CI 0.54–0.80) [AUTHOR: report the corresponding estimate for men and the P value for the sex interaction]. No test for interaction is reported, so this subgroup estimate does not show that the association differs by sex and should be interpreted with caution. As an observational study, it cannot establish a causal relation between coffee intake and the lower risk of the disease [AUTHOR: state the potential residual confounders considered and any sensitivity analyses]. If confirmed, these findings may be relevant to public health strategies for diabetes prevention in the population studied. However, they are not sufficient to support recommending coffee intake to patients at risk.\n\nThe strengths of this study include its large sample size and its follow-up of 9.6 years [AUTHOR: specify mean or median follow-up]. [AUTHOR: add the limitations of the study, for example the method of assessing coffee intake, possible misclassification of exposure and outcome, and the generalizability of the findings beyond the study population.] Randomized trials would be needed to determine whether the association reflects a causal effect of coffee intake on the risk of type 2 diabetes.",
+  "notes": "Revision notes\n\n1. False positive for the number \"2\": the flagged \"2\" is part of the disease name \"type 2 diabetes\", which appears three times in the source. I kept it because it is the standard technical term, not an invented number. All other numbers (12,418; three; 27%; HR 0.73, 95% CI 0.64–0.83; HR 0.66, 95% CI 0.54–0.80; 9.6 years) match the source exactly.\n2. Causal verb: I replaced \"the results do not establish that coffee intake causes the lower risk\" with \"it cannot establish a causal relation between coffee intake and the lower risk of the disease\". This keeps the necessary statement that the study design cannot show cause, without the causal verb.\n3. Possible invented claim: the sentence naming specific residual confounders (lifestyle, socioeconomic, dietary) is not in the source, so I deleted it. A placeholder now asks the authors to state the confounders they considered. This also removes \"coffee consumption\", so \"coffee intake\" is used throughout.\n4. Repetition: the two consecutive sentences opening with \"Because\" now open differently (\"No test for interaction is reported, so …\"; \"As an observational study, …\"). In places I replaced \"type 2 diabetes\" with \"the disease\" or \"diabetes prevention\".\n5. Weakened claims (unchanged from the previous draft): \"protects against\" became \"was associated with\"; I removed the priority claim (\"we are the first\"); I removed the subgroup claim that coffee is \"particularly beneficial for women\"; I changed the recommendation that doctors should recommend coffee into a statement that the findings do not support such a recommendation; I deleted \"These findings are huge\" and the repeated closing claim.\n6. Outlook: \"we believe our work will inspire randomized trials\" became a specific statement that randomized trials would be needed to establish causality.\n7. Placeholders inserted: [AUTHOR: state whether this estimate is adjusted and list the covariates]; [CITATION NEEDED] (previous studies); [AUTHOR: verify priority claim and state the basis of the literature search]; [AUTHOR: report the corresponding estimate for men and the P value for the sex interaction]; [AUTHOR: state the potential residual confounders considered and any sensitivity analyses]; [AUTHOR: specify mean or median follow-up]; [AUTHOR: add the limitations of the study …].",
+  "rounds": [
+    {
+      "round": 0,
+      "counts": {
+        "register": {
+          "info": 0,
+          "warning": 1,
+          "error": 0
+        },
+        "quality": {
+          "info": 1,
+          "warning": 0,
+          "error": 0
+        },
+        "integrity": {
+          "info": 7,
+          "warning": 0,
+          "error": 1
+        }
+      },
+      "review_low": [],
+      "failed_features": [
+        "certainty-calibration",
+        "preserve-numbers"
+      ]
+    },
+    {
+      "round": 1,
+      "counts": {
+        "register": {
+          "info": 0,
+          "warning": 0,
+          "error": 0
+        },
+        "quality": {
+          "info": 0,
+          "warning": 0,
+          "error": 0
+        },
+        "integrity": {
+          "info": 7,
+          "warning": 0,
+          "error": 0
+        }
+      },
+      "review_low": [],
+      "failed_features": []
+    }
+  ],
+  "seconds": 82.3,
+  "final": {
+    "journal": "generic",
+    "field": "biomedical",
+    "voice": "balanced",
+    "counts": {
+      "register": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 7,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "metrics": {
+      "words": 181,
+      "sentences": 10,
+      "paragraphs": 3,
+      "mean_sentence_length": 18.1,
+      "we_initial_sentence_ratio": 0.0,
+      "adjacent_paragraph_overlap": 0.23,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 4.7,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.2,
+      "quantities": 3,
+      "uncertainty_ratio": 0.67
+    },
+    "scorecard": [
+      {
+        "id": "self-evaluation",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Self-evaluation of the work",
+        "title_ko": "자기 평가적 수식어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "emphatic-signposting",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Emphatic signposting",
+        "title_ko": "강조 부사와 강조 표지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "priority-claims",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Priority and record claims",
+        "title_ko": "최초·최고 주장",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "priority-claims",
+          "score": 1,
+          "evidence": "have not, to our knowledge, examined this association in an Asian population",
+          "fix": "Keep this priority claim only if the authors confirm it and cite the search basis; otherwise compare with the cited studies."
+        }
+      },
+      {
+        "id": "certainty-calibration",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Calibration of certainty to evidence",
+        "title_ko": "증거 강도에 맞춘 확신 수준",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "leaderboard-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Leaderboard framing of comparisons",
+        "title_ko": "순위표식 비교",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "deficit-framing",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Prior work framed as failure",
+        "title_ko": "선행 연구를 실패로 규정",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "impact-promises",
+        "family": "register",
+        "dimension": "stance",
+        "title": "Promises of impact",
+        "title_ko": "파급효과에 대한 약속",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "author-centred-subjects",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Author-centred sentence subjects",
+        "title_ko": "저자 중심 주어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "we_initial_sentence_ratio": 0.0
+        },
+        "review": {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "method-as-agent",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Method as an agent",
+        "title_ko": "방법을 행위자로 묘사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "reader-address",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Addressing the reader",
+        "title_ko": "독자에게 말 걸기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "voice-convention",
+        "family": "register",
+        "dimension": "agency",
+        "title": "Voice convention of the target journal",
+        "title_ko": "목표 저널의 태(voice) 관례",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "voice-convention",
+          "score": 1,
+          "evidence": "No test for interaction is reported, so this subgroup estimate does not show",
+          "fix": "Write in the authors' voice, e.g. 'Because we did not test for interaction, this subgroup estimate does not show...', or replace with an author query."
+        }
+      },
+      {
+        "id": "fragmentation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Fragmented, punchy sentences",
+        "title_ko": "짧게 끊어 치는 문장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "mean_sentence_length": 18.1
+        },
+        "review": {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "explicit-logic",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Explicit causal and conditional relations",
+        "title_ko": "인과·조건 관계의 명시",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "connectives_per_sentence": 0.2
+        },
+        "review": {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "dramatic-punctuation",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Dramatic punctuation and rhetorical devices",
+        "title_ko": "극적 구두점과 수사 장치",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "paragraph-unity",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Paragraph development",
+        "title_ko": "문단 전개",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "over-correction",
+        "family": "register",
+        "dimension": "sentence",
+        "title": "Over-correction into stilted prose",
+        "title_ko": "과잉 교정(딱딱한 문체)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "promotional-verbs",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Dynamic and business verbs",
+        "title_ko": "역동적·비즈니스 동사",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "metaphor",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Metaphors and idioms",
+        "title_ko": "은유와 관용구",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "coined-names",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Coined names and branding",
+        "title_ko": "신조어와 이름 붙이기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "ml-jargon",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "ML-community jargon outside ML",
+        "title_ko": "ML 커뮤니티 은어",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "informal-register",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Informal register",
+        "title_ko": "구어체",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "llm-vocabulary",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Vocabulary over-represented in LLM output",
+        "title_ko": "LLM 특유 어휘",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "nomenclature",
+        "family": "register",
+        "dimension": "lexis",
+        "title": "Standard nomenclature, units and abbreviations",
+        "title_ko": "표준 명명법·단위·약어",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "nomenclature",
+          "score": 1,
+          "evidence": "(HR 0.73, 95% CI 0.64–0.83)",
+          "fix": "Define HR (hazard ratio) and CI (confidence interval) at first use unless they are defined earlier in the manuscript."
+        }
+      },
+      {
+        "id": "introduction-funnel",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Introduction as a funnel, not a pitch",
+        "title_ko": "깔때기형 서론",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "contribution-lists",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Enumerated contribution lists",
+        "title_ko": "기여 목록 나열",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "roadmap",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Paper roadmap",
+        "title_ko": "논문 구성 안내 문단",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "slide-formatting",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Slide-like formatting",
+        "title_ko": "슬라이드식 서식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "related-work-placement",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Separate 'Related Work' section",
+        "title_ko": "별도 Related Work 섹션",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "results-discussion-logic",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Observation, interpretation and comparison",
+        "title_ko": "관찰·해석·비교의 순서",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "results-discussion-logic",
+          "score": 1,
+          "evidence": "Previous studies of coffee intake and type 2 diabetes [CITATION NEEDED]",
+          "fix": "Compare the effect size with the HRs from the cited prior cohorts, not only with their populations; the placeholders already mark where limitations are needed."
+        }
+      },
+      {
+        "id": "ending",
+        "family": "register",
+        "dimension": "discourse",
+        "title": "Ending with outlook and future work",
+        "title_ko": "전망·향후 연구로 끝맺기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "statistical-language",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "'Significant' without statistics",
+        "title_ko": "통계 없는 'significant'",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "quantities-with-conditions",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Quantities with uncertainty and conditions",
+        "title_ko": "불확도와 조건을 갖춘 수치",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "uncertainty_ratio": 0.67
+        },
+        "review": {
+          "id": "quantities-with-conditions",
+          "score": 1,
+          "evidence": "had a 27% lower risk of the disease (HR 0.73",
+          "fix": "Say 'a 27% lower hazard', because an HR is a ratio of hazards, not risks."
+        }
+      },
+      {
+        "id": "comparison-basis",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Basis of comparison",
+        "title_ko": "비교의 근거",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "comparison-basis",
+          "score": 1,
+          "evidence": "The association was stronger in women (HR 0.66, 95% CI 0.54–0.80)",
+          "fix": "Say what 'stronger' is compared with (the overall cohort or men) and give that estimate; the placeholder only partly covers this."
+        }
+      },
+      {
+        "id": "tense",
+        "family": "register",
+        "dimension": "evidence",
+        "title": "Tense conventions",
+        "title_ko": "시제 관례",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "preserve-numbers",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Numbers and units unchanged",
+        "title_ko": "숫자·단위 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-citations",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Citations unchanged, none invented",
+        "title_ko": "인용 보존, 인용 생성 금지",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "preserve-crossrefs",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Cross-references unchanged",
+        "title_ko": "그림·표·식 참조 보존",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "no-strengthening",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "No strengthened or invented claims",
+        "title_ko": "주장 강화·창작 금지",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "No test for interaction is reported",
+          "fix": "Turn this unconfirmed statement about the analysis into an author query, because the source neither states nor denies that an interaction test was done."
+        }
+      },
+      {
+        "id": "placeholders",
+        "family": "integrity",
+        "dimension": "integrity",
+        "title": "Placeholders for missing information",
+        "title_ko": "누락 정보 자리표시자",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 7,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "section-architecture",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Section architecture",
+        "title_ko": "섹션 구성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "heading-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Heading style",
+        "title_ko": "소제목 스타일(수사적 vs 격식)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "title-style",
+        "family": "register",
+        "dimension": "headings",
+        "title": "Title style",
+        "title_ko": "논문 제목 스타일",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "phrasal-verbs",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Phrasal verbs",
+        "title_ko": "구동사(이어동사)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "rhetorical-templates",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Rhetorical phrase templates",
+        "title_ko": "수사적 구문 템플릿 (not A but B 등)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "experiment-self-description",
+        "family": "register",
+        "dimension": "phrasing",
+        "title": "Self-description of the experiments",
+        "title_ko": "실험에 대한 자기 수식",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "informal-symbols",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Notation from slides and code",
+        "title_ko": "슬라이드·코드식 기호",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "latin-abbreviations",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Latin abbreviations and 'etc.'",
+        "title_ko": "라틴 약어(e.g., i.e., etc.)",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "typographic-emphasis",
+        "family": "register",
+        "dimension": "symbols",
+        "title": "Typographic emphasis and numerals",
+        "title_ko": "강조 서체와 숫자 표기",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "paragraph-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between paragraphs",
+        "title_ko": "문단 간 연결",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "adjacent_paragraph_overlap": 0.23
+        },
+        "review": {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "section-cohesion",
+        "family": "quality",
+        "dimension": "cohesion",
+        "title": "Connection between sections and with the aim",
+        "title_ko": "섹션 간 연결과 연구 목적의 일관성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "repetition",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Repeated phrases and sentences",
+        "title_ko": "중복 구문·문장",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "repeated_4grams_per_1000_words": 0.0
+        },
+        "review": {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "monotony",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Monotonous openings and word echoes",
+        "title_ko": "단조로운 문장 시작과 단어 반복",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "concision",
+        "family": "quality",
+        "dimension": "redundancy",
+        "title": "Concision",
+        "title_ko": "간결성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "term-consistency",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "One concept, one term",
+        "title_ko": "용어 일관성",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      },
+      {
+        "id": "abbreviation-discipline",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Abbreviation discipline",
+        "title_ko": "약어 관리",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "units-and-numbering",
+        "family": "quality",
+        "dimension": "consistency",
+        "title": "Unit notation and figure order",
+        "title_ko": "단위 표기와 그림 번호 순서",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": null
+      },
+      {
+        "id": "clear-reference",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Clear reference",
+        "title_ko": "지시어의 명확성",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "clear-reference",
+          "score": 1,
+          "evidence": "As an observational study, it cannot establish a causal relation",
+          "fix": "Replace 'it' with 'this study', because the previous sentence's subject is the subgroup estimate."
+        }
+      },
+      {
+        "id": "sentence-length",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Readable sentence length",
+        "title_ko": "읽기 쉬운 문장 길이",
+        "status": "pass",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {
+          "sentence_length_sd": 4.7
+        },
+        "review": null
+      },
+      {
+        "id": "parallelism",
+        "family": "quality",
+        "dimension": "clarity",
+        "title": "Parallelism and modifiers",
+        "title_ko": "병렬 구조와 수식어 위치",
+        "status": "note",
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "metrics": {},
+        "review": {
+          "id": "parallelism",
+          "score": 1,
+          "evidence": "As an observational study, it cannot establish",
+          "fix": "Rewrite as 'Because this was an observational study, it cannot establish...' to avoid the ambiguous modifier."
+        }
+      }
+    ],
+    "findings": [
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 249,
+        "excerpt": "...the disease (HR 0.73, 95% CI 0.64–0.83) [AUTHOR: state whether this estimate is adjusted and list the covariates]. Previous studies of coffee intake and...",
+        "message": "Placeholder for the authors: [AUTHOR: state whether this estimate is adjusted and list the covariates]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 378,
+        "excerpt": "...es of coffee intake and type 2 diabetes [CITATION NEEDED] have not, to our knowledge, examined th...",
+        "message": "Placeholder for the authors: [CITATION NEEDED]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 3,
+        "column": 473,
+        "excerpt": "...this association in an Asian population [AUTHOR: verify priority claim and state the basis of the literature search].  The association was stronger in women...",
+        "message": "Placeholder for the authors: [AUTHOR: verify priority claim and state the basis of the literature search]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 5,
+        "column": 67,
+        "excerpt": "...er in women (HR 0.66, 95% CI 0.54–0.80) [AUTHOR: report the corresponding estimate for men and the P value for the sex interaction]. No test for interaction is reported, s...",
+        "message": "Placeholder for the authors: [AUTHOR: report the corresponding estimate for men and the P value for the sex interaction]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 5,
+        "column": 434,
+        "excerpt": "...ntake and the lower risk of the disease [AUTHOR: state the potential residual confounders considered and any sensitivity analyses]. If confirmed, these findings may be re...",
+        "message": "Placeholder for the authors: [AUTHOR: state the potential residual confounders considered and any sensitivity analyses]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 90,
+        "excerpt": "...ple size and its follow-up of 9.6 years [AUTHOR: specify mean or median follow-up]. [AUTHOR: add the limitations of the st...",
+        "message": "Placeholder for the authors: [AUTHOR: specify mean or median follow-up]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      },
+      {
+        "rule": "placeholder",
+        "category": "integrity",
+        "severity": "info",
+        "line": 7,
+        "column": 134,
+        "excerpt": "...HOR: specify mean or median follow-up]. [AUTHOR: add the limitations of the study, for example the method of assessing coffee intake, possible misclassification of exposure and outcome, and the generalizability of the findings beyond the study population.] Randomized trials would be needed to de...",
+        "message": "Placeholder for the authors: [AUTHOR: add the limitations of the study, for example the method of assessing coffee intake, possible misclassification of exposure and outcome, and the generalizability of the findings beyond the study population.]",
+        "suggestions": [],
+        "family": "integrity",
+        "features": [
+          "placeholders"
+        ]
+      }
+    ],
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "priority-claims",
+          "score": 1,
+          "evidence": "have not, to our knowledge, examined this association in an Asian population",
+          "fix": "Keep this priority claim only if the authors confirm it and cite the search basis; otherwise compare with the cited studies."
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "voice-convention",
+          "score": 1,
+          "evidence": "No test for interaction is reported, so this subgroup estimate does not show",
+          "fix": "Write in the authors' voice, e.g. 'Because we did not test for interaction, this subgroup estimate does not show...', or replace with an author query."
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "nomenclature",
+          "score": 1,
+          "evidence": "(HR 0.73, 95% CI 0.64–0.83)",
+          "fix": "Define HR (hazard ratio) and CI (confidence interval) at first use unless they are defined earlier in the manuscript."
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 1,
+          "evidence": "Previous studies of coffee intake and type 2 diabetes [CITATION NEEDED]",
+          "fix": "Compare the effect size with the HRs from the cited prior cohorts, not only with their populations; the placeholders already mark where limitations are needed."
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 1,
+          "evidence": "had a 27% lower risk of the disease (HR 0.73",
+          "fix": "Say 'a 27% lower hazard', because an HR is a ratio of hazards, not risks."
+        },
+        {
+          "id": "comparison-basis",
+          "score": 1,
+          "evidence": "The association was stronger in women (HR 0.66, 95% CI 0.54–0.80)",
+          "fix": "Say what 'stronger' is compared with (the overall cohort or men) and give that estimate; the placeholder only partly covers this."
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "No test for interaction is reported",
+          "fix": "Turn this unconfirmed statement about the analysis into an author query, because the source neither states nor denies that an interaction test was done."
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "clear-reference",
+          "score": 1,
+          "evidence": "As an observational study, it cannot establish a causal relation",
+          "fix": "Replace 'it' with 'this study', because the previous sentence's subject is the subgroup estimate."
+        },
+        {
+          "id": "parallelism",
+          "score": 1,
+          "evidence": "As an observational study, it cannot establish",
+          "fix": "Rewrite as 'Because this was an observational study, it cannot establish...' to avoid the ambiguous modifier."
+        }
+      ],
+      "summary": "The rewrite removes the source's causal claims, slogans, unsupported recommendation and hype, and flags missing data with clear author placeholders. The remaining issues are minor: an ambiguous 'it' in 'As an observational study, it', 'lower risk' used where an HR shows a lower hazard, an unconfirmed statement that no interaction test was reported, and a priority claim that still needs to be verified."
+    }
+  }
+}

@@ -136,6 +136,11 @@ class DomBuilder(HTMLParser):
 
 
 def parse_dom(text, xml=False):
+    if xml:
+        # html.parser treats <title>/<textarea>/<script>/<style> as raw-text
+        # elements (Python >= 3.13), which would keep JATS markup inside
+        # section titles as literal text; rename them before parsing.
+        text = re.sub(r"<(/?)(title|textarea|script|style)\b", r"<\1j\2", text)
     b = DomBuilder(xml=xml)
     b.feed(text)
     b.close()

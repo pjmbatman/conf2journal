@@ -1,0 +1,3630 @@
+[
+  {
+    "id": "chemistry-abstract",
+    "mode": "rewrite",
+    "journal": "acs",
+    "field": "chemistry",
+    "before": {
+      "register": {
+        "info": 1,
+        "warning": 15,
+        "error": 1
+      },
+      "quality": {
+        "info": 2,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 2,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 6,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 1,
+            "error": 0
+          },
+          "quality": {
+            "info": 2,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 5,
+            "warning": 0,
+            "error": 1
+          }
+        },
+        "review_low": [],
+        "failed_features": [
+          "preserve-numbers",
+          "informal-symbols"
+        ]
+      },
+      {
+        "round": 1,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 0,
+            "error": 0
+          },
+          "quality": {
+            "info": 2,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 6,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": []
+      }
+    ],
+    "seconds": 82.1,
+    "failed_features_before": [
+      "self-evaluation",
+      "emphatic-signposting",
+      "priority-claims",
+      "impact-promises",
+      "promotional-verbs",
+      "metaphor",
+      "phrasal-verbs",
+      "rhetorical-templates",
+      "informal-symbols"
+    ],
+    "failed_features_after": [],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 107,
+      "sentences": 7,
+      "paragraphs": 1,
+      "mean_sentence_length": 15.3,
+      "we_initial_sentence_ratio": 0.14,
+      "adjacent_paragraph_overlap": null,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 4.7,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.14,
+      "quantities": 4,
+      "uncertainty_ratio": 0.25
+    },
+    "metrics_after": {
+      "words": 121,
+      "sentences": 7,
+      "paragraphs": 1,
+      "mean_sentence_length": 17.3,
+      "we_initial_sentence_ratio": 0.14,
+      "adjacent_paragraph_overlap": null,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 5.9,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.14,
+      "quantities": 4,
+      "uncertainty_ratio": 0.25
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "comparison-basis",
+          "score": 1,
+          "evidence": "This value is higher than those reported for alloy catalysts [12]",
+          "fix": "Narrow the comparison to the specific catalysts in ref 12, e.g., \"higher than the X% reported for [catalyst] under [conditions] [12]\"."
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "no-strengthening",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      ],
+      "summary": "The revised abstract removes the hype, priority claims, informal language and symbols from the source and uses calibrated, active-voice wording, with placeholders where data or citations are missing. The only remaining issue is minor: the comparison with ref 12 still covers alloy catalysts in general, and it should give the specific value and conditions from that reference."
+    }
+  },
+  {
+    "id": "clinical-discussion",
+    "mode": "rewrite",
+    "journal": "generic",
+    "field": "biomedical",
+    "before": {
+      "register": {
+        "info": 0,
+        "warning": 5,
+        "error": 1
+      },
+      "quality": {
+        "info": 4,
+        "warning": 1,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 7,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 1,
+            "error": 0
+          },
+          "quality": {
+            "info": 1,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 7,
+            "warning": 0,
+            "error": 1
+          }
+        },
+        "review_low": [],
+        "failed_features": [
+          "certainty-calibration",
+          "preserve-numbers"
+        ]
+      },
+      {
+        "round": 1,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 0,
+            "error": 0
+          },
+          "quality": {
+            "info": 0,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 7,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": []
+      }
+    ],
+    "seconds": 82.3,
+    "failed_features_before": [
+      "priority-claims",
+      "certainty-calibration",
+      "impact-promises",
+      "informal-register",
+      "ending",
+      "repetition"
+    ],
+    "failed_features_after": [],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 119,
+      "sentences": 9,
+      "paragraphs": 3,
+      "mean_sentence_length": 13.2,
+      "we_initial_sentence_ratio": 0.0,
+      "adjacent_paragraph_overlap": 0.0,
+      "repeated_4grams_per_1000_words": 25.21,
+      "sentence_length_sd": 3.9,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.11,
+      "quantities": 3,
+      "uncertainty_ratio": 0.67
+    },
+    "metrics_after": {
+      "words": 181,
+      "sentences": 10,
+      "paragraphs": 3,
+      "mean_sentence_length": 18.1,
+      "we_initial_sentence_ratio": 0.0,
+      "adjacent_paragraph_overlap": 0.23,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 4.7,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.2,
+      "quantities": 3,
+      "uncertainty_ratio": 0.67
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "priority-claims",
+          "score": 1,
+          "evidence": "have not, to our knowledge, examined this association in an Asian population",
+          "fix": "Keep this priority claim only if the authors confirm it and cite the search basis; otherwise compare with the cited studies."
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "voice-convention",
+          "score": 1,
+          "evidence": "No test for interaction is reported, so this subgroup estimate does not show",
+          "fix": "Write in the authors' voice, e.g. 'Because we did not test for interaction, this subgroup estimate does not show...', or replace with an author query."
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "nomenclature",
+          "score": 1,
+          "evidence": "(HR 0.73, 95% CI 0.64–0.83)",
+          "fix": "Define HR (hazard ratio) and CI (confidence interval) at first use unless they are defined earlier in the manuscript."
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 1,
+          "evidence": "Previous studies of coffee intake and type 2 diabetes [CITATION NEEDED]",
+          "fix": "Compare the effect size with the HRs from the cited prior cohorts, not only with their populations; the placeholders already mark where limitations are needed."
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 1,
+          "evidence": "had a 27% lower risk of the disease (HR 0.73",
+          "fix": "Say 'a 27% lower hazard', because an HR is a ratio of hazards, not risks."
+        },
+        {
+          "id": "comparison-basis",
+          "score": 1,
+          "evidence": "The association was stronger in women (HR 0.66, 95% CI 0.54–0.80)",
+          "fix": "Say what 'stronger' is compared with (the overall cohort or men) and give that estimate; the placeholder only partly covers this."
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "No test for interaction is reported",
+          "fix": "Turn this unconfirmed statement about the analysis into an author query, because the source neither states nor denies that an interaction test was done."
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "clear-reference",
+          "score": 1,
+          "evidence": "As an observational study, it cannot establish a causal relation",
+          "fix": "Replace 'it' with 'this study', because the previous sentence's subject is the subgroup estimate."
+        },
+        {
+          "id": "parallelism",
+          "score": 1,
+          "evidence": "As an observational study, it cannot establish",
+          "fix": "Rewrite as 'Because this was an observational study, it cannot establish...' to avoid the ambiguous modifier."
+        }
+      ],
+      "summary": "The rewrite removes the source's causal claims, slogans, unsupported recommendation and hype, and flags missing data with clear author placeholders. The remaining issues are minor: an ambiguous 'it' in 'As an observational study, it', 'lower risk' used where an HR shows a lower hazard, an unconfirmed statement that no interaction test was reported, and a priority claim that still needs to be verified."
+    }
+  },
+  {
+    "id": "cs-ai-intro",
+    "mode": "rewrite",
+    "journal": "ieee",
+    "field": "cs-ai",
+    "before": {
+      "register": {
+        "info": 7,
+        "warning": 9,
+        "error": 0
+      },
+      "quality": {
+        "info": 1,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 2,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 1,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 6,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 2,
+            "warning": 1,
+            "error": 0
+          },
+          "quality": {
+            "info": 1,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 6,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": [
+          "contribution-lists"
+        ]
+      },
+      {
+        "round": 1,
+        "counts": {
+          "register": {
+            "info": 2,
+            "warning": 0,
+            "error": 0
+          },
+          "quality": {
+            "info": 1,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 6,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": []
+      }
+    ],
+    "seconds": 77.8,
+    "failed_features_before": [
+      "self-evaluation",
+      "emphatic-signposting",
+      "leaderboard-framing",
+      "contribution-lists",
+      "informal-symbols"
+    ],
+    "failed_features_after": [],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 135,
+      "sentences": 12,
+      "paragraphs": 4,
+      "mean_sentence_length": 11.2,
+      "we_initial_sentence_ratio": 0.0,
+      "adjacent_paragraph_overlap": 0.0,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 4.6,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.0,
+      "quantities": 4,
+      "uncertainty_ratio": 0.0
+    },
+    "metrics_after": {
+      "words": 192,
+      "sentences": 11,
+      "paragraphs": 3,
+      "mean_sentence_length": 17.5,
+      "we_initial_sentence_ratio": 0.18,
+      "adjacent_paragraph_overlap": 0.1,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 6.7,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.36,
+      "quantities": 3,
+      "uncertainty_ratio": 0.0
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "no-strengthening",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        }
+      ],
+      "summary": "The revision removes the hype, the leaderboard framing and the bulleted contribution list from the source and turns them into a referenced introduction in prose, using active voice and hedged claims. It also flags each missing statistic, baseline, compute measure, citation and URL with an author placeholder rather than inventing them or making the claims stronger."
+    }
+  },
+  {
+    "id": "energy-draft",
+    "mode": "draft",
+    "journal": "nature",
+    "field": "energy",
+    "before": {
+      "register": {
+        "info": 12,
+        "warning": 3,
+        "error": 0
+      },
+      "quality": {
+        "info": 7,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 0,
+        "warning": 1,
+        "error": 0
+      },
+      "quality": {
+        "info": 2,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 13,
+        "warning": 0,
+        "error": 3
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 0,
+            "error": 0
+          },
+          "quality": {
+            "info": 2,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 8,
+            "warning": 0,
+            "error": 1
+          }
+        },
+        "review_low": [],
+        "failed_features": []
+      },
+      {
+        "round": 1,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 1,
+            "error": 0
+          },
+          "quality": {
+            "info": 2,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 13,
+            "warning": 0,
+            "error": 3
+          }
+        },
+        "review_low": [],
+        "failed_features": [
+          "preserve-citations",
+          "typographic-emphasis"
+        ]
+      },
+      {
+        "round": 2,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 1,
+            "error": 0
+          },
+          "quality": {
+            "info": 2,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 13,
+            "warning": 0,
+            "error": 3
+          }
+        },
+        "review_low": [],
+        "failed_features": [
+          "preserve-citations",
+          "typographic-emphasis"
+        ]
+      }
+    ],
+    "seconds": 154.0,
+    "failed_features_before": [
+      "informal-symbols"
+    ],
+    "failed_features_after": [
+      "preserve-citations",
+      "typographic-emphasis"
+    ],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 81,
+      "sentences": 10,
+      "paragraphs": 1,
+      "mean_sentence_length": 8.1,
+      "we_initial_sentence_ratio": 0.0,
+      "adjacent_paragraph_overlap": null,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 1.5,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.0,
+      "quantities": 20,
+      "uncertainty_ratio": 0.1
+    },
+    "metrics_after": {
+      "words": 273,
+      "sentences": 13,
+      "paragraphs": 3,
+      "mean_sentence_length": 21.0,
+      "we_initial_sentence_ratio": 0.23,
+      "adjacent_paragraph_overlap": 0.37,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 6.5,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.23,
+      "quantities": 31,
+      "uncertainty_ratio": 0.06
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "no-strengthening",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      ],
+      "summary": "The excerpt uses the active voice and a plain, measured register, and it qualifies the recombination interpretation with 'suggest' and the XPS result with 'consistent with', which is weaker than the source's 'confirms'. Placeholders flag every missing statistic, measurement condition and comparison with prior work, and nothing in the text adds results or mechanisms that are absent from the source."
+    }
+  },
+  {
+    "id": "energy-intro",
+    "mode": "rewrite",
+    "journal": "cell",
+    "field": "energy",
+    "before": {
+      "register": {
+        "info": 9,
+        "warning": 16,
+        "error": 6
+      },
+      "quality": {
+        "info": 2,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 2,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 11,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 0,
+            "error": 0
+          },
+          "quality": {
+            "info": 2,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 11,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": []
+      }
+    ],
+    "seconds": 48.8,
+    "failed_features_before": [
+      "self-evaluation",
+      "emphatic-signposting",
+      "priority-claims",
+      "impact-promises",
+      "dramatic-punctuation",
+      "promotional-verbs",
+      "metaphor",
+      "ml-jargon",
+      "informal-register",
+      "contribution-lists",
+      "roadmap",
+      "statistical-language"
+    ],
+    "failed_features_after": [],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 145,
+      "sentences": 14,
+      "paragraphs": 5,
+      "mean_sentence_length": 10.4,
+      "we_initial_sentence_ratio": 0.07,
+      "adjacent_paragraph_overlap": 0.0,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 5.9,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.0,
+      "quantities": 2,
+      "uncertainty_ratio": 0.0
+    },
+    "metrics_after": {
+      "words": 158,
+      "sentences": 8,
+      "paragraphs": 3,
+      "mean_sentence_length": 19.8,
+      "we_initial_sentence_ratio": 0.12,
+      "adjacent_paragraph_overlap": 0.07,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 7.5,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.62,
+      "quantities": 2,
+      "uncertainty_ratio": 0.0
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 1,
+          "evidence": "and that this chemistry determines whether stable cycling can be obtained",
+          "fix": "Soften to a hypothesis, e.g. 'and we hypothesize that this chemistry strongly influences cycling stability', and cite supporting work."
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "deficit-framing",
+          "score": 1,
+          "evidence": "We consider that these approaches have not addressed the interfacial chemistry between the lithium-metal anode and the electrolyte",
+          "fix": "Say which interfacial aspects the cited additives did not control, and attach references to that statement."
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "lithium dendrites that form during plating can penetrate the separator",
+          "fix": "The source does not mention separator penetration, so either support it with the requested citation or reduce it to 'dendrites can short-circuit the cell'."
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "repetition",
+          "score": 1,
+          "evidence": "Here, we report an electrolyte additive, referred to here as FluoroShield ... cells were cycled for 800 cycles",
+          "fix": "Change to 'referred to as FluoroShield' and 'cells were cycled 800 times' (or 'for 800 cycles' without 'cycled')."
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "",
+          "fix": ""
+        }
+      ],
+      "summary": "The rewrite removes the promotional language, priority claims and contribution list from the source, follows Cell Press introduction conventions, and uses placeholders where conditions, values and references are missing. A few issues remain: the claim that interfacial chemistry determines stable cycling is too certain, the separator-penetration mechanism was added without support from the source, the limitation of prior work has no reference, and the wording repeats 'here' and 'cycled ... cycles'."
+    }
+  },
+  {
+    "id": "environmental-intro",
+    "mode": "rewrite",
+    "journal": "elsevier",
+    "field": "environmental",
+    "before": {
+      "register": {
+        "info": 9,
+        "warning": 9,
+        "error": 4
+      },
+      "quality": {
+        "info": 3,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 1,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 2,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 7,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 1,
+            "warning": 0,
+            "error": 0
+          },
+          "quality": {
+            "info": 2,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 7,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": []
+      }
+    ],
+    "seconds": 46.7,
+    "failed_features_before": [
+      "self-evaluation",
+      "impact-promises",
+      "reader-address",
+      "coined-names",
+      "informal-register",
+      "llm-vocabulary",
+      "contribution-lists",
+      "rhetorical-templates"
+    ],
+    "failed_features_after": [],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 132,
+      "sentences": 15,
+      "paragraphs": 4,
+      "mean_sentence_length": 8.8,
+      "we_initial_sentence_ratio": 0.2,
+      "adjacent_paragraph_overlap": 0.0,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 5.6,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.0,
+      "quantities": 3,
+      "uncertainty_ratio": 0.0
+    },
+    "metrics_after": {
+      "words": 183,
+      "sentences": 9,
+      "paragraphs": 4,
+      "mean_sentence_length": 20.3,
+      "we_initial_sentence_ratio": 0.11,
+      "adjacent_paragraph_overlap": 0.09,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 6.9,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.22,
+      "quantities": 3,
+      "uncertainty_ratio": 0.0
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 1,
+          "evidence": "Removal of the smallest particles remains unresolved. ... the performance of current sensors decreases",
+          "fix": "Make the topic sentence cover both detection and removal, or move the sensor limitation to the paragraph on detection methods."
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "methods have been developed to detect and remove these particles; applied to real water samples rather than prepared samples",
+          "fix": "Limit the claim to detection methods as in the source, and remove the comparison with prepared samples unless refs [4–6] report it."
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "repetition",
+          "score": 1,
+          "evidence": "remove microplastic particles from river water. The membrane removed 98.7% of particles 1–10 μm in size from real river water",
+          "fix": "Merge the aim and the result into one sentence, or drop the second 'from real river water'."
+        },
+        {
+          "id": "term-consistency",
+          "score": 1,
+          "evidence": "referred to here as CSM-1 (ChargeNet)",
+          "fix": "Choose one name for the membrane and use it throughout; the author query already flags this."
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        }
+      ],
+      "summary": "The revision removes the source's hype, contribution list, reader address and priority claims, and it frames the study with a referenced context, a gap and an aim. Placeholders correctly flag the missing details. A few small problems remain: the text adds 'remove' and 'prepared samples', which are not in the source, the removal paragraph also covers sensor detection, 'river water' is repeated, and the membrane has two names."
+    }
+  },
+  {
+    "id": "lifesci-results",
+    "mode": "rewrite",
+    "journal": "cell",
+    "field": "life-sciences",
+    "before": {
+      "register": {
+        "info": 10,
+        "warning": 9,
+        "error": 0
+      },
+      "quality": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 1,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 5,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 3,
+            "error": 0
+          },
+          "quality": {
+            "info": 0,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 0,
+            "warning": 1,
+            "error": 5
+          }
+        },
+        "review_low": [
+          "reader-address",
+          "informal-register",
+          "results-discussion-logic",
+          "quantities-with-conditions",
+          "heading-style",
+          "section-cohesion"
+        ],
+        "failed_features": [
+          "reader-address",
+          "informal-register",
+          "results-discussion-logic",
+          "quantities-with-conditions",
+          "preserve-numbers",
+          "preserve-crossrefs",
+          "heading-style",
+          "section-cohesion"
+        ]
+      },
+      {
+        "round": 1,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 0,
+            "error": 0
+          },
+          "quality": {
+            "info": 1,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 5,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": []
+      }
+    ],
+    "seconds": 90.0,
+    "failed_features_before": [
+      "emphatic-signposting",
+      "certainty-calibration",
+      "impact-promises",
+      "dramatic-punctuation",
+      "statistical-language",
+      "heading-style",
+      "phrasal-verbs"
+    ],
+    "failed_features_after": [],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 102,
+      "sentences": 8,
+      "paragraphs": 3,
+      "mean_sentence_length": 12.8,
+      "we_initial_sentence_ratio": 0.12,
+      "adjacent_paragraph_overlap": 0.11,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 4.7,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.25,
+      "quantities": 5,
+      "uncertainty_ratio": 0.2
+    },
+    "metrics_after": {
+      "words": 191,
+      "sentences": 11,
+      "paragraphs": 3,
+      "mean_sentence_length": 17.4,
+      "we_initial_sentence_ratio": 0.09,
+      "adjacent_paragraph_overlap": 0.33,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 5.0,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.45,
+      "quantities": 5,
+      "uncertainty_ratio": 0.2
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "Because two independent shRNAs reduced survival ... the loss of survival is unlikely to be an off-target effect",
+          "fix": "Add an [AUTHOR: confirm] flag for this off-target inference, and for the claim that each shRNA reduced survival separately, because the source states neither."
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        }
+      ],
+      "summary": "The revision removes the hype, priority claims and overstated causality from the source, reports observations in the past tense with hedged interpretations, flags missing statistics and citations with placeholders, and states the untested link between autophagy and survival as a limitation. The one remaining issue is the inference that the effect is unlikely to be off-target, which goes beyond the source and needs author confirmation."
+    }
+  },
+  {
+    "id": "materials-results",
+    "mode": "rewrite",
+    "journal": "wiley",
+    "field": "materials",
+    "before": {
+      "register": {
+        "info": 3,
+        "warning": 11,
+        "error": 0
+      },
+      "quality": {
+        "info": 3,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 1,
+        "warning": 1,
+        "error": 0
+      },
+      "quality": {
+        "info": 3,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 6,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 1,
+            "error": 0
+          },
+          "quality": {
+            "info": 1,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 5,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": [
+          "typographic-emphasis"
+        ]
+      },
+      {
+        "round": 1,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 1,
+            "error": 0
+          },
+          "quality": {
+            "info": 3,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 6,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": [
+          "typographic-emphasis"
+        ]
+      },
+      {
+        "round": 2,
+        "counts": {
+          "register": {
+            "info": 1,
+            "warning": 1,
+            "error": 0
+          },
+          "quality": {
+            "info": 3,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 6,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": [
+          "typographic-emphasis"
+        ]
+      }
+    ],
+    "seconds": 124.7,
+    "failed_features_before": [
+      "self-evaluation",
+      "emphatic-signposting",
+      "author-centred-subjects",
+      "voice-convention",
+      "promotional-verbs",
+      "informal-register",
+      "slide-formatting",
+      "statistical-language",
+      "section-architecture",
+      "informal-symbols",
+      "typographic-emphasis"
+    ],
+    "failed_features_after": [
+      "typographic-emphasis"
+    ],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 113,
+      "sentences": 13,
+      "paragraphs": 3,
+      "mean_sentence_length": 8.7,
+      "we_initial_sentence_ratio": 0.31,
+      "adjacent_paragraph_overlap": 0.29,
+      "repeated_4grams_per_1000_words": 8.85,
+      "sentence_length_sd": 3.8,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.08,
+      "quantities": 5,
+      "uncertainty_ratio": 0.6
+    },
+    "metrics_after": {
+      "words": 120,
+      "sentences": 9,
+      "paragraphs": 3,
+      "mean_sentence_length": 13.3,
+      "we_initial_sentence_ratio": 0.0,
+      "adjacent_paragraph_overlap": null,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 2.8,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.0,
+      "quantities": 4,
+      "uncertainty_ratio": 0.75
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "informal-register",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "nomenclature",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "no-strengthening",
+          "score": 1,
+          "evidence": "Annealing increased the electrical conductivity of the films by a factor of 3.1",
+          "fix": "The source says only 'conductivity', so write 'conductivity' or add an [AUTHOR: confirm electrical conductivity] query."
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "informal-symbols",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": ""
+        }
+      ],
+      "summary": "The revision follows Wiley conventions: it uses impersonal passive voice, descriptive headings, calibrated attribution ('tentatively attributed', 'consistent with') and author placeholders for missing values. It also drops the hype, the priority claim and the takeaway list from the source. The only issue is a small addition: 'electrical' is not in the source and should be confirmed by the authors."
+    }
+  },
+  {
+    "id": "physics-intro",
+    "mode": "rewrite",
+    "journal": "nature",
+    "field": "physics",
+    "before": {
+      "register": {
+        "info": 5,
+        "warning": 6,
+        "error": 0
+      },
+      "quality": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "after": {
+      "register": {
+        "info": 0,
+        "warning": 0,
+        "error": 0
+      },
+      "quality": {
+        "info": 1,
+        "warning": 0,
+        "error": 0
+      },
+      "integrity": {
+        "info": 7,
+        "warning": 0,
+        "error": 0
+      }
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "counts": {
+          "register": {
+            "info": 0,
+            "warning": 0,
+            "error": 0
+          },
+          "quality": {
+            "info": 1,
+            "warning": 0,
+            "error": 0
+          },
+          "integrity": {
+            "info": 7,
+            "warning": 0,
+            "error": 0
+          }
+        },
+        "review_low": [],
+        "failed_features": []
+      }
+    ],
+    "seconds": 47.0,
+    "failed_features_before": [
+      "dramatic-punctuation",
+      "promotional-verbs",
+      "metaphor",
+      "title-style"
+    ],
+    "failed_features_after": [],
+    "must_keep_missing": [],
+    "metrics_before": {
+      "words": 105,
+      "sentences": 7,
+      "paragraphs": 2,
+      "mean_sentence_length": 15.0,
+      "we_initial_sentence_ratio": 0.14,
+      "adjacent_paragraph_overlap": 0.0,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 9.0,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.14,
+      "quantities": 3,
+      "uncertainty_ratio": 0.0
+    },
+    "metrics_after": {
+      "words": 151,
+      "sentences": 8,
+      "paragraphs": 2,
+      "mean_sentence_length": 18.9,
+      "we_initial_sentence_ratio": 0.0,
+      "adjacent_paragraph_overlap": 0.0,
+      "repeated_4grams_per_1000_words": 0.0,
+      "sentence_length_sd": 9.2,
+      "long_sentence_share": 0.0,
+      "connectives_per_sentence": 0.12,
+      "quantities": 3,
+      "uncertainty_ratio": 0.0
+    },
+    "review": {
+      "scores": [
+        {
+          "id": "self-evaluation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "emphatic-signposting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "priority-claims",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "certainty-calibration",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "leaderboard-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "deficit-framing",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "impact-promises",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "author-centred-subjects",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "method-as-agent",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "reader-address",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "voice-convention",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "fragmentation",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "explicit-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "dramatic-punctuation",
+          "score": 1,
+          "evidence": "Two properties make them robust to fabrication disorder [4, 5]: their energy landscape is flat, and",
+          "fix": "Name the properties directly in the sentence, e.g. 'Their flat energy landscape and the scaling of the lasing threshold with cavity size make them robust to fabrication disorder [4, 5].'"
+        },
+        {
+          "id": "paragraph-unity",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "over-correction",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "promotional-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "metaphor",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "coined-names",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "ml-jargon",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-register",
+          "score": 1,
+          "evidence": "Here we use these properties to make a topological laser on silicon nitride",
+          "fix": "Replace 'make' with 'fabricate' or 'demonstrate'."
+        },
+        {
+          "id": "llm-vocabulary",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "nomenclature",
+          "score": 1,
+          "evidence": "Pth ∝ L^−2, where Pth is the threshold",
+          "fix": "Write the symbols in proper typeset form (italic P with subscript th, L superscript −2), and say whether Pth is a threshold fluence (μJ cm−2) or a power, so that it matches the reported units."
+        },
+        {
+          "id": "introduction-funnel",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "contribution-lists",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "slide-formatting",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "results-discussion-logic",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "ending",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "statistical-language",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "quantities-with-conditions",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "comparison-basis",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "tense",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "no-strengthening",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "section-architecture",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "heading-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "title-style",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "phrasal-verbs",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "rhetorical-templates",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "informal-symbols",
+          "score": 1,
+          "evidence": "L^−2",
+          "fix": "Replace the caret notation with a typeset superscript (L−2)."
+        },
+        {
+          "id": "paragraph-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "section-cohesion",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "repetition",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "term-consistency",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "clear-reference",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        },
+        {
+          "id": "parallelism",
+          "score": 2,
+          "evidence": "n/a",
+          "fix": "n/a"
+        }
+      ],
+      "summary": "The revision removes the source's hype, priority claim, rhetorical questions and leaderboard framing, keeps the active voice and the introduction funnel, and marks missing data, conditions and citations with placeholders. The remaining problems are minor: a colon used to introduce the two properties, the informal verb 'make', and notation for the threshold scaling law that is not typeset and leaves its units unclear."
+    }
+  }
+]

@@ -17,7 +17,26 @@ Claude, Gemini, ChatGPT 같은 LLM에게 논문을 써 달라고 하면 대부�
 
 이 문체는 Elsevier, RSC, ACS, Wiley, Nature, Science, Cell Press 저널에는 맞지 않아요. 그래서 연구자가 결국 손으로 문체를 다시 고쳐야 해요.
 
-conf2journal은 LLM에게 규칙, 저널별 관례, 어휘 목록을 줘요. 이걸로 처음부터 저널 문체로 **쓰거나(draft)**, 학회 문체로 쓰인 글을 **고쳐 쓰게(rewrite)** 해요. 결과물에 남은 학회식 표현을 잡아내는 규칙 기반 **린터**도 들어 있어요.
+conf2journal은 어떤 LLM과도 함께 쓸 수 있는 **하네스(harness)**예요. 네 부분으로 이루어져 있어요.
+
+1. **요소 카탈로그** ([`docs/features.md`](docs/features.md)): 14개 차원, 59개 요소를 세 계열로 나눴어요.
+   - **문체(register):** 학회체와 저널체를 가르는 요소예요.
+     - 수사적 태도, 행위 주체, 문장 구조, 어휘
+     - 구문 템플릿 (not A but B, not only… but also)
+     - 구동사 (find out → determine)
+     - 기호와 타이포그래피, 섹션 구성, 소제목·논문 제목 스타일, 증거 보고
+   - **글쓰기 기본기(quality):** 문체와 상관없이 지켜야 하는 요소예요.
+     - 문단 간·섹션 간 연결성
+     - 중복 구문과 거의 같은 문장, 간결성
+     - 용어·약어·철자·단위의 일관성, 명확성
+   - **무결성(integrity):** 숫자·인용·그림 참조를 그대로 두고, 아무것도 지어내지 않아요.
+   - 요소마다 학회식, 저널식, 규칙, 예시, 저널·분야별 차이, 검사 방법을 적어 뒀어요.
+2. **카탈로그에서 생성한 프롬프트:** 처음부터 저널 문체로 쓰게 하거나(draft), 기존 글을 고쳐 쓰게 해요(rewrite).
+3. **카탈로그에 연결된 검사:** 결과는 요소별 점수표로 나와요.
+   - 결정론적 규칙 132개
+   - 원문과 결과를 대조하는 무결성 검사
+   - 기계로 판정하기 어려운 요소를 위한 LLM 채점표
+4. **실행 루프:** 생성 → 검사 → 지적 사항 피드백 → 재작성을 반복해요. 어떤 LLM이든 붙일 수 있어요 (`conf2journal run --llm-cmd "claude -p"`). 분야별 평가 세트도 들어 있어요.
 
 예시: [`examples/battery-intro.conference.md`](examples/battery-intro.conference.md) → [`examples/battery-intro.journal.md`](examples/battery-intro.journal.md)
 
@@ -117,10 +136,28 @@ pip install "conf2journal[mcp] @ git+https://github.com/pjmbatman/conf2journal"
 - **바로 쓰는 프롬프트:** [`dist/prompts/rewrite.md`](dist/prompts/rewrite.md), [`dist/prompts/draft.md`](dist/prompts/draft.md)가 있어요. 특정 저널이나 분야에 맞추려면 `dist/prompts/journals/*.md`, `dist/prompts/fields/*.md`를 뒤에 덧붙이세요.
 - **Custom GPT, Gemini Gem, Claude Project:** [`custom-instructions.md`](dist/prompts/custom-instructions.md)를 지침에 넣고, [`knowledge.md`](dist/prompts/knowledge.md)를 지식 파일로 올리세요.
 
-### 명령줄
+### 명령줄과 하네스
 
 ```bash
 pip install git+https://github.com/pjmbatman/conf2journal
+```
+
+문체, 글쓰기 기본기, 무결성(원문 대조)을 한꺼번에 검사하고 요소별 점수표를 보여 줘요.
+
+```bash
+conf2journal check rewritten.md --source original.md --journal cell --field energy
+```
+
+LLM으로 생성 → 검사 → 재작성 루프를 돌려요. 프롬프트를 stdin으로 받는 CLI면 무엇이든 돼요 (claude -p, llm, gemini, ollama 등).
+
+```bash
+conf2journal run intro.md --journal acs --field chemistry --llm-cmd "claude -p" --review -o intro.journal.md
+```
+
+평가 세트를 돌려요.
+
+```bash
+conf2journal eval --llm-cmd "claude -p" --review
 ```
 
 ```bash

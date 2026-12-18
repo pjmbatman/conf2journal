@@ -10,28 +10,44 @@ The target is the *promotional and compressed* register, not the first person. S
 
 The tool rewrites wording, sentence structure and paragraph organization. It never changes data, numbers, citations or the scope of claims, and it does not do journal-specific formatting (reference styles, templates). Missing information is marked with placeholders rather than invented.
 
-## Architecture
+## Architecture: a harness around a feature catalogue
 
 ```
-src/conf2journal/data/          single source of truth (Markdown + TOML)
-  core.md                       rules shared by all targets
+src/conf2journal/data/
+  features.toml                 THE CATALOGUE: dimensions and features (register | quality | integrity),
+                                each with conference habit, journal convention, rule, examples,
+                                target variation, checks (lint:/integrity:/metric:) and a review question
+  core.md                       purpose statement
   modes/draft.md, rewrite.md    task procedures
-  lexicon.toml                  conference-register terms, alternatives, severities
-  journals/*.toml               journal/publisher profiles (defaults, guidance, front matter, lint adjustments, sources)
-  fields/*.toml                 field profiles
+  lexicon.toml                  regex lexicon (wording, phrasal verbs, templates, symbols, wordiness ...)
+  journals/*.toml, fields/*.toml  target profiles (conventions + severity adjustments)
 src/conf2journal/
-  profiles.py                   loads the data
-  compose.py                    assembles system prompts and style guides
-  lint.py                       deterministic checker (stdlib only)
-  cli.py                        conf2journal lint | prompt | guide | list | mcp
-  mcp_server.py                 MCP server (tools, prompts, resource)
-scripts/build.py                generates the artefacts below from the data
-skills/conf2journal/            Claude Skill (SKILL.md + generated references + vendored linter)
-dist/prompts/                   system prompts for ChatGPT, Gemini and others
-dist/web/index.html             single-file prompt builder for non-programmers
+  doc.py         document model: headings, paragraphs, list items, sentences (Markdown/LaTeX/plain)
+  lint.py        register checks: lexicon + structure + headings
+  quality.py     writing-quality checks: cohesion, redundancy, consistency, clarity, figure order
+  integrity.py   source vs output: numbers, citations, cross-references, LaTeX keys, placeholders
+  catalog.py     loads the catalogue; maps findings to features; scorecard; rules text; review rubric
+  compose.py     system prompts (role + target + procedure + catalogue rules + profiles + lexicon)
+  harness.py     check(); CommandLLM; run(): generate -> check (+ review) -> feedback -> revise
+  evaluate.py    evaluation cases (eval/cases) -> eval/results
+  cli.py, mcp_server.py
 ```
 
-Every distribution channel is generated from the same data, and `tests/test_build.py` fails if a generated file is out of date, so the Skill, the MCP server, the prompts and the web builder cannot drift apart. The web builder re-implements prompt assembly in JavaScript; a test checks that it produces byte-identical prompts to the Python implementation.
+The loop:
+
+1. The prompt is generated from the catalogue, the mode procedure and the target profiles.
+2. The model's draft is checked: register lint, quality checks and integrity comparison with the source.
+3. Optionally, the same or another model scores the judgement features with the rubric.
+4. Every finding is mapped to a catalogue feature and fed back in a revision prompt.
+5. The loop stops when no warning, error or zero score remains, or after N rounds.
+
+Tests enforce three things:
+
+- Every feature has at least one check or a review question.
+- Every rule maps to a feature.
+- Every reference in the catalogue exists.
+
+The prompts and the checks therefore cannot drift apart.
 
 ## Profiles
 

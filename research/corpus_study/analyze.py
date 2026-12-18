@@ -123,6 +123,9 @@ how why than then there here also not no can could may might will would should s
 had such into over under between within without about after before during through per via both each
 either neither all any some more most other only same so very s""".split())
 
+UNITS = set("""mm nm cm ml ma mg kg mv ev min h s hz khz mhz ghz wt vol mol mmol nmol um ml l v w kw mw
+fig figs eq eqs ref refs al et ca vs ie eg c n p t m k f d b e g""".split())
+
 # ---------------------------------------------------------------- statistics
 
 
@@ -257,7 +260,9 @@ def regex_feature(docs, name, cat, desc, rx, flags=re.I, items=True, sent_level=
 
 
 # ---------------------------------------------------------------- analyses
-def keyness(docs, n, min_df=0.15, top=80):
+def keyness(docs, n, min_df=0.15, top=80, lexical=False):
+    """lexical=True drops n-grams containing digits, single letters (units,
+    panel labels) or unit-like tokens, so that prose words surface."""
     freq = {"C": collections.Counter(), "J": collections.Counter()}
     df = {"C": collections.Counter(), "J": collections.Counter()}
     total = {"C": 0, "J": 0}
@@ -270,6 +275,8 @@ def keyness(docs, n, min_df=0.15, top=80):
                 for i in range(len(seg) - n + 1):
                     g = tuple(seg[i:i + n])
                     if n == 1 and g[0] == "<s>":
+                        continue
+                    if lexical and any(("0" in t) or (len(t) == 1 and t != "a") or t in UNITS for t in g):
                         continue
                     local[g] += 1
         freq[d.corpus].update(local)
@@ -426,9 +433,9 @@ CONV = re.compile(
 QUESTION = re.compile(r"\?\s*$|^(?:how|why|what|when|where|which|who|does|do|did|can|could|is|are|should|will|would)\b", re.I)
 CATCHY = re.compile(r"all you need|\bmeets?\b|\bmatters?\b|in the wild|for free|revisited|done right|"
                     r"strikes back|^towards?\b|^beyond\b|^rethinking\b|^revisiting\b|^unlocking\b|"
-                    r"^demystifying\b|^taming\b|^unveiling\b|^unleashing\b|!|\bvs\.?\b|\bversus\b|"
-                    r"^the (?:good|bad|devil|curse|power|role of)\b|\bcurse\b|\bdevil\b|\bsecret\b|"
-                    r"\blessons?\b|\btakeaways?\b|\bmagic\b|\brecipe\b|\bpuzzle\b|\bmyth\b", re.I)
+                    r"^demystifying\b|^taming\b|^unveiling\b|^unleashing\b|!|"
+                    r"^the (?:good|bad|devil|curse|power|secret)\b|\bcurse of\b|\bdevil\b|\btakeaways?\b|"
+                    r"\brecipe\b|\bpuzzle\b|\bmyth\b|\blessons? (?:learned|from)\b", re.I)
 DECL_VERBS = set("""is are was were has have can could may does do improves enables enable reveals reveal
 requires require promotes promote regulates regulate drives drive mediates mediate controls control
 induces induce increases increase reduces reduce affects affect impairs impair determines determine
@@ -444,7 +451,10 @@ undergo achieves achieve provides provide learns learn fails fail works work nee
 persists persist differs differ varies vary associates associated influences influence alters alter
 disrupts disrupt restores restore balances balance localizes localize stabilizes stabilize
 destabilizes destabilize represses repress shifts shift lowers lower raises raise reflects reflect
-converge converges diverge diverges arise arises benefit benefits hurt hurts help helps""".split())
+converge converges diverge diverges arise arises hurt hurts""".split()) - set("""work works form forms
+control controls link links balance balances shift shifts scale scales help helps need needs matter matters
+display displays support supports benefit benefits cause causes limit limits shape shapes influence
+influences lead yield yields increase reduce associated""".split())
 GERUND_EXC = set("""training learning setting sampling imaging sequencing staining modeling modelling
 processing screening blotting clustering labeling labelling preprocessing pretraining fine-tuning
 finetuning testing cloning housing recording binding mapping scoring encoding docking profiling
@@ -465,8 +475,10 @@ def classify_heading(h):
         return "question"
     if CONV.match(t0):
         return "conventional"
-    if ":" in t0 or " — " in t0 or " - " in t0 or CATCHY.search(t0):
-        return "catchy/colon"
+    if CATCHY.search(t0):
+        return "catchy/rhetorical"
+    if re.search(r":\s", t0) or " — " in t0 or " - " in t0:
+        return "colon/two-part"
     if len(low) >= 3 and (set(low[1:]) & DECL_VERBS):
         return "declarative sentence"
     if low[0] in IMPERATIVES and len(low) > 1:
@@ -558,7 +570,7 @@ def main():
         put(f)
     for name, rx in L.SYMBOLS.items():
         flags = re.I if name in ("eg", "ie", "etc", "vs", "wrt", "cf", "percent_word", "et_al", "and_or") else 0
-        f, _ = regex_feature(docs, "sym_" + name, "punctuation / symbol", name, rx, flags=flags)
+        f, _ = regex_feature(docs, "sym_" + name, "punctuation / symbol", L.SYMBOL_LABELS.get(name, name), rx, flags=flags)
         put(f)
     # phrasal verbs
     pv_total = {d.id: 0 for d in docs}
@@ -613,15 +625,11 @@ def main():
         return {d.id: fn(d) for d in docs}
 
     we_rx = re.compile(r"\b(?:we|our|us|ours|ourselves)\b", re.I)
-    i_rx = re.compile(r"\b(?:I|my|me)\b")
-    cnt = count_per_doc(lambda d: sum(len(we_rx.findall(s)) for s, _, _ in d.sentences))
-    put(summarize("first_person_plural", "first person", "we/our/us/ours per 10k words", docs, cnt, lambda d: d.n_words))
-    cnt = count_per_doc(lambda d: sum(len(re.findall(r"\bwe\b", s, re.I)) for s, _, _ in d.sentences))
-    put(summarize("we", "first person", "'we' per 10k words", docs, cnt, lambda d: d.n_words))
-    cnt = count_per_doc(lambda d: sum(len(re.findall(r"\bour\b", s, re.I)) for s, _, _ in d.sentences))
-    put(summarize("our", "first person", "'our' per 10k words", docs, cnt, lambda d: d.n_words))
-    cnt = count_per_doc(lambda d: sum(len(i_rx.findall(s)) for s, _, _ in d.sentences))
-    put(summarize("first_person_singular", "first person", "I/my/me per 10k words", docs, cnt, lambda d: d.n_words))
+    i_rx = re.compile(r"\b(?:my|me)\b|(?<![A-Za-z] )\bI (?:am|have|was|will|would|think|believe|argue|use|used|found|propose|show|do|did)\b")
+    put(regex_feature(docs, "first_person_plural", "first person", "we/our/us/ours per 10k words", we_rx.pattern)[0])
+    put(regex_feature(docs, "we", "first person", "'we' per 10k words", r"\bwe\b")[0])
+    put(regex_feature(docs, "our", "first person", "'our' per 10k words", r"\bour\b")[0])
+    put(regex_feature(docs, "first_person_singular", "first person", "I/my/me per 10k words", i_rx.pattern, flags=0)[0])
     ex = {"C": [], "J": []}
     cnt = {}
     for d in docs:
@@ -633,8 +641,9 @@ def main():
     put(summarize("sentences_with_we", "first person", "share of sentences containing 'we' (per 1,000 sentences)",
                   docs, cnt, lambda d: len(d.sentences), unit="per 1,000 sentences", scale=1e3))
     cnt = {d.id: sum(1 for s, _, _ in d.sentences if first_word(s) in ("We",)) for d in docs}
+    exw = {c: [(d.id, trim(s)) for d in docs if d.corpus == c for s, _, _ in d.sentences if first_word(s) == "We"][:400] for c in "CJ"}
     put(summarize("sentence_initial_We", "first person", "sentences beginning with 'We' (per 1,000 sentences)",
-                  docs, cnt, lambda d: len(d.sentences), unit="per 1,000 sentences", scale=1e3))
+                  docs, cnt, lambda d: len(d.sentences), unit="per 1,000 sentences", scale=1e3, examples=exw))
     # passive
     cntp, exp = {}, {"C": [], "J": []}
     cntps = {}
@@ -687,10 +696,10 @@ def main():
                                                    max(1, sum(we_past[d.id] + we_pres[d.id] for d in docs if d.corpus == c)), 3),
                                     "median_doc": round(statistics.median([share[d.id] for d in docs if d.corpus == c and share[d.id] is not None]), 3)}
                                 for c in "CJ"}
-    cnt_isare = count_per_doc(lambda d: sum(len(re.findall(r"\b(?:is|are)\b", s)) for s, _, _ in d.sentences))
-    cnt_waswere = count_per_doc(lambda d: sum(len(re.findall(r"\b(?:was|were)\b", s)) for s, _, _ in d.sentences))
-    put(summarize("copula_present", "tense", "is/are per 10k words", docs, cnt_isare, lambda d: d.n_words))
-    put(summarize("copula_past", "tense", "was/were per 10k words", docs, cnt_waswere, lambda d: d.n_words))
+    f, cnt_isare = regex_feature(docs, "copula_present", "tense", "is/are per 10k words", r"\b(?:is|are)\b", flags=0)
+    put(f)
+    f, cnt_waswere = regex_feature(docs, "copula_past", "tense", "was/were per 10k words", r"\b(?:was|were)\b", flags=0)
+    put(f)
     # verbs after 'we'
     wv = {"C": collections.Counter(), "J": collections.Counter()}
     wvdf = {"C": collections.Counter(), "J": collections.Counter()}
@@ -776,6 +785,9 @@ def main():
     cpp = {d.id: sum(1 for p in d.paras if p.get("n_cite", 0) > 0) for d in docs}
     put(summarize("paragraphs_with_citation", "citation", "share of paragraphs with >=1 citation (per 100 paragraphs)",
                   docs, cpp, lambda d: len(d.paras), unit="per 100 paragraphs", scale=100))
+    ncl = {d.id: sum(p["text"].count("[CIT]") + len(re.findall(r"\bet al\.", p["text"])) for p in d.paras) for d in docs}
+    put(summarize("citation_clusters", "citation", "citation clusters per 10k words ([CIT] markers after merging adjacent references, plus textual 'et al.' citations)",
+                  docs, ncl, lambda d: d.n_words))
     ncite = {d.id: sum(p.get("n_cite", 0) for p in d.paras) for d in docs}
     put(summarize("citations", "citation", "citation elements per 10k words (C: one \\cite command; J: one xref, so J is inflated for ranges)",
                   docs, ncite, lambda d: d.n_words))
@@ -869,7 +881,7 @@ def main():
                  "case_share": {k: round(v / sum(case.values()), 3) for k, v in case.most_common()},
                  "examples": {k: RNG.sample(v, min(8, len(v))) for k, v in ex.items()}}
         # docs with at least one declarative / question / catchy subheading
-        for k in ("declarative sentence", "question", "catchy/colon", "imperative/gerund", "descriptive noun phrase"):
+        for k in ("declarative sentence", "question", "catchy/rhetorical", "colon/two-part", "imperative/gerund", "descriptive noun phrase"):
             hs[c][f"docfreq_{k}"] = round(sum(1 for d in (C if c == "C" else J)
                                               if any(classify_heading(h["text"]) == k for h in d.headings if not h.get("runin"))) / nd[c], 3)
     # per J field / family
@@ -903,6 +915,10 @@ def main():
             flags.add("LIMITATIONS(any heading)")
         if any(re.search(r"conclu", t, re.I) for t in tops):
             flags.add("CONCLUSION(any heading)")
+        if any(re.search(r"limitation", h["text"], re.I) for h in d.headings):
+            flags.add("LIMITATIONS(heading at any level)")
+        if any(re.search(r"related (?:work|literature)|prior work", h["text"], re.I) for h in d.headings):
+            flags.add("RELATED(heading at any level)")
         for f_ in flags:
             presence[d.corpus][f_] += 1
         if d.paras and d.headings and d.blocks[0]["type"] == "para":
@@ -992,7 +1008,9 @@ def main():
             fig_rx = re.compile(r"\b(?:fig\.?|figure)\s*\d", re.I)
             if fig_rx.search(txt):
                 stats["intro_refers_to_figure"] += 1
-            cits = sum(p.get("n_cite", 0) for p in ip)
+            cits = sum(p["text"].count("[CIT]") + len(re.findall(r"\bet al\.", p["text"])) for p in ip)
+            stats["_intro_paras"] += len(ip)
+            stats["_intro_paras_cited"] += sum(1 for p in ip if p.get("n_cite", 0) > 0)
             stats["_cite_total"] += cits
             if re.search(r"\b(?:to (?:the best of )?our knowledge|for the first time|the first (?:to|work|method|study))\b", txt, re.I):
                 stats["priority_claim"] += 1
@@ -1003,11 +1021,24 @@ def main():
                     "we_or_our_in_first_paragraph": round(we_first_para / n_with_intro, 3),
                     "intro_words_median": statistics.median(intro_words),
                     "intro_paragraphs_median": statistics.median(intro_paras),
-                    "citations_per_1000_intro_words": round(1e3 * stats["_cite_total"] / sum(intro_words), 2),
+                    "citation_clusters_per_1000_intro_words": round(1e3 * stats["_cite_total"] / sum(intro_words), 2),
+                    "intro_paragraphs_with_citation_share": round(stats["_intro_paras_cited"] / max(1, stats["_intro_paras"]), 3),
                     "examples": {k: [{"doc": a, "text": b} for a, b in v[:3]] for k, v in exs_.items()}}
     R["introductions"] = intro
 
     # ---------- cohesion and repetition
+    METHODS_RX = re.compile(r"method|experimental|materials|procedure|star|setup|implementation|details", re.I)
+
+    def doc_rep(d):
+        """Repeated 4-gram tokens per 10k words: prose outside Methods-type
+        sections, 4-grams with digits or only stop words ignored."""
+        toks = [w.lower() for p in d.paras if not METHODS_RX.search(p.get("top") or "")
+                for w in words(p["text"])]
+        grams = collections.Counter(tuple(toks[i:i + 4]) for i in range(len(toks) - 3)
+                                    if not all(t in STOP for t in toks[i:i + 4])
+                                    and not any(ch.isdigit() for t in toks[i:i + 4] for ch in t))
+        return 1e4 * sum(v - 1 for v in grams.values() if v > 1) / max(1, len(toks))
+
     coh = {}
     for c, ds in (("C", C), ("J", J)):
         ov, trans, tot_p = [], 0, 0
@@ -1025,21 +1056,14 @@ def main():
                 tot_p += 1
                 if TRANSITIONS.match(PLACE_RX.sub("", p["text"])):
                     trans += 1
-            toks = [w.lower() for p in d.paras for w in words(p["text"])]
-            grams = collections.Counter(tuple(toks[i:i + 4]) for i in range(len(toks) - 3)
-                                        if not all(t in STOP for t in toks[i:i + 4]))
-            repeats = sum(v - 1 for v in grams.values() if v > 1)
-            rep.append(1e4 * repeats / max(1, len(toks)))
+            rep.append(doc_rep(d))
         coh[c] = {"adjacent_paragraph_jaccard_mean": round(statistics.mean(ov), 4),
                   "adjacent_paragraph_jaccard_median": round(statistics.median(ov), 4),
                   "paragraphs_opening_with_transition_share": round(trans / tot_p, 3),
+                  "repeated_4gram_note": "non-Methods prose; 4-grams with digits or only stop words ignored",
                   "repeated_4gram_tokens_per_10k_median": round(statistics.median(rep), 1),
                   "repeated_4gram_tokens_per_10k_mean": round(statistics.mean(rep), 1)}
     # AUC for repetition and cohesion
-    def doc_rep(d):
-        toks = [w.lower() for p in d.paras for w in words(p["text"])]
-        grams = collections.Counter(tuple(toks[i:i + 4]) for i in range(len(toks) - 3) if not all(t in STOP for t in toks[i:i + 4]))
-        return 1e4 * sum(v - 1 for v in grams.values() if v > 1) / max(1, len(toks))
 
     def doc_jac(d):
         ov, prev = [], None
@@ -1071,6 +1095,7 @@ def main():
     # ---------- keyness
     for n in (1, 2, 3):
         R["keyness"][f"{n}gram"] = keyness(docs, n)
+        R["keyness"][f"{n}gram_lexical"] = keyness(docs, n, lexical=True, top=150)
 
     # ---------- per-group summaries for selected features
     sel = ["first_person_plural", "sentences_with_we", "passive_sentence_share", "pv_ALL_idiomatic",

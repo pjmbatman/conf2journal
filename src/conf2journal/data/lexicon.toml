@@ -795,7 +795,7 @@ display = "25°C, 10mA, 5nm (no space between value and unit)"
 category = "symbols"
 severity = "warning"
 case_sensitive = true
-patterns = ['\b\d+(\.\d+)?(°C|°F|K|nm|μm|µm|mm|cm|km|mg|kg|mL|μL|µL|mA|mV|kV|V|W|kW|MW|Hz|kHz|MHz|GHz|eV|meV|keV|mol|mmol|mM|μM|µM|nM|Pa|kPa|MPa|GPa|bar|mAh|Wh|kWh|h|min|ms|μs|ns|ps|fs)\b(?!-)', '\b\d+ °\s?C\b']
+patterns = ['\b\d+(\.\d+)?(°C|°F|K|nm|μm|µm|mm|cm|km|mg|kg|mL|μL|µL|mA|mV|kV|V|W|kW|MW|Hz|kHz|MHz|GHz|eV|meV|keV|mol|mmol|mM|μM|µM|nM|Pa|kPa|MPa|GPa|bar|mAh|Wh|kWh|h|min|ms|μs|ns|ps|fs)\b(?!-)', '\b\d+°\s+C\b']
 alternatives = ["25 °C", "10 mA", "5 nm"]
 note = "SI style puts a space between a number and its unit (exceptions: %, °, ′, ″ for angles)."
 

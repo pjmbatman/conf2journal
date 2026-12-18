@@ -179,7 +179,7 @@ def walk_sec(node, blocks, level):
         if not isinstance(ch, Node):
             continue
         if ch.tag == "sec":
-            title = next((c for c in ch.children if isinstance(c, Node) and c.tag == "title"), None)
+            title = next((c for c in ch.children if isinstance(c, Node) and c.tag == "jtitle"), None)
             if title is not None:
                 st = new_stats()
                 blocks.append({"type": "heading", "level": min(level, 4),
@@ -189,7 +189,7 @@ def walk_sec(node, blocks, level):
             emit_p(ch, blocks)
         elif ch.tag == "list":
             emit_list(ch, blocks)
-        elif ch.tag in SKIP_TAGS or ch.tag == "title":
+        elif ch.tag in SKIP_TAGS or ch.tag == "jtitle":
             continue
         elif ch.tag in ("disp-quote", "statement"):
             walk_sec(ch, blocks, level)
@@ -207,7 +207,7 @@ def extract(xml):
                 st = new_stats()
                 abstract = collapse_cites(clean(" ".join(
                     render_inline(c, st) for c in ab.children
-                    if not (isinstance(c, Node) and c.tag == "title"))))
+                    if not (isinstance(c, Node) and c.tag == "jtitle"))))
                 break
     blocks = []
     if body is not None:
